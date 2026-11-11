@@ -1,0 +1,32 @@
+{
+  "name": "storybook-app",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "build": "storybook build"
+  },
+  "dependencies": {
+    "@repo/components": "workspace:*",
+    "@repo/types": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^10.6.3",
+    "@storybook/addon-onboarding": "^10.6.3",
+    "@storybook/nextjs-vite": "^10.6.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint-plugin-storybook": "^10.6.3",
+    "next": "16.4.2",
+    "storybook": "^10.6.3",
+    "typescript": "^5",
+    "vite": "^7.3.7"
+  }
+}

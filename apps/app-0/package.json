@@ -1,0 +1,36 @@
+{
+  "name": "app-0",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint .",
+    "init:builder": "node ../../scripts/seed-builder.mjs"
+  },
+  "dependencies": {
+    "@builder.io/sdk-react": "^5.2.3",
+    "@repo/components": "workspace:*",
+    "@repo/types": "workspace:*",
+    "graphql-request": "^7.2.0",
+    "next": "16.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.2",
+    "postcss": "^8.5.31",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}
