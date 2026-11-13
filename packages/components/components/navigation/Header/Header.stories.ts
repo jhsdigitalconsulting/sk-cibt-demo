@@ -103,3 +103,11 @@ export const Dark: Story = {
     theme: "dark",
   },
 };
+
+export const WithCta: Story = {
+  args: {
+    ...Default.args,
+    ctaLabel: "Sign In",
+    ctaLink: { type: "url", href: "/sign-in" },
+  },
+};

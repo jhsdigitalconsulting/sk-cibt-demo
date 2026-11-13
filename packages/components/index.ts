@@ -16,8 +16,15 @@ export * from './components/ui/DynamicLink';
 export * from './components/ui/Headline';
 export * from './components/ui/NotFoundContent';
 export * from './components/ui/Breadcrumb';
+export * from './components/ui/Stat';
+export * from './components/ui/Step';
+export * from './components/ui/MockSelectForm';
+export * from './components/ui/ComparisonTable';
 
 export * from './components/cta/CardImageCTA';
+export * from './components/cta/FeatureRow';
+export * from './components/cta/DestinationCard';
+export * from './components/cta/ArticleCard';
 export * from './components/cta/TileCTA';
 export * from './components/cta/TileContent';
 export * from './components/cta/TileImage';
@@ -33,6 +40,7 @@ export * from './components/navigation/Footer';
 export * from './components/navigation/Header';
 export * from './components/navigation/CenterLogoHeader';
 export * from './components/navigation/VerticalNavigation';
+export * from './components/navigation/UtilityBar';
 
 export * from './components/seo';
 

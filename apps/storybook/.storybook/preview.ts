@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/nextjs-vite'
-import '../../app-0/styles/globals.css'
+import '../../cibtvisas/styles/globals.css'
 
 const preview: Preview = {
   parameters: {

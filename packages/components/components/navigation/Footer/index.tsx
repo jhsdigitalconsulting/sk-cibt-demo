@@ -3,15 +3,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getNavItems } from "../../../utils/navigation";
-import { ModelReference, Navigation, SocialNetwork, Themeable } from "@repo/types";
+import { LinkValue, ModelReference, Navigation, SocialNetwork, Themeable } from "@repo/types";
 import { resolveLinkHref } from "../../../utils/links";
 import { socialNetworkIconStyles, SocialNetworkName } from "@repo/types/social";
 import { useSiteContext } from "../../../contexts/SiteContextProvider";
+import FooterLinkGroup, { FooterLink, FooterLinkGroupData } from "./FooterLinkGroup";
+import FooterBottomBar from "./FooterBottomBar";
 
 interface FooterProps extends Themeable {
   logo?: string;
   navigation?: ModelReference;
   socialNetworks?: SocialNetwork[];
+  wordmarkPrimary?: string;
+  wordmarkSecondary?: string;
+  tagline?: string;
+  phone?: string;
+  languageLabel?: string;
+  linkGroups?: FooterLinkGroupData[];
+  clientsHeading?: string;
+  clientsButtonLabel?: string;
+  clientsButtonLink?: LinkValue;
+  clientsCaption?: string;
+  legalLinks?: FooterLink[];
 }
 
 const defaultNavAttributes = {
@@ -49,6 +62,17 @@ const Footer = ({
   navigation,
   socialNetworks,
   logo,
+  wordmarkPrimary,
+  wordmarkSecondary,
+  tagline,
+  phone,
+  languageLabel,
+  linkGroups,
+  clientsHeading,
+  clientsButtonLabel,
+  clientsButtonLink,
+  clientsCaption,
+  legalLinks,
 }: FooterProps) => {
   const { siteContext } = useSiteContext();
 
@@ -63,6 +87,78 @@ const Footer = ({
 
   // Get navigation items with fallback
   const navItems = getNavItems(navigation, defaultFooterNav);
+
+  const orgName = siteContext?.data?.organization?.name || siteContext?.data?.siteName || "";
+  const copyright = `© ${new Date().getFullYear()} ${orgName}. All rights reserved.`;
+
+  // Multi-column layout: used when link groups are configured. Otherwise the
+  // original centered logo + nav row renders (kept for other sites).
+  if (linkGroups && linkGroups.length > 0) {
+    const hasClients = Boolean(clientsHeading || clientsButtonLabel);
+    return (
+      <footer data-theme={theme} className="py-12 font-sans bg-theme-bg text-theme-text">
+        <div className="mx-auto w-full max-w-[1200px] px-4">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8">
+            <div className="flex flex-col gap-4">
+              <Link href="/" className="block">
+                {wordmarkPrimary || wordmarkSecondary ? (
+                  <span className="font-serif text-4xl font-semibold leading-none">
+                    <span className="text-cibt-crimson">{wordmarkPrimary}</span>
+                    <span className="text-white">{wordmarkSecondary}</span>
+                  </span>
+                ) : (
+                  <div className="relative h-[60px] w-40">
+                    <Image
+                      src={logoSrc}
+                      alt={`${siteContext?.data?.siteName ?? ""} Logo`}
+                      fill
+                      sizes="160px"
+                      style={{ objectFit: "contain", objectPosition: "left center" }}
+                      priority={false}
+                    />
+                  </div>
+                )}
+              </Link>
+              {tagline && <p className="m-0 max-w-[260px] text-sm opacity-90">{tagline}</p>}
+              {phone && <p className="m-0 text-sm font-bold">{phone}</p>}
+              {languageLabel && (
+                <button
+                  type="button"
+                  className="inline-flex w-fit items-center gap-2 bg-transparent p-0 text-sm text-theme-text"
+                >
+                  <span aria-hidden="true">🇺🇸</span>
+                  <span className="underline">{languageLabel}</span>
+                  <span aria-hidden="true">⌄</span>
+                </button>
+              )}
+            </div>
+            {linkGroups.map((group, i) => (
+              <FooterLinkGroup key={`${group.heading}-${i}`} group={group} />
+            ))}
+            {hasClients && (
+              <div>
+                {clientsHeading && (
+                  <h2 className="mb-4 font-serif text-xs font-semibold uppercase tracking-[0.15em] opacity-70">
+                    {clientsHeading}
+                  </h2>
+                )}
+                {clientsButtonLabel && (
+                  <Link
+                    href={resolveLinkHref(clientsButtonLink, "#")}
+                    className="inline-block rounded-lg bg-white px-4 py-3 text-center text-sm font-semibold text-cibt-navy hover:opacity-90"
+                  >
+                    {clientsButtonLabel}
+                  </Link>
+                )}
+                {clientsCaption && <p className="mt-3 text-xs opacity-80">{clientsCaption}</p>}
+              </div>
+            )}
+          </div>
+          <FooterBottomBar copyright={copyright} legalLinks={legalLinks} />
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer

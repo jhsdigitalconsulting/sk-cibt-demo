@@ -78,6 +78,7 @@ import { copyModels } from "./lib/copy-models.mjs";
 const APP = findCurrentApp();
 
 // `--models-from=<app>` clones that site's models instead of the baseline ones.
+const REFRESH_SYMBOLS = process.argv.includes("--refresh-symbols");
 const MODELS_FROM =
   process.argv.find((arg) => arg.startsWith("--models-from="))?.split("=")[1] || "";
 
@@ -539,224 +540,356 @@ const HOME_PAGE_QUERY = [
   { property: "urlPath", operator: "is", value: "/" },
 ];
 
-const HOME_PAGE_BLOCKS = [
-  // --- Hero: Banner100 with TileContent on the left + Image on the right ---
-  // IDs are intentionally omitted — Builder.io auto-generates proper builder-{hex}
-  // IDs, which are required for blocks to be editable in the visual editor.
-  {
-    "@type": "@builder.io/sdk:Element",
-    component: {
-      name: "Banner100",
-      options: {
-        theme: "light",
-        backgroundType: "none",
-        fullWidth: true,
-        alignment: "left",
-        content: {
-          blocks: [
-            {
-              "@type": "@builder.io/sdk:Element",
-              responsiveStyles: {
-                large: {
-                  display: "flex",
-                  gap: "48px",
-                  alignItems: "center",
-                  width: "100%",
-                  padding: "60px 40px",
-                  maxWidth: "1200px",
-                  margin: "0 auto",
-                },
-                small: {
-                  flexDirection: "column",
-                  padding: "32px 20px",
-                },
-              },
-              children: [
-                {
-                  "@type": "@builder.io/sdk:Element",
-                  component: {
-                    name: "TileContent",
-                    options: {
-                      theme: "light",
-                      inheritTheme: true,
-                      alignment: "left",
-                      maskOpacity: 0,
-                      // The site name shows which site this page was seeded for.
-                      eyebrow: `${SITE_CONTEXT_NAME} · Builder.io + Next.js App Router`,
-                      headline: `Welcome to ${SITE_CONTEXT_NAME}`,
-                      content:
-                        `<p>This home page was generated for the <strong>${SITE_CONTEXT_NAME}</strong> site by <code>pnpm configure</code>.</p>` +
-                        "<p>This template comes pre-wired with visual editing, a blog system, navigation management, SEO tooling, URL redirects, and a themeable component library — all out of the box. Open the Builder.io editor to start customizing, or explore the code to understand how everything fits together.</p>",
-                    },
-                  },
-                  responsiveStyles: {
-                    large: { flex: "1", minWidth: "0" },
-                  },
-                },
-                {
-                  "@type": "@builder.io/sdk:Element",
-                  component: {
-                    name: "Image",
-                    options: {
-                      image: `https://placehold.co/600x400.png?text=${SITE_NAME_IMAGE_TEXT}`,
-                      altText: `${SITE_CONTEXT_NAME} site preview`,
-                    },
-                  },
-                  responsiveStyles: {
-                    large: { flex: "1", minWidth: "0", height: "360px" },
-                    small: { width: "100%", height: "220px" },
-                  },
-                },
-              ],
-            },
-          ],
-        },
-      },
-    },
-    responsiveStyles: {
-      large: { display: "block" },
-    },
-  },
+// --- CIBTvisas demo home page blocks (built from small reusable helpers) ---
+// IDs are intentionally omitted — Builder.io auto-generates proper builder-{hex}
+// IDs, which are required for blocks to be editable in the visual editor.
+const cibtImg = (w, h, text) =>
+  `https://placehold.co/${w}x${h}/0f3a47/f6f1e6.png?text=${encodeURIComponent(text)}`;
 
-  // --- FAQ: Core:Section wrapping Accordion ---
+const cibtEl = (name, options, styles) => ({
+  "@type": "@builder.io/sdk:Element",
+  component: { name, options },
+  ...(styles ? { responsiveStyles: styles } : {}),
+});
+
+const cibtHeadline = (text, level = "h2", styles) =>
+  cibtEl("Headline", { level, text }, styles);
+
+const cibtColumns = (cols, space = 24, stackColumnsAt = "tablet") =>
+  cibtEl("Columns", {
+    columns: cols.map((blocks) => ({ blocks })),
+    space,
+    stackColumnsAt,
+  });
+
+// A full-width band: a Builder block wrapper with padding, a background and a centered inner column.
+const cibtBand = (children, { background, padding = "72px max(24px, calc((100% - 1200px) / 2))", dark = false } = {}) => ({
+  "@type": "@builder.io/sdk:Element",
+  tagName: "section",
+  ...(dark ? { properties: { "data-theme": "dark" } } : {}),
+  responsiveStyles: {
+    large: {
+      display: "flex",
+      flexDirection: "column",
+      gap: "32px",
+      width: "100%",
+      padding,
+      ...(background ? { backgroundColor: background } : {}),
+      ...(dark ? { color: "#ffffff" } : {}),
+    },
+    small: { padding: "40px 16px", gap: "24px" },
+  },
+  children,
+});
+
+const cibtSelect = (label, placeholder, options) => ({ label, placeholder, options });
+
+const cibtServiceRows = [
   {
-    "@type": "@builder.io/sdk:Element",
-    component: {
-      name: "Core:Section",
-      options: {
-        maxWidth: 1200,
-        lazyLoad: false,
-      },
-    },
-    responsiveStyles: {
-      large: {
-        display: "flex",
-        flexDirection: "column",
-        position: "relative",
-        flexShrink: "0",
-        boxSizing: "border-box",
-        marginTop: "0px",
-        paddingLeft: "20px",
-        paddingRight: "20px",
-        paddingTop: "20px",
-        paddingBottom: "20px",
-        minHeight: "100px",
-      },
-    },
-    children: [
-      {
-        "@type": "@builder.io/sdk:Element",
-        component: {
-          name: "Accordion",
-          options: {
-            theme: "light",
-            headline: "Frequently Asked Questions",
-            groups: [
-              {
-                headline: "What is this template?",
-                content: {
-                  blocks: [
-                    {
-                      "@type": "@builder.io/sdk:Element",
-                      component: {
-                        name: "Text",
-                        options: {
-                          text: "<p>This is a production-ready Next.js App Router starter integrated with Builder.io for visual content editing. It includes a blog system, site-context for global settings, navigation management, URL redirect rules, and a shared component library built with Tailwind CSS.</p>",
-                        },
-                      },
-                    },
-                  ],
-                },
+    eyebrow: "Travel services for individuals and businesses",
+    heading: "Travel visas",
+    body: "Check requirements for any destination and apply online. Our specialists review every application before it reaches the consulate.",
+    checklist: ["eVisas and ETAs in minutes", "Document review before submission", "Real-time status tracking"],
+    linkLabel: "View all Country Requirements",
+    badgeNumber: "01",
+    badgeColor: "crimson",
+    reverse: false,
+  },
+  {
+    heading: "Passport services",
+    body: "New passports, renewals, lost or stolen replacements, and name changes, handled start to finish.",
+    checklist: ["Expedited options available", "Photos and forms checked for you", "Tracked courier return"],
+    linkLabel: "Explore Passport Services",
+    badgeNumber: "02",
+    badgeColor: "navy",
+    reverse: true,
+  },
+  {
+    heading: "Document legalization",
+    body: "Apostille, authentication and embassy legalization for birth certificates, degrees and business records.",
+    checklist: ["State and federal apostilles", "Embassy legalization", "Certified translations"],
+    linkLabel: "Explore Document Services",
+    badgeNumber: "03",
+    badgeColor: "crimson",
+    reverse: false,
+  },
+  {
+    heading: "Business travel",
+    body: "A client portal and dedicated specialists to manage visas for travelers across your whole organization.",
+    checklist: ["Group and multi-traveler orders", "Invoicing and reporting", "Dedicated account team"],
+    linkLabel: "Explore Business Travel Solutions",
+    badgeNumber: "04",
+    badgeColor: "navy",
+    reverse: true,
+  },
+];
+
+const cibtDestinations = [
+  ["India", "$242"],
+  ["China", "$515"],
+  ["United Kingdom", "$60"],
+  ["Saudi Arabia", "$319"],
+  ["Brazil", "$288"],
+  ["Vietnam", "$223"],
+];
+
+const cibtSteps = [
+  ["Tell us where you're traveling", "Enter your destination and passport country. We show exactly what you need."],
+  ["Upload your documents", "Securely upload your passport and supporting documents from any device."],
+  ["Expert review", "A specialist checks every detail before anything goes to the consulate."],
+  ["Track your application", "Follow every step in real time, with updates by email and text."],
+  ["Passport returned", "Your passport and visa come back by tracked courier."],
+];
+
+const cibtArticles = [
+  ["Visa Update", "India eVisa now accepts 30-day multiple-entry applications", "What changed for US travelers, the new fee schedule and how long approvals are taking.", "Nov 12, 2026"],
+  ["Passport Tips", "How to renew a passport without missing your trip", "Processing times by service level and when it makes sense to expedite.", "Nov 5, 2026"],
+  ["Destination Guide", "Traveling to Saudi Arabia: visa options for 2026", "Tourist eVisa, business visits and Umrah, compared side by side.", "Oct 28, 2026"],
+];
+
+const destinationCard = (country, fromPrice) =>
+  cibtEl("DestinationCard", {
+    country,
+    fromPrice,
+    image: cibtImg(600, 400, country),
+    pillLeft: "eVisa available",
+    pillRight: "8+ days",
+    buttonLabel: "Apply Now",
+    link: urlLink("#"),
+  });
+
+const HOME_PAGE_BLOCKS = [
+  // 1. Hero: Banner100 holding a headline and the requirement-check mock form.
+  cibtEl(
+    "Banner100",
+    {
+      theme: "dark",
+      backgroundType: "none",
+      fullWidth: true,
+      alignment: "left",
+      content: {
+        blocks: [
+          {
+            "@type": "@builder.io/sdk:Element",
+            responsiveStyles: {
+              large: {
+                display: "flex",
+                flexDirection: "column",
+                gap: "32px",
+                width: "100%",
+                maxWidth: "1200px",
+                margin: "0 auto",
+                padding: "80px max(24px, calc((100% - 1200px) / 2))",
               },
-              {
-                headline: "How do I edit this page visually?",
-                content: {
-                  blocks: [
-                    {
-                      "@type": "@builder.io/sdk:Element",
-                      component: {
-                        name: "Text",
-                        options: {
-                          text: "<p>Open your Builder.io space and navigate to <strong>Pages</strong>. Click the <em>Home</em> entry to open it in the visual editor. From there you can drag-and-drop components, edit text inline, and publish changes without touching code.</p>",
-                        },
-                      },
-                    },
-                  ],
-                },
-              },
-              {
-                headline: "How do I add a new page?",
-                content: {
-                  blocks: [
-                    {
-                      "@type": "@builder.io/sdk:Element",
-                      component: {
-                        name: "Text",
-                        options: {
-                          text: "<p>In Builder.io, go to <strong>Pages → New Entry</strong>. Set the URL path (e.g. <code>/about</code>), add your components, and publish. The Next.js catch-all route (<code>[[...page]]</code>) automatically serves every published page entry.</p>",
-                        },
-                      },
-                    },
-                  ],
-                },
-              },
-              {
-                headline: "How do I add my own components?",
-                content: {
-                  blocks: [
-                    {
-                      "@type": "@builder.io/sdk:Element",
-                      component: {
-                        name: "Text",
-                        options: {
-                          text: "<p>Create a folder under <code>packages/components/components/{category}/{Name}/</code> with an <code>index.tsx</code> and a <code>{Name}.builder.registration.tsx</code>. Register it in the matching <code>registry/{category}.ts</code> barrel and add it to an insert menu. Run <code>/new-component</code> in Claude Code to scaffold everything automatically.</p>",
-                        },
-                      },
-                    },
-                  ],
-                },
-              },
-              {
-                headline: "How do I manage the header and footer navigation?",
-                content: {
-                  blocks: [
-                    {
-                      "@type": "@builder.io/sdk:Element",
-                      component: {
-                        name: "Text",
-                        options: {
-                          text: "<p>Navigation menus are stored in the <strong>navigation</strong> data model in Builder.io. Edit the <em>primary-navigation</em> entry to update the header menu and the <em>footer-navigation</em> entry for the footer. Changes publish instantly without a redeploy.</p>",
-                        },
-                      },
-                    },
-                  ],
-                },
-              },
-              {
-                headline: "How do I set up URL redirects?",
-                content: {
-                  blocks: [
-                    {
-                      "@type": "@builder.io/sdk:Element",
-                      component: {
-                        name: "Text",
-                        options: {
-                          text: "<p>Open the <strong>url-redirect</strong> data model in Builder.io and edit the <em>redirects</em> entry. Add rows with <em>urlFrom</em>, <em>urlTo</em>, and whether it is permanent (308) or temporary (307). Redirect rules are applied by Next.js on the next deploy.</p>",
-                        },
-                      },
-                    },
-                  ],
-                },
-              },
+              small: { padding: "40px 16px", gap: "24px" },
+            },
+            children: [
+              cibtHeadline("Travel Visas, Passports & Document Services. Accuracy Guaranteed.", "h1"),
+              cibtEl("Text", {
+                text: "<p>Fast, accurate and guaranteed. Tell us about your trip and we will tell you exactly what you need.</p>",
+              }),
+              cibtEl("MockSelectForm", {
+                title: "Check your visa requirements",
+                layout: "card",
+                fields: [
+                  cibtSelect("I hold a passport from", "Select country", "United States, Canada, United Kingdom, Australia, Germany"),
+                  cibtSelect("State of residence", "Select state", "Florida, New York, California, Texas, Illinois"),
+                  cibtSelect("I am traveling to", "Select country", "India, China, United Kingdom, Saudi Arabia, Brazil, Vietnam"),
+                  cibtSelect("I am traveling for", "Select trip purpose", "Tourism, Business, Transit, Study"),
+                ],
+                addOns: [],
+                buttonLabel: "Check Requirements",
+                buttonOutlined: false,
+                resultText:
+                  "Demo result: a tourist eVisa is available, about 4 business days, from $242. (Sample data only, no lookup is performed.)",
+              }),
             ],
           },
-        },
-        responsiveStyles: {
-          large: { display: "block" },
-        },
+        ],
       },
+    }
+  ),
+
+  // 2. Stats band: Columns with one Stat per column.
+  cibtBand(
+    [
+      cibtColumns(
+        [
+          [cibtEl("Stat", { value: "10M+", label: "Applications processed" })],
+          [cibtEl("Stat", { value: "35+", label: "Years of visa & travel expertise" })],
+          [cibtEl("Stat", { value: "79", label: "Offices worldwide" })],
+          [cibtEl("Stat", { value: "29", label: "Countries" })],
+          [cibtEl("Stat", { value: "1,700+", label: "Experts worldwide" })],
+        ],
+        16,
+        "mobile"
+      ),
     ],
-  },
+    { background: "#f6f1e6", padding: "40px max(24px, calc((100% - 1200px) / 2))" }
+  ),
+
+  // 3. Services: Headline plus four alternating FeatureRows.
+  cibtBand([
+    cibtHeadline("Everything you need to travel, handled for you", "h2"),
+    ...cibtServiceRows.map((r) =>
+      cibtEl("FeatureRow", {
+        eyebrow: r.eyebrow,
+        heading: r.heading,
+        body: r.body,
+        checklist: r.checklist.map((text) => ({ text })),
+        linkLabel: r.linkLabel,
+        link: urlLink("#"),
+        image: cibtImg(800, 600, r.heading),
+        imageAlt: r.heading,
+        reverse: r.reverse,
+        badgeNumber: r.badgeNumber,
+        badgeColor: r.badgeColor,
+        fullHeightImage: false,
+        content: { blocks: [] },
+      })
+    ),
+  ]),
+
+  // 4. Destinations: navy band with six DestinationCards.
+  cibtBand(
+    [
+      cibtHeadline("Top visa destination countries", "h2"),
+      cibtEl("Text", {
+        text: "<p>Most popular destinations among CIBTvisas travelers right now. View requirements and apply online in minutes.</p>",
+      }),
+      cibtColumns(cibtDestinations.slice(0, 3).map(([c, p]) => [destinationCard(c, p)])),
+      cibtColumns(cibtDestinations.slice(3).map(([c, p]) => [destinationCard(c, p)])),
+      cibtEl("Button", { label: "View all Countries", href: urlLink("#"), outlined: true }),
+    ],
+    { background: "#0f3a47", dark: true }
+  ),
+
+  // 5. Estimator: Headline plus an inline MockSelectForm with add-ons.
+  cibtBand([
+    cibtHeadline("Know your costs, before you apply", "h2"),
+    cibtEl("Text", {
+      text: "<p>No hidden fees. Enter your country of residence, destination, and document type to see a full cost breakdown before you start your application.</p>",
+    }),
+    cibtEl("MockSelectForm", {
+      layout: "inline",
+      fields: [
+        cibtSelect("State of residence", "Select state", "Florida, New York, California, Texas, Illinois"),
+        cibtSelect("Destination country", "Select country", "India, China, United Kingdom, Saudi Arabia, Brazil, Vietnam"),
+        cibtSelect("Document type", "Select document", "Tourist visa, Business visa, Passport renewal, Apostille"),
+      ],
+      // Placeholder labels: the design repeats one label three times, so these are sample copy.
+      addOns: [
+        { label: "Passport valid 6+ months" },
+        { label: "Expedited processing" },
+        { label: "Courier return shipping" },
+      ],
+      buttonLabel: "Get Estimate",
+      buttonOutlined: true,
+      resultText: "Demo estimate: $242 government fee + $89 service fee = $331. (Sample data only.)",
+    }),
+  ]),
+
+  // 6. Steps: Columns with the heading on the left and five Steps on the right.
+  cibtBand(
+    [
+      cibtColumns([
+        [
+          cibtHeadline("Your visa in a few steps", "h2"),
+          cibtEl("Text", {
+            text: "<p>You tell us about your trip. We take it from there, and you can track every step in real time.</p>",
+          }),
+        ],
+        cibtSteps.map(([title, body], i) =>
+          cibtEl("Step", { number: i + 1, title, body, isLast: i === cibtSteps.length - 1 })
+        ),
+      ]),
+    ],
+    { background: "#ffffff" }
+  ),
+
+  // 7. Why choose: navy band with copy on the left and the comparison table on the right.
+  cibtBand(
+    [
+      cibtColumns([
+        [
+          cibtHeadline("Why Choose CIBTvisas?", "h2"),
+          cibtEl("Text", {
+            text: "<p>Consulates reject applications with even small mistakes. Our specialists catch them first.</p><p>Questions? Talk to a specialist</p><p><strong>1-800-929-2428</strong></p>",
+          }),
+        ],
+        [
+          cibtEl("ComparisonTable", {
+            otherHeading: "Applying direct",
+            ourHeading: "CIBTvisas",
+            rows: [
+              { label: "Document review before the consulate receives it", otherValue: "no", ourValue: "yes" },
+              { label: "Consulate appointment booked for you", otherValue: "no", ourValue: "yes" },
+              { label: "Submission to the correct consulate for your state", otherValue: "You figure it out", ourValue: "yes" },
+              { label: "Passport returned by tracked courier", otherValue: "Pick up in person", ourValue: "yes" },
+              { label: "A specialist who answers every question", otherValue: "No", ourValue: "yes" },
+              { label: "One all-in price known up front", otherValue: "Fees vary", ourValue: "yes" },
+            ],
+          }),
+        ],
+      ]),
+    ],
+    { background: "#0f3a47", dark: true }
+  ),
+
+  // 8. Client portal: FeatureRow (no badge) with an email mock form as its child.
+  cibtBand([
+    cibtEl("FeatureRow", {
+      eyebrow: "Client portal for businesses",
+      heading: "A client portal for any business, set up in minutes",
+      body: "Order visas and passports for your whole team, track every traveler and download invoices and reports in one place.",
+      checklist: [
+        { text: "Manage travelers and orders together" },
+        { text: "Invoices and reporting on demand" },
+        { text: "Dedicated account specialist" },
+      ],
+      linkLabel: "Request a Consultation",
+      link: urlLink("#"),
+      image: cibtImg(800, 1000, "Client portal"),
+      imageAlt: "Client portal",
+      reverse: false,
+      fullHeightImage: true,
+      content: {
+        blocks: [
+          cibtEl("MockSelectForm", {
+            layout: "inline",
+            fields: [],
+            addOns: [],
+            emailPlaceholder: "Enter your email",
+            buttonLabel: "Activate Your Portal",
+            buttonOutlined: true,
+            footnote: "Free to set up. No minimum order volume.",
+            resultText: "Demo: your portal would be activated and a welcome email sent. (No data is submitted.)",
+          }),
+        ],
+      },
+    }),
+  ]),
+
+  // 9. Articles: Headline plus three ArticleCards and an outlined Button.
+  cibtBand([
+    cibtHeadline("Know before you go", "h2"),
+    cibtEl("Text", {
+      text: "<p>Visa rules, entry requirements, and passport processing times change fast. Stay current on travel requirements.</p>",
+    }),
+    cibtColumns(
+      cibtArticles.map(([tag, title, excerpt, date]) => [
+        cibtEl("ArticleCard", {
+          tag,
+          title,
+          excerpt,
+          date,
+          image: cibtImg(600, 400, tag),
+          link: urlLink("#"),
+        }),
+      ])
+    ),
+    cibtEl("Button", { label: "Browse all Guides & Updates", href: urlLink("#"), outlined: true }),
+  ]),
 ];
 
 const ADD_MODEL = gql`
@@ -1109,10 +1242,10 @@ async function migrateNavEntryLinks(name) {
 // write fails because the model is missing, this fails soft: it warns, returns null, and
 // ensureSiteContext leaves defaultHeader/defaultFooter unset. The site then
 // renders the bare Header/Footer. Re-run after the model exists.
-async function ensureSymbol(name, componentName, navId, theme) {
+async function ensureSymbol(name, componentName, navId, theme, extraOptions = {}, leadingBlocks = []) {
   const existing = await getEntry(SYMBOL_MODEL_NAME, name, true);
-  if (existing) {
-    console.log(`• Symbol "${name}" already exists — skipping seed.`);
+  if (existing && !REFRESH_SYMBOLS) {
+    console.log(`• Symbol "${name}" already exists — skipping seed (pass --refresh-symbols to overwrite its blocks).`);
     return existing.id;
   }
   // Same Gen 2 element shape as the home page blocks, with a stable id (a hash
@@ -1120,7 +1253,7 @@ async function ensureSymbol(name, componentName, navId, theme) {
   // `theme` is set explicitly so the editor's Theme dropdown shows it (Builder
   // only applies an input's defaultValue to newly inserted blocks). No `logo`:
   // the component falls back to the Site context logo.
-  const options = { theme };
+  const options = { theme, ...extraOptions };
   if (navId) options.navigation = referenceValue(NAV_MODEL_NAME, navId);
   const block = {
     "@type": "@builder.io/sdk:Element",
@@ -1128,6 +1261,16 @@ async function ensureSymbol(name, componentName, navId, theme) {
     id: `builder-${createHash("sha1").update(name).digest("hex").slice(0, 32)}`,
     component: { name: componentName, options },
   };
+  if (existing) {
+    const patch = await fetch(writeUpdateApi(SYMBOL_MODEL_NAME, existing.id), {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${PRIVATE_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ data: { blocks: [...leadingBlocks, block] } }),
+    });
+    if (!patch.ok) throw new Error(`Write API failed (${patch.status}): ${await patch.text()}`);
+    console.log(`✓ Refreshed symbol "${name}" (id: ${existing.id}).`);
+    return existing.id;
+  }
   const res = await fetch(writeApi(SYMBOL_MODEL_NAME), {
     method: "POST",
     headers: {
@@ -1137,7 +1280,7 @@ async function ensureSymbol(name, componentName, navId, theme) {
     body: JSON.stringify({
       name,
       published: "published",
-      data: { blocks: [block] },
+      data: { blocks: [...leadingBlocks, block] },
     }),
   });
   if (!res.ok) {
@@ -1495,8 +1638,33 @@ async function main() {
 
   // Default header/footer symbols (null when the symbol model is missing), then
   // point the site context at them.
-  const headerSymbolId = await ensureSymbol(HEADER_SYMBOL_NAME, "Header", headerNavId, "light");
-  const footerSymbolId = await ensureSymbol(FOOTER_SYMBOL_NAME, "Footer", footerNavId, "dark");
+  const headerSymbolId = await ensureSymbol(
+    HEADER_SYMBOL_NAME,
+    "Header",
+    headerNavId,
+    "light",
+    { ctaLabel: "Sign In", ctaLink: urlLink("#") },
+    [cibtEl("UtilityBar", { label: "Access your client portal", link: urlLink("#") })]
+  );
+  const footerLink = (text) => ({ text, link: urlLink("#") });
+  const footerSymbolId = await ensureSymbol(FOOTER_SYMBOL_NAME, "Footer", footerNavId, "dark", {
+    wordmarkPrimary: "CIBT",
+    wordmarkSecondary: "visas",
+    tagline: "Fast, accurate, guaranteed visa and passport services.",
+    phone: "1-800-929-2428",
+    languageLabel: "United States · English",
+    linkGroups: [
+      { heading: "Services", links: ["Visas", "Passports", "Document Services", "eVisas & ETAs", "Check Visa Requirements"].map(footerLink) },
+      { heading: "For Business", links: ["CIBTvisas for Business", "TMCs", "Corporations", "Cruise Lines", "Tour Operators", "Travel Agents", "Meetings & Events"].map(footerLink) },
+      { heading: "Support", links: ["Order Status", "Contact Us", "FAQs", "Worldwide Offices", "Sign Up for Visa Alerts"].map(footerLink) },
+      { heading: "Company", links: ["About CIBT", "Leadership", "Careers", "News & Updates", "Reviews"].map(footerLink) },
+    ],
+    clientsHeading: "Clients",
+    clientsButtonLabel: "Access Your Client Portal",
+    clientsButtonLink: urlLink("#"),
+    clientsCaption: "Manage travelers, invoices, and reporting.",
+    legalLinks: ["Terms", "Privacy", "Cookie Settings", "ISO 27001", "BBB A+", "TRAC"].map(footerLink),
+  });
   if (hasModel(MODEL_NAME)) {
     await ensureSiteContext(headerSymbolId, footerSymbolId);
   }

@@ -2,7 +2,7 @@
 const config = {
   plugins: {
     tailwindcss: {
-      config: '../app-0/tailwind.config.js'
+      config: '../cibtvisas/tailwind.config.js'
     },
     autoprefixer: {},
   },

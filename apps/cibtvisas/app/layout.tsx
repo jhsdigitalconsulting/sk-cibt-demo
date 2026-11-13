@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Nothing_You_Could_Do } from "next/font/google";
+import { Poppins, Nothing_You_Could_Do, Source_Serif_4 } from "next/font/google";
 import "../styles/globals.css";
 import { SiteContextProvider } from "@repo/components";
 import { getSiteContext } from "../lib/builder";
@@ -18,6 +18,13 @@ const fontAccent = Nothing_You_Could_Do({
   display: "swap",
 });
 
+const fontSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   icons: {
     icon: { url: "/favicon.ico", type: "image/png" },
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#EA633F",
+  themeColor: "#0F3A47",
 };
 
 export default async function RootLayout({
@@ -44,7 +51,7 @@ export default async function RootLayout({
   const siteContext = await getSiteContext("en");
 
   return (
-    <html lang="en">
+    <html lang="en" className={fontSerif.variable}>
       <head>
         <link
           rel="stylesheet"

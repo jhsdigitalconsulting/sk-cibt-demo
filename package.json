@@ -17,9 +17,9 @@
     "lint": "turbo run lint",
     "storybook": "turbo run storybook",
     "build-storybook": "turbo run build-storybook",
-    "dev:app-0": "turbo run dev --filter=app-0",
+    "dev:cibtvisas": "turbo run dev --filter=cibtvisas",
     "dev:storybook": "turbo run storybook --filter=storybook-app",
-    "build:app-0": "turbo run build --filter=app-0",
+    "build:cibtvisas": "turbo run build --filter=cibtvisas",
     "build:storybook": "turbo run build-storybook --filter=storybook-app",
     "build:plugins": "pnpm --filter builder-plugins build && pnpm --filter @jhsdc/builder-input-types build",
     "dev:plugin": "pnpm --filter @jhsdc/builder-input-types dev"

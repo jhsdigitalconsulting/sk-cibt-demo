@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ModelReference, Navigation, Themeable } from "@repo/types";
+import { LinkValue, ModelReference, Navigation, Themeable } from "@repo/types";
+import { resolveLinkHref, shouldOpenInNewTab } from "../../../utils/links";
 import { getNavItems } from "../../../utils/navigation";
 import { useSiteContext } from "../../../contexts/SiteContextProvider";
 import { HeaderNavItem } from "./HeaderNavItem";
@@ -12,6 +13,8 @@ import { MobileMenu } from "./MobileMenu";
 interface HeaderProps extends Themeable {
   logo?: string;
   navigation?: ModelReference;
+  ctaLabel?: string;
+  ctaLink?: LinkValue;
 }
 
 const defaultNavigation: Navigation = {
@@ -41,7 +44,7 @@ const defaultNavigation: Navigation = {
   lastUpdatedBy: "",
 };
 
-const Header = ({ navigation, logo, theme = "light" }: HeaderProps) => {
+const Header = ({ navigation, logo, theme = "light", ctaLabel, ctaLink }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navItems = getNavItems(navigation, defaultNavigation);
@@ -92,6 +95,17 @@ const Header = ({ navigation, logo, theme = "light" }: HeaderProps) => {
               />
             ))}
           </nav>
+
+          {ctaLabel && (
+            <a
+              href={resolveLinkHref(ctaLink)}
+              {...(shouldOpenInNewTab(ctaLink) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="inline-block ml-auto lg:ml-6 mr-2 lg:mr-0 rounded-lg px-3 lg:px-4 py-2 text-sm font-medium text-white whitespace-nowrap"
+              style={{ backgroundColor: "var(--cibt-teal, #1f7a9a)" }}
+            >
+              {ctaLabel}
+            </a>
+          )}
 
           {/* Hamburger (mobile) */}
           <button

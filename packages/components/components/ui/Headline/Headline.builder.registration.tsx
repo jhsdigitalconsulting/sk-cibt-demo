@@ -17,10 +17,16 @@ export const registration: RegisteredComponent[] = [
         helperText: "HTML heading level for SEO and accessibility",
       },
       {
-        name: "children",
+        name: "text",
         type: "richText",
         defaultValue: "Your headline text here",
         helperText: "The headline text content",
+      },
+      {
+        name: "children",
+        type: "richText",
+        hideFromUI: true,
+        helperText: "Legacy text field, use Text instead",
       },
       {
         name: "className",

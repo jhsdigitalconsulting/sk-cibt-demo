@@ -4,15 +4,20 @@ import { Heroic } from "@repo/types";
 interface HeadlineProps extends Heroic {
   className?: string;
   level?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-  children: ReactNode;
+  // Preferred text input. Builder overrides a `children` option with the
+  // block's (empty) child list, so editor content is authored in `text`.
+  text?: string;
+  children?: ReactNode;
 }
 
 const Headline: FC<HeadlineProps> = ({ 
   isHero = false,
   level = "h3",
   className = "", 
-  children 
+  text,
+  children: childrenProp
 }) => {
+  const children = text || childrenProp;
 
   const HeadingTag = isHero ? "h1" : level;
   
