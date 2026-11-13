@@ -34,40 +34,42 @@ const DestinationCard: FC<DestinationCardProps> = ({
   const href = resolveLinkHref(link);
   const newTab = shouldOpenInNewTab(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <div className="bg-white text-cibt-navy rounded-xl overflow-hidden flex flex-col h-full">
-      <div className="relative aspect-[4/3] w-full">
-        {imageUrl && (
-          <Image
-            src={imageUrl}
-            alt={country}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 360px"
-          />
+    <div className="relative isolate overflow-hidden rounded-2xl text-white aspect-[4/5] w-full h-full flex flex-col justify-between bg-cibt-navy">
+      {imageUrl && (
+        <Image
+          src={imageUrl}
+          alt={country}
+          fill
+          className="object-cover -z-20"
+          sizes="(max-width: 768px) 100vw, 360px"
+        />
+      )}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/10 to-transparent" aria-hidden="true" />
+      <div className="flex items-start justify-between gap-2 p-3">
+        {pillLeft ? (
+          <span className="whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-semibold text-cibt-navy">{pillLeft}</span>
+        ) : (
+          <span />
+        )}
+        {pillRight && (
+          <span className="whitespace-nowrap rounded-full bg-black px-4 py-1 text-xs font-semibold text-white">{pillRight}</span>
         )}
       </div>
-      <div className="p-5 flex flex-col gap-3 flex-grow">
-        <h4 className="!my-0 text-xl font-semibold">{country}</h4>
-        <p className="!my-0 text-sm">
-          from <span className="font-bold text-lg">{fromPrice}</span>
-        </p>
-        {(pillLeft || pillRight) && (
-          <div className="flex flex-wrap gap-2">
-            {pillLeft && (
-              <span className="whitespace-nowrap rounded-full bg-cibt-cream px-3 py-1 text-xs">{pillLeft}</span>
-            )}
-            {pillRight && (
-              <span className="whitespace-nowrap rounded-full bg-cibt-cream px-3 py-1 text-xs">{pillRight}</span>
-            )}
-          </div>
-        )}
-        <a
-          href={href}
-          {...newTab}
-          className="mt-auto inline-block text-center rounded-lg bg-cibt-crimson text-white px-4 py-2 text-sm font-medium hover:opacity-90"
-        >
-          {label}
-        </a>
+      <div className="p-4 flex flex-col gap-2">
+        <h4 className="!my-0 text-3xl lg:text-4xl font-bold leading-tight text-white">{country}</h4>
+        <div className="flex items-center justify-between gap-2">
+          <p className="!my-0 text-xs">
+            from <span className="font-bold text-base">{fromPrice}</span>
+          </p>
+          <a
+            href={href}
+            {...newTab}
+            className="inline-flex items-center gap-2 rounded-md bg-white text-cibt-navy px-4 py-2 text-xs font-semibold hover:opacity-90"
+          >
+            {label}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </div>
   );
