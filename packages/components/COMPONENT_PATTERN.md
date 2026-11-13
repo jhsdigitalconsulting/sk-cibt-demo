@@ -113,15 +113,15 @@ file:
 
 ## 4. App-layer ownership
 
-The shared package provides **defaults**; the app (`apps/app-0`) decides what actually
+The shared package provides **defaults**; the app (`apps/cibtvisas`) decides what actually
 ships to its Builder.io editor:
 
-- **`apps/app-0/registry/index.ts`** — composes the final `customComponents` (defaults to
+- **`apps/cibtvisas/registry/index.ts`** — composes the final `customComponents` (defaults to
   the package's full list; can omit / override / append).
-- **`apps/app-0/registry/insert-menus.ts`** — chooses which menus appear (defaults to all
+- **`apps/cibtvisas/registry/insert-menus.ts`** — chooses which menus appear (defaults to all
   of the package's `INSERT_MENUS`).
-- **`apps/app-0/registry/design-tokens.ts`** — package metric tokens merged with app colors.
-- **`apps/app-0/registry/register.ts`** (`"use client"`) — the **only** place that calls
+- **`apps/cibtvisas/registry/design-tokens.ts`** — package metric tokens merged with app colors.
+- **`apps/cibtvisas/registry/register.ts`** (`"use client"`) — the **only** place that calls
   `register("insertMenu", ...)` / `registerDesignTokens(...)`.
 
 ### Insert menus
