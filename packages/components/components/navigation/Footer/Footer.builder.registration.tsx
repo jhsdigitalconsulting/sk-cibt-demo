@@ -31,6 +31,42 @@ export const registration: RegisteredComponent[] = [
         helperText:
           "Pick the Navigation entry shown here. Leave empty to use the built-in default menu.",
       },
+      { name: "wordmarkPrimary", type: "string", helperText: "Text logo, first part (colored), e.g. CIBT. Overrides the logo image in the multi-column layout." },
+      { name: "wordmarkSecondary", type: "string", helperText: "Text logo, second part (white), e.g. visas." },
+      { name: "tagline", type: "string", helperText: "Short line under the logo (multi-column layout)." },
+      { name: "phone", type: "string", helperText: "Phone number shown under the tagline." },
+      { name: "languageLabel", type: "string", helperText: "Static language selector label, e.g. United States · English." },
+      {
+        name: "linkGroups",
+        type: "list",
+        friendlyName: "Link Columns",
+        helperText: "Adding columns switches the footer to the multi-column layout.",
+        subFields: [
+          { name: "heading", type: "string", required: true },
+          {
+            name: "links",
+            type: "list",
+            subFields: [
+              { name: "text", type: "string", required: true },
+              { name: "link", type: "CMSLink", defaultValue: { type: "url", href: "#" } },
+            ],
+          },
+        ],
+      },
+      { name: "clientsHeading", type: "string", helperText: "Heading of the client portal column." },
+      { name: "clientsButtonLabel", type: "string" },
+      { name: "clientsButtonLink", type: "CMSLink", defaultValue: { type: "url", href: "#" } },
+      { name: "clientsCaption", type: "string" },
+      {
+        name: "legalLinks",
+        type: "list",
+        friendlyName: "Legal Links",
+        helperText: "Links in the bottom bar, shown separated by dots.",
+        subFields: [
+          { name: "text", type: "string", required: true },
+          { name: "link", type: "CMSLink", defaultValue: { type: "url", href: "#" } },
+        ],
+      },
       {
         name: "socialNetworks",
         type: "list",

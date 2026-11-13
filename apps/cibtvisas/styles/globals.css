@@ -18,20 +18,32 @@
       "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
 
-    /* Brand Color Variables — Chameleon Collective palette */
-    --primary-dark: #121212; /* CC Black */
+    /* CIBTvisas palette (judged from design screenshots) */
+    --cibt-navy: #0f3a47;
+    --cibt-cream: #f6f1e6;
+    --cibt-crimson: #b3262d;
+    --cibt-teal: #1f7a9a;
+    --cibt-green: #2f8f5b;
+    --cibt-amber: #c98a12;
+    --font-serif:
+      var(--font-source-serif), Georgia, "Times New Roman", serif;
+
+    /* Brand Color Variables — legacy names, remapped to the CIBTvisas palette
+       so the shared themes and components pick it up without code changes.
+       black -> navy, parchment -> cream, burnt sienna -> crimson. */
+    --primary-dark: var(--cibt-navy); /* navy */
     --primary-light: #ffffff; /* CC White */
-    --primary-parchment: #eae4c8; /* CC Parchment — warm cream page canvas */
-    --secondary-light: #f3f3f3; /* CC Off-White */
-    --secondary-dark: #5b5b5b; /* CC Mid-Gray */
-    --accent-purple: #ea633f; /* CC Burnt Sienna — primary accent */
-    --accent-green: #e8eb74; /* CC Straw — secondary accent */
-    --accent-magenta: #f78d1e; /* CC Orange */
-    --accent-cyan: #88e8f0; /* CC Electric Blue — tertiary accent */
-    --accent-teal: #0097a7; /* CC Teal */
-    --accent-light-purple: #ced167; /* CC Straw Dark */
-    --primary-cyan: #88e8f0; /* CC Electric Blue */
-    --primary-accent: #ea633f; /* CC Burnt Sienna (same as --accent-purple) */
+    --primary-parchment: var(--cibt-cream); /* cream */
+    --secondary-light: #f4f1ea; /* off-white */
+    --secondary-dark: #4b5d64; /* muted slate */
+    --accent-purple: var(--cibt-crimson); /* crimson — primary accent */
+    --accent-green: var(--cibt-green); /* green */
+    --accent-magenta: var(--cibt-amber); /* amber */
+    --accent-cyan: #8fd0e0; /* light teal for dark bands */
+    --accent-teal: var(--cibt-teal); /* teal-blue */
+    --accent-light-purple: #d9a441; /* light amber */
+    --primary-cyan: #8fd0e0;
+    --primary-accent: var(--cibt-crimson);
 
     /* Legacy Theme Colors */
     --theme-light-heading: var(--accent-purple);
@@ -39,7 +51,7 @@
     --theme-accent-heading: var(--primary-light);
 
     /* Default Theme-aware Properties — Parchment canvas (CC default page bg) */
-    --theme-bg: var(--primary-parchment);
+    --theme-bg: var(--primary-light);
     --theme-text: var(--primary-dark);
     --theme-heading: var(--primary-dark);
     --theme-heading-alt: var(--accent-purple);
@@ -86,6 +98,12 @@
 
   h4 {
     @apply text-lg font-medium mb-3;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
   }
 
   h5 {

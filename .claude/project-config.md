@@ -10,4 +10,4 @@ populated by `pnpm configure`. You can also edit it by hand.
 - Base URL: 
 
 ## Vercel
-- Project name: app-0
+- Project name: cibt-demo

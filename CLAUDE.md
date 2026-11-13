@@ -42,9 +42,9 @@ pnpm build-storybook
 
 **App-specific commands:**
 ```bash
-pnpm dev:app-0          # Start app-0 development server
+pnpm dev:cibtvisas          # Start cibtvisas development server
 pnpm dev:storybook      # Start storybook development server
-pnpm build:app-0        # Build app-0 application
+pnpm build:cibtvisas        # Build cibtvisas application
 pnpm build:storybook    # Build storybook
 ```
 
@@ -71,14 +71,14 @@ This is a Turborepo monorepo with a Next.js 16 **App Router** application built 
 - `pnpm-workspace.yaml` - pnpm workspace definitions
 
 **Applications (`apps/`):**
-- `apps/app-0/` - Main Next.js application (App Router)
+- `apps/cibtvisas/` - Main Next.js application (App Router)
 - `apps/storybook/` - Storybook application for component documentation
 
 **Packages (`packages/`):**
 - `packages/components/` - Shared component library (`@repo/components`)
 - `packages/types/` - Shared TypeScript type definitions (`@repo/types`)
 
-### App Router Structure (`apps/app-0/app/`)
+### App Router Structure (`apps/cibtvisas/app/`)
 - `layout.tsx` - Root layout
 - `[[...page]]/` - Catch-all route rendering Builder.io page content
 - `blogs/` - Blog list and `[handle]` article routes
@@ -98,8 +98,8 @@ This is a Turborepo monorepo with a Next.js 16 **App Router** application built 
 
 **Styling:**
 - `packages/components/tailwind-theme.json` - Shared design-token source of truth (consumed by every app's Tailwind config and the DesignKitOverview component)
-- `apps/app-0/tailwind.config.js` - Tailwind configuration spreading the shared theme
-- `apps/app-0/styles/themes/` - CSS theme files for light/dark/accent themes
+- `apps/cibtvisas/tailwind.config.js` - Tailwind configuration spreading the shared theme
+- `apps/cibtvisas/styles/themes/` - CSS theme files for light/dark/accent themes
 
 ### Component Organization
 
@@ -126,7 +126,7 @@ This is a Turborepo monorepo with a Next.js 16 **App Router** application built 
   component's `registration`; `registry/index.ts` combines them into `customComponents`.
 - Shared, pre-widened input bundles live in `packages/components/registry/shared.ts` (the
   single cast site) — import `themeableInputs`, `withImage()`, etc. from there.
-- The **app layer** (`apps/app-0/registry/`) owns the final component list, insert menus, and
+- The **app layer** (`apps/cibtvisas/registry/`) owns the final component list, insert menus, and
   design tokens; the package only provides defaults.
 - Stories are **co-located** with each component (not under `apps/storybook/stories/`); the
   Storybook glob already picks them up.
@@ -148,13 +148,13 @@ This project uses the Gen 2 React SDK (`@builder.io/sdk-react`), which is built 
 
 **URL Redirects (`url-redirect` model):**
 - Redirect rules live in the Builder.io `url-redirect` data model, not in code. Each entry holds a `redirects` list; each rule has `urlFrom`, `urlTo`, and `permanentRedirect` (308 vs 307).
-- `apps/app-0/lib/redirects.ts` fetches every entry at **build time** via `fetchEntries` and maps the rules into the Next.js `redirects()` config in `apps/app-0/next.config.ts`.
+- `apps/cibtvisas/lib/redirects.ts` fetches every entry at **build time** via `fetchEntries` and maps the rules into the Next.js `redirects()` config in `apps/cibtvisas/next.config.ts`.
 - The fetch fails open — a missing model or network error logs and returns zero redirects rather than breaking the build.
-- The model and a sample rule are provisioned by `scripts/seed-builder.mjs` (`pnpm --filter app-0 init:builder`).
+- The model and a sample rule are provisioned by `scripts/seed-builder.mjs` (`pnpm --filter cibtvisas init:builder`).
 - Changes take effect on the next deploy. For request-time redirects (very large rule sets or per-domain logic), move to a `proxy.ts`/middleware approach reading a generated JSON file.
 
 **Header & footer symbols:**
-- The header and footer are Builder.io symbols resolved by `apps/app-0/components/SiteHeader.tsx` / `SiteFooter.tsx`: the page's `data.header` / `data.footer` override first, then the Site context's `data.defaultHeader` / `data.defaultFooter`, then the bare `<Header />` / `<Footer />` from `@repo/components`.
+- The header and footer are Builder.io symbols resolved by `apps/cibtvisas/components/SiteHeader.tsx` / `SiteFooter.tsx`: the page's `data.header` / `data.footer` override first, then the Site context's `data.defaultHeader` / `data.defaultFooter`, then the bare `<Header />` / `<Footer />` from `@repo/components`.
 - Routes render through `components/PageShell.tsx` (wrapper, header, `<main id="main-content">`, footer) rather than using `Header`/`Footer` directly. Pass `siteContext` and the page's overrides.
 - A missing or deleted symbol falls back to the bare component, so a header and footer always render.
 - The route `/section-editors/symbol/[name]` loads a symbol by name in the editor (`_` gives an empty canvas); publishing a symbol revalidates the whole site layout.

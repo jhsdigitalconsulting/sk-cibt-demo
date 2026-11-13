@@ -3,6 +3,7 @@ import { registration as header } from "../components/navigation/Header/Header.b
 import { registration as centerLogoHeader } from "../components/navigation/CenterLogoHeader/CenterLogoHeader.builder.registration";
 import { registration as footer } from "../components/navigation/Footer/Footer.builder.registration";
 import { registration as verticalNavigation } from "../components/navigation/VerticalNavigation/VerticalNavigation.builder.registration";
+import { registration as utilityBar } from "../components/navigation/UtilityBar/UtilityBar.builder.registration";
 
 // Each navigation component owns its own Builder registration alongside its
 // implementation. This barrel just concatenates them in display order.
@@ -11,4 +12,5 @@ export const navigationComponents: RegisteredComponent[] = [
   ...centerLogoHeader,
   ...footer,
   ...verticalNavigation,
+  ...utilityBar,
 ];

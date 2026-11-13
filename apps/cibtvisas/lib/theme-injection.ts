@@ -5,23 +5,23 @@ const THEME_CSS = `
 /* Theme CSS for Builder.io Preview Environment */
 /* Base theme-aware CSS custom properties */
 :root {
-  /* Brand Color Variables — Chameleon Collective palette */
-  --primary-dark: #121212;
+  /* Brand Color Variables — CIBTvisas palette (keep in sync with styles/globals.css) */
+  --primary-dark: #0f3a47;
   --primary-light: #ffffff;
-  --primary-parchment: #eae4c8;
-  --secondary-light: #f3f3f3;
-  --secondary-dark: #5b5b5b;
-  --accent-purple: #ea633f;
-  --accent-green: #e8eb74;
-  --accent-magenta: #f78d1e;
-  --accent-cyan: #88e8f0;
-  --accent-teal: #0097a7;
-  --accent-light-purple: #ced167;
-  --primary-cyan: #88e8f0;
-  --primary-accent: #ea633f;
+  --primary-parchment: #f6f1e6;
+  --secondary-light: #f4f1ea;
+  --secondary-dark: #4b5d64;
+  --accent-purple: #b3262d;
+  --accent-green: #2f8f5b;
+  --accent-magenta: #c98a12;
+  --accent-cyan: #8fd0e0;
+  --accent-teal: #1f7a9a;
+  --accent-light-purple: #d9a441;
+  --primary-cyan: #8fd0e0;
+  --primary-accent: #b3262d;
 
   /* Default Theme-aware Properties — Parchment canvas (CC default page bg) */
-  --theme-bg: var(--primary-parchment);
+  --theme-bg: var(--primary-light);
   --theme-text: var(--primary-dark);
   --theme-heading: var(--primary-dark);
   --theme-heading-alt: var(--accent-purple);

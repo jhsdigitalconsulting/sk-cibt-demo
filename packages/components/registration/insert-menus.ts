@@ -18,6 +18,7 @@ export const INSERT_MENUS = {
       { name: "CenterLogoHeader" },
       { name: "Footer" },
       { name: "VerticalNavigation" },
+      { name: "UtilityBar" },
     ],
   } as InsertMenuConfig,
 
@@ -35,6 +36,10 @@ export const INSERT_MENUS = {
       { name: "Columns" },
       { name: "ImageTestimonial" },
       { name: "Breadcrumb" },
+      { name: "Stat" },
+      { name: "Step" },
+      { name: "MockSelectForm" },
+      { name: "ComparisonTable" },
     ],
   } as InsertMenuConfig,
 
@@ -47,6 +52,9 @@ export const INSERT_MENUS = {
       { name: "TileQuote" },
       { name: "TileCTA" },
       { name: "CardImageCTA" },
+      { name: "FeatureRow" },
+      { name: "DestinationCard" },
+      { name: "ArticleCard" },
     ],
   } as InsertMenuConfig,
 

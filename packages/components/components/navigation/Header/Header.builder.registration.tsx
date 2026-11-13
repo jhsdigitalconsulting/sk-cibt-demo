@@ -31,6 +31,18 @@ export const registration: RegisteredComponent[] = [
         friendlyName: "Logo",
         helperText: "Leave empty to use the logo from the Site context.",
       },
+      {
+        name: "ctaLabel",
+        type: "string",
+        friendlyName: "CTA label",
+        helperText: "Optional button at the right of the header, e.g. Sign In. Leave empty for no button.",
+      },
+      {
+        name: "ctaLink",
+        type: "CMSLink",
+        friendlyName: "CTA link",
+        defaultValue: { type: "url", href: "#" },
+      },
     ],
   },
 ];
