@@ -27,8 +27,11 @@ const fontSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   icons: {
-    icon: { url: "/favicon.ico", type: "image/png" },
-    apple: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16", type: "image/png" },
+      { url: "/cibt-icon.png", sizes: "144x144", type: "image/png" },
+    ],
+    apple: "/cibt-icon.png",
   },
   other: {
     "format-detection": "telephone=no",
