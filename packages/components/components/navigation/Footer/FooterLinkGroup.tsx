@@ -26,7 +26,7 @@ const FooterLinkGroup: FC<FooterLinkGroupProps> = ({ group }) => {
       </h2>
       <ul style={{ listStyle: "none" }} className="m-0 flex flex-col gap-2 p-0 text-sm">
         {links.map((item, i) => (
-          <li key={`${item.text}-${i}`}>
+          <li key={`${item.text}-${i}`} className="mb-0 list-none">
             <Link
               href={resolveLinkHref(item.link, "#")}
               className="text-theme-text hover:underline"
