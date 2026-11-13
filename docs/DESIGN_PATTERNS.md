@@ -12,7 +12,7 @@ This guide makes the conventions in this codebase **explicit and prescriptive**.
 
 These apply to **every** change, no matter how small.
 
-1. **Package manager is pnpm** (`pnpm@9.15.4`). Never run `npm` or `yarn`. Workspace commands: `pnpm --filter app-0 <cmd>`.
+1. **Package manager is pnpm** (`pnpm@9.15.4`). Never run `npm` or `yarn`. Workspace commands: `pnpm --filter cibtvisas <cmd>`.
 2. **After any code change, build and lint must pass.** Run `pnpm build` and `pnpm lint` (and `pnpm build:storybook` if you touched components/stories). Fix every error before declaring done.
 3. **Do NOT bump app/package versions in PRs.** The release branch is gone; `develop` merges directly into `main`.
 4. **Default images use placehold.co with an explicit `.png` extension** (e.g. `https://placehold.co/600x400.png`). Never omit the extension.
@@ -28,7 +28,7 @@ These apply to **every** change, no matter how small.
 ```
 builder-app-router-template/
 ├─ apps/
-│  ├─ app-0/            # Next.js 16 App Router app (the deployed site)
+│  ├─ cibtvisas/            # Next.js 16 App Router app (the deployed site)
 │  └─ storybook/        # Storybook 9 (@storybook/nextjs-vite)
 ├─ packages/
 │  ├─ components/       # @repo/components — shared component library + Builder registry
@@ -42,7 +42,7 @@ builder-app-router-template/
 - **Tailwind CSS** driven by a shared token source (`packages/components/tailwind-theme.json`).
 - **TypeScript everywhere.**
 
-### App Router layout (`apps/app-0/app/`)
+### App Router layout (`apps/cibtvisas/app/`)
 | Path | Purpose |
 |------|---------|
 | `layout.tsx` | Root layout |
@@ -63,7 +63,7 @@ The theme system is **CSS custom properties cascaded by a `data-theme` attribute
 
 ### 2.1 The three layers
 
-1. **Brand color variables** — defined once on `:root` in `apps/app-0/styles/globals.css`:
+1. **Brand color variables** — defined once on `:root` in `apps/cibtvisas/styles/globals.css`:
    ```css
    :root {
      --primary-dark: #1d0f34;
@@ -82,7 +82,7 @@ The theme system is **CSS custom properties cascaded by a `data-theme` attribute
    ```
    **These are the real brand values — use them, do not invent hex codes.**
 
-2. **Theme-aware semantic variables** — each theme file maps brand colors to `--theme-*` slots. Example, `apps/app-0/styles/themes/light.css`:
+2. **Theme-aware semantic variables** — each theme file maps brand colors to `--theme-*` slots. Example, `apps/cibtvisas/styles/themes/light.css`:
    ```css
    [data-theme="light"],
    [data-theme] [data-theme="light"] {
@@ -159,13 +159,13 @@ Resolution precedence (`hooks/useTheme.ts`):
 Redirects are **content, not code**. Editors manage them in the Builder.io `url-redirect` data model; the app reads them **at build time**.
 
 ### How it works
-- `apps/app-0/lib/redirects.ts` → `getBuilderRedirects()` fetches every `url-redirect` entry via `fetchEntries`, flattens each entry's `redirects` list, dedupes by `urlFrom` (first wins), caps at `limit: 200`, and maps to Next's `{ source, destination, permanent }`.
+- `apps/cibtvisas/lib/redirects.ts` → `getBuilderRedirects()` fetches every `url-redirect` entry via `fetchEntries`, flattens each entry's `redirects` list, dedupes by `urlFrom` (first wins), caps at `limit: 200`, and maps to Next's `{ source, destination, permanent }`.
 - `permanentRedirect` → `true` = **308**, `false` = **307**. Default when unset is `true`.
 - Wired into `next.config.ts` as `redirects: getBuilderRedirects`.
 - **Fails open:** no API key, a missing model, or a network error logs and returns `[]` — never breaks the build.
 
 ```ts
-// apps/app-0/lib/redirects.ts (essentials)
+// apps/cibtvisas/lib/redirects.ts (essentials)
 export async function getBuilderRedirects(): Promise<NextRedirect[]> {
   const apiKey = process.env.NEXT_PUBLIC_BUILDER_API_KEY;
   if (!apiKey) return [];
@@ -196,7 +196,7 @@ export async function getBuilderRedirects(): Promise<NextRedirect[]> {
 - **DO** keep the fail-open behavior — a redirect fetch must never break a production build.
 - `urlFrom`/`urlTo` pass through verbatim, so Next path syntax (`/old/:slug*`) works.
 - **Graduation path:** if the site outgrows Next's ~1,024-redirect limit or needs per-domain/request-time logic, move to a `proxy.ts` approach reading a generated JSON file. Document the change here if you do.
-- The model + a sample rule are provisioned by `scripts/seed-builder.mjs` (`pnpm --filter app-0 init:builder`).
+- The model + a sample rule are provisioned by `scripts/seed-builder.mjs` (`pnpm --filter cibtvisas init:builder`).
 
 ---
 
@@ -304,8 +304,8 @@ registry/{category}.ts             thin barrel — concatenates each component's
         ▼
 registry/index.ts                  combines barrels into `customComponents`
         ▼
-apps/app-0/registry/index.ts       APP owns the final shipped list
-apps/app-0/registry/register.ts    APP registers insert menus + design tokens (client-only)
+apps/cibtvisas/registry/index.ts       APP owns the final shipped list
+apps/cibtvisas/registry/register.ts    APP registers insert menus + design tokens (client-only)
 ```
 
 **`registry/shared.ts` is the single cast site.** The shared input bundles in `@repo/types` are declared `as const` (readonly tuples) which the SDK's mutable `Input[]` rejects. `shared.ts` widens them in exactly one place:
@@ -348,7 +348,7 @@ Every link field on a CMS model or registered component uses the **`CMSLink`** i
   ```ts
   { type: "url" | "model"; href: string; model?: string; referenceId?: string; openInNewTab?: boolean }
   ```
-  `type: "url"` is a literal URL. `type: "model"` references a Builder entry. It resolves at request time through `apps/app-0/app/dynamiclink/[model]/[type]/[id]/route.ts`, which looks up the entry's `url` (or builds `/blogs/{handle}` for articles), so the link follows the entry when its slug changes.
+  `type: "url"` is a literal URL. `type: "model"` references a Builder entry. It resolves at request time through `apps/cibtvisas/app/dynamiclink/[model]/[type]/[id]/route.ts`, which looks up the entry's `url` (or builds `/blogs/{handle}` for articles), so the link follows the entry when its slug changes.
 - **Props:** type link props as `LinkValue` (`CMSLinkProps | string`). The string case keeps content that was saved before the conversion working.
 - **Rendering:** never read `link.href` directly. Use `resolveLinkHref(link, fallback)`, `shouldOpenInNewTab(link)`, `hasLinkHref(link)` and `isExternalHref(href)` from `packages/components/utils/links.ts`, or render through `DynamicLink`.
 - **Defaults and seed data:** `defaultValue: { type: "url", href: "#" }`. Seeded entries use `urlLink("/path")` in `scripts/seed-builder.mjs`.
@@ -366,8 +366,8 @@ interface TileProps { buttonHref?: LinkValue }
 
 ### 6.5 Insert menus & app ownership
 - Component **names** are grouped into menus in `packages/components/registration/insert-menus.ts` (Navigation, UI, Layout, CTA, SEO) — but the **app** owns what actually ships and registers:
-  - `apps/app-0/registry/index.ts` — final `customComponents` list (start from package defaults; filter/append/override here).
-  - `apps/app-0/registry/register.ts` — client-only `registerEditor()` calling `register("insertMenu", ...)` and `registerDesignTokens(...)`. **Must run only in the browser** (`register` touches browser globals).
+  - `apps/cibtvisas/registry/index.ts` — final `customComponents` list (start from package defaults; filter/append/override here).
+  - `apps/cibtvisas/registry/register.ts` — client-only `registerEditor()` calling `register("insertMenu", ...)` and `registerDesignTokens(...)`. **Must run only in the browser** (`register` touches browser globals).
 
 ### 6.6 New-component checklist
 1. Create `components/{category}/{Name}/index.tsx` with `Props` interface + named & default export.
@@ -398,7 +398,7 @@ interface TileProps { buttonHref?: LinkValue }
 
 ## 8. Linting & TypeScript
 
-ESLint 9 **flat config** at `apps/app-0/eslint.config.mjs`:
+ESLint 9 **flat config** at `apps/cibtvisas/eslint.config.mjs`:
 ```js
 const eslintConfig = [
   ...nextCoreWebVitals,
@@ -432,7 +432,7 @@ const eslintConfig = [
 | `pnpm lint` | Lint |
 | `pnpm storybook` | Storybook at http://localhost:6006 |
 | `pnpm build:storybook` | Build Storybook |
-| `pnpm --filter app-0 init:builder` | Seed Builder models (incl. `url-redirect`) |
+| `pnpm --filter cibtvisas init:builder` | Seed Builder models (incl. `url-redirect`) |
 
 **Definition of done for any change:** `pnpm build` ✅, `pnpm lint` ✅, and `pnpm build:storybook` ✅ if components/stories changed.
 
