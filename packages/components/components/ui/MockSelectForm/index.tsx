@@ -46,29 +46,42 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
   const addOns = addOnsProp || [];
   const isCard = (layout || "card") === "card";
   const wrapper = isCard
-    ? "bg-white text-cibt-navy rounded-xl shadow-lg p-6 w-full max-w-4xl"
+    ? "bg-white text-cibt-navy rounded-xl shadow-lg p-6 lg:px-10 lg:py-8 w-full"
     : "w-full";
-  const gridCols = isCard
-    ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
-    : "grid-cols-1 lg:grid-cols-3";
+  // Card with no add-ons/email: on large screens the button sits in the same row as the fields.
+  const buttonInRow = isCard && fields.length > 0 && addOns.length === 0 && !emailPlaceholder;
+  const gridCols = buttonInRow
+    ? "grid-cols-1 md:grid-cols-2 lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))_auto] lg:items-end"
+    : isCard
+      ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+      : "grid-cols-1 lg:grid-cols-3";
   const buttonClass = buttonOutlined
     ? "border-2 border-cibt-crimson text-cibt-crimson bg-transparent hover:bg-cibt-crimson hover:text-white"
     : "bg-cibt-crimson text-white border-2 border-cibt-crimson hover:opacity-90";
 
+  const submitButton = (
+    <button type="submit" className={`px-6 py-3 rounded-lg text-sm font-semibold tracking-wider transition-colors ${buttonClass}`}>
+      {buttonLabel || "Submit"}
+    </button>
+  );
+
   return (
     <form onSubmit={onSubmit} className={wrapper}>
-      {title && <h3 className="!mt-0 !mb-4 text-xl">{title}</h3>}
+      {title && <h3 className="!mt-0 !mb-4 text-xl lg:text-2xl font-bold">{title}</h3>}
       {fields.length > 0 && (
-        <div className={`grid gap-4 ${gridCols}`}>
+        <div
+          className={`grid gap-4 ${gridCols}`}
+          style={{ "--cols": fields.length } as React.CSSProperties}
+        >
           {fields.map((f, i) => (
-            <label key={`${f.label}-${i}`} className="flex flex-col gap-1 text-sm font-medium min-w-0">
-              <span>
+            <label key={`${f.label}-${i}`} className="flex flex-col gap-1 font-medium min-w-0">
+              <span className="text-xs">
                 {f.label} <span className="text-cibt-crimson" aria-hidden="true">*</span>
               </span>
               <select
                 required
                 defaultValue=""
-                className="border border-gray-300 rounded-md px-3 py-2 bg-white text-cibt-navy"
+                className="appearance-none border border-gray-300 rounded-md bg-white bg-no-repeat bg-[position:right_1rem_center] bg-[length:0.75rem] py-3 pl-3 pr-10 text-sm text-cibt-navy bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2012%208%27%20fill=%27none%27%20stroke=%27%231f3544%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M1%201.5l5%205%205-5%27/%3E%3C/svg%3E')]"
               >
                 <option value="" disabled>
                   {f.placeholder}
@@ -85,6 +98,7 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
               </select>
             </label>
           ))}
+          {buttonInRow && submitButton}
         </div>
       )}
       {emailPlaceholder && (
@@ -110,9 +124,7 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
         </fieldset>
       )}
       <div className="mt-4 flex flex-col items-start gap-2">
-        <button type="submit" className={`px-6 py-3 rounded-lg text-sm font-medium tracking-wider transition-colors ${buttonClass}`}>
-          {buttonLabel || "Submit"}
-        </button>
+        <div className={buttonInRow ? "lg:hidden" : ""}>{submitButton}</div>
         {footnote && <p className="!my-0 text-sm text-gray-500">{footnote}</p>}
       </div>
       <div aria-live="polite" className="mt-3">

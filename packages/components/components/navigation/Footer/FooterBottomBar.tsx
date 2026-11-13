@@ -16,7 +16,7 @@ const FooterBottomBar: FC<FooterBottomBarProps> = ({ copyright, legalLinks }) =>
       {links.length > 0 && (
         <ul style={{ listStyle: "none" }} className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 p-0 opacity-80">
           {links.map((item, i) => (
-            <li key={`${item.text}-${i}`} className="flex items-center gap-2">
+            <li key={`${item.text}-${i}`} className="mb-0 flex list-none items-center gap-2">
               {i > 0 && <span aria-hidden="true">·</span>}
               <Link href={resolveLinkHref(item.link, "#")} className="text-theme-text hover:underline">
                 {item.text}

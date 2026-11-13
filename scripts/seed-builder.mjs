@@ -642,7 +642,7 @@ const cibtSteps = [
 ];
 
 const cibtArticles = [
-  ["Visa Update", "India eVisa now accepts 30-day multiple-entry applications", "What changed for US travelers, the new fee schedule and how long approvals are taking.", "Nov 12, 2026"],
+  ["Visa Update", "China Launches Online Visa Application for U.S. Citizens", "The Chinese Embassy has rolled out a streamlined online application that cuts in-person consulate visits for most U.S. travelers.", "Nov 12, 2026"],
   ["Passport Tips", "How to renew a passport without missing your trip", "Processing times by service level and when it makes sense to expedite.", "Nov 5, 2026"],
   ["Destination Guide", "Traveling to Saudi Arabia: visa options for 2026", "Tourist eVisa, business visits and Umrah, compared side by side.", "Oct 28, 2026"],
 ];

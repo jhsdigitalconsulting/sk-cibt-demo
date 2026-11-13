@@ -24,7 +24,7 @@ const ArticleCard: FC<ArticleCardProps> = ({ tag, title, excerpt, date, image, l
   const href = resolveLinkHref(link);
   const newTab = shouldOpenInNewTab(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <article className="bg-white text-cibt-navy rounded-xl overflow-hidden flex flex-col h-full border border-gray-200">
+    <article className="bg-white text-cibt-navy rounded-xl overflow-hidden flex flex-col h-full border border-gray-200 shadow-sm">
       <div className="relative aspect-[16/9] w-full">
         {imageUrl && (
           <Image
@@ -36,15 +36,29 @@ const ArticleCard: FC<ArticleCardProps> = ({ tag, title, excerpt, date, image, l
           />
         )}
       </div>
-      <div className="p-5 flex flex-col gap-2 flex-grow min-w-0">
-        <span className="text-xs font-semibold tracking-wider uppercase text-cibt-crimson">{tag}</span>
-        <h4 className="!my-0 text-lg font-semibold break-words">
-          <a href={href} {...newTab} className="hover:underline">
+      <div className="p-5 flex flex-col gap-3 flex-grow min-w-0">
+        {tag && (
+          <span className="w-fit rounded bg-gray-100 px-2 py-1 text-xs font-medium text-gray-700">
+            {tag}
+          </span>
+        )}
+        <h4 className="!my-0 text-xl font-bold leading-snug break-words">
+          <a href={href} {...newTab} className="text-inherit hover:underline">
             {title}
           </a>
         </h4>
-        <p className="!my-0 text-sm text-gray-600">{excerpt}</p>
-        <time className="mt-auto pt-2 text-xs text-gray-500">{date}</time>
+        <p className="!my-0 line-clamp-2 text-sm leading-relaxed text-gray-600">{excerpt}</p>
+        <div className="mt-auto flex items-center justify-between border-t border-gray-200 pt-4">
+          <time className="text-xs font-medium text-gray-600">{date}</time>
+          <a
+            href={href}
+            {...newTab}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-cibt-crimson hover:underline"
+          >
+            Read More
+            <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </article>
   );
