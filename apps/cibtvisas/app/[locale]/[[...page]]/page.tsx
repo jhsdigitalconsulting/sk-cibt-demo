@@ -214,7 +214,9 @@ export default async function Page({ params, searchParams }: PageRouteProps) {
 
   const [page, siteContext] = await Promise.all([
     fetchPage(urlPath, contentLocale),
-    getSiteContext(locale),
+    // The header/footer symbols hang off the Site context, so it must resolve
+    // in the same locale as the page (the editor's locale picker in preview).
+    getSiteContext(contentLocale),
   ]);
 
   if (!page && !isPreviewing) {
@@ -247,7 +249,7 @@ export default async function Page({ params, searchParams }: PageRouteProps) {
       siteContext={site}
       headerOverride={page?.data?.header}
       footerOverride={page?.data?.footer}
-      locale={locale}
+      locale={contentLocale}
     >
         {site && (
           <PageSchema
