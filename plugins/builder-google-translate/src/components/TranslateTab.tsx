@@ -1,9 +1,45 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
 import appState from "@builder.io/app-context";
+import { Builder } from "@builder.io/react";
 import { getApiKey, getLocales } from "../settings";
 
 const LOCALIZED_VALUE_TYPE = "@builder.io/core:LocalizedValue";
+const TEXT_INPUT_TYPES = ["text", "longText", "richText", "html"];
+
+/**
+ * Names of the options on a block that hold translatable text, based on the
+ * registered component's input definitions. If the definition can't be found,
+ * falls back to the `text` option (the core Text component).
+ */
+function getTranslatableInputs(
+  componentName: string,
+  options: Record<string, any>
+): string[] {
+  const registered: any[] = (Builder as any).components || [];
+  const inputs: any[] | undefined = registered.find(
+    (c) => c.name === componentName
+  )?.inputs;
+
+  if (!inputs) {
+    return componentName === "Text" ? ["text"] : [];
+  }
+  return inputs
+    .filter(
+      (input) =>
+        !input.hideFromUI &&
+        !input.enum &&
+        (input.localized || TEXT_INPUT_TYPES.includes(input.type))
+    )
+    .map((input) => input.name)
+    .filter((name) => {
+      const v = options[name];
+      return (
+        (typeof v === "string" && v.trim() !== "") ||
+        (v && typeof v === "object" && v.Default)
+      );
+    });
+}
 
 async function translate(
   apiKey: string,
@@ -59,36 +95,60 @@ export default function TranslateTab() {
 
       await Promise.all(
         blocks.filter(Boolean).map(async (block: any) => {
-          const {
-            component: { name, options },
-          } = block;
-          if (name !== "Text") return;
+          // Layout blocks (divs, etc.) have no component.
+          const component = block?.component;
+          if (!component) return;
 
-          const { text } = options.toJSON();
-          const result: Record<string, string> =
-            typeof text === "string"
-              ? { "@type": LOCALIZED_VALUE_TYPE, Default: text }
-              : Object.assign({}, text);
+          const optionsJSON = component.options?.toJSON?.() || {};
+          const names = getTranslatableInputs(component.name, optionsJSON);
+          if (!names.length) {
+            console.debug("[google-translate] skipped", component.name);
+            return;
+          }
 
-          await Promise.all(
-            languageCodes.map(async (languageCode: string) => {
-              result[languageCode] = await translate(
-                apiKey,
-                result.Default,
-                languageCode
-              );
-            })
+          const translated: string[] = [];
+          for (const inputName of names) {
+            const value = optionsJSON[inputName];
+            const result: Record<string, string> =
+              typeof value === "string"
+                ? { "@type": LOCALIZED_VALUE_TYPE, Default: value }
+                : Object.assign({}, value);
+            if (!result.Default) continue;
+
+            await Promise.all(
+              languageCodes.map(async (languageCode: string) => {
+                result[languageCode] = await translate(
+                  apiKey,
+                  result.Default,
+                  languageCode
+                );
+              })
+            );
+
+            await component.options.set(inputName, result);
+            translated.push(inputName);
+          }
+          if (!translated.length) return;
+          console.debug("[google-translate] translated", component.name, translated);
+
+          const meta = block.meta.toJSON();
+          const localizedTextInputs = Array.from(
+            new Set([...(meta.localizedTextInputs || []), ...translated])
           );
-
+          const transformed: Record<string, string> = {};
+          translated.forEach((n) => (transformed[`transformed.${n}`] = "localized"));
           await block.set("meta", {
-            ...block.meta.toJSON(),
-            bindingActions: { component: { options: { text: [] } } },
+            ...meta,
+            bindingActions: {
+              ...(meta.bindingActions || {}),
+              component: {
+                options: Object.fromEntries(translated.map((n) => [n, []])),
+              },
+            },
             eventActions: { "": [] },
-            localizedTextInputs: ["text"],
-            "transformed.text": "localized",
+            localizedTextInputs,
+            ...transformed,
           });
-
-          await options.set("text", result);
         })
       );
     } catch (e: any) {
