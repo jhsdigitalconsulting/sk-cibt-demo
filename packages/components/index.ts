@@ -25,6 +25,7 @@ export * from './components/cta/CardImageCTA';
 export * from './components/cta/FeatureRow';
 export * from './components/cta/DestinationCard';
 export * from './components/cta/ArticleCard';
+export * from './components/cta/ArticleGrid';
 export * from './components/cta/TileCTA';
 export * from './components/cta/TileContent';
 export * from './components/cta/TileImage';

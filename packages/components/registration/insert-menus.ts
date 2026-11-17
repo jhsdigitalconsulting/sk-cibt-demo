@@ -55,6 +55,7 @@ export const INSERT_MENUS = {
       { name: "FeatureRow" },
       { name: "DestinationCard" },
       { name: "ArticleCard" },
+      { name: "ArticleGrid" },
     ],
   } as InsertMenuConfig,
 

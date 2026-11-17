@@ -8,12 +8,28 @@ export const registration: RegisteredComponent[] = [
     name: "ArticleCard",
     ...withImage(),
     inputs: [
-      { name: "tag", type: "string", required: true, defaultValue: "TRAVEL GUIDE" },
-      { name: "title", type: "string", required: true, defaultValue: "Article title goes here" },
-      { name: "excerpt", type: "longText", defaultValue: "A short summary of the article." },
-      { name: "date", type: "string", required: true, defaultValue: "March 4, 2026", helperText: "Display text, e.g. March 4, 2026" },
-      { name: "image", required: true, ...{ type: "file", allowedFileTypes: ["jpeg","jpg","png","webp","avif"], defaultValue: "https://placehold.co/600x400/EEE/5ce1e6.png" } },
-      { name: "link", type: "CMSLink", defaultValue: { type: "url", href: "#" } },
+      {
+        name: "article",
+        type: "reference",
+        model: "article",
+        helperText:
+          "Pick an article to fill the card from its subtitle (tag), title, excerpt, publish date and hero image, and to link to it. Any field below overrides the article's value.",
+      },
+      { name: "tag", type: "string", helperText: "Override the tag. Defaults to the article's subtitle." },
+      { name: "title", type: "string", helperText: "Override the title. Defaults to the article's title." },
+      { name: "excerpt", type: "longText", helperText: "Override the summary. Defaults to the article's excerpt." },
+      { name: "date", type: "string", helperText: "Override the display date, e.g. March 4, 2026. Defaults to the article's publish date." },
+      {
+        name: "image",
+        type: "file",
+        allowedFileTypes: ["jpeg", "jpg", "png", "webp", "avif"],
+        helperText: "Override the image. Defaults to the article's hero image.",
+      },
+      {
+        name: "link",
+        type: "CMSLink",
+        helperText: "Override the destination. Defaults to the referenced article's page.",
+      },
     ],
   },
 ];
