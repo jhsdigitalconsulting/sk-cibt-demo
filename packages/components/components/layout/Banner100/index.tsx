@@ -124,7 +124,7 @@ const Banner100: React.FC<Banner100Props> = ({
       )}
 
       <div
-        className={`${!fullWidth ? "container" : "px-4"} w-full h-full flex items-center ${alignmentClasses[alignment]} z-[2] relative`}
+        className={`${!fullWidth ? "max-w-[1200px] mx-auto px-4" : "px-4"} w-full h-full flex items-center ${alignmentClasses[alignment]} z-[2] relative`}
       >
         {builderBlock && content?.blocks ? (
           <Blocks

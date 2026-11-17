@@ -40,7 +40,7 @@ const ArticleGrid: FC<ArticleGridProps> = ({
   const items = picked.length > 0 ? picked.map((item) => item.article) : latest;
 
   return (
-    <div className={`grid gap-5 ${COLUMN_CLASSES[columns] || COLUMN_CLASSES["3"]}`}>
+    <div className={`grid gap-5 w-full max-w-[1200px] mx-auto px-4 ${COLUMN_CLASSES[columns] || COLUMN_CLASSES["3"]}`}>
       {items.map((item, index) => (
         <ArticleCard key={item?.id || index} article={item as ModelReference} />
       ))}
