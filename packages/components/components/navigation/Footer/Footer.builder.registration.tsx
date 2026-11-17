@@ -42,12 +42,12 @@ export const registration: RegisteredComponent[] = [
         friendlyName: "Link Columns",
         helperText: "Adding columns switches the footer to the multi-column layout.",
         subFields: [
-          { name: "heading", type: "string", required: true },
+          { name: "heading", type: "string", localized: true, required: true },
           {
             name: "links",
             type: "list",
             subFields: [
-              { name: "text", type: "string", required: true },
+              { name: "text", type: "string", localized: true, required: true },
               { name: "link", type: "CMSLink", defaultValue: { type: "url", href: "#" } },
             ],
           },
@@ -63,7 +63,7 @@ export const registration: RegisteredComponent[] = [
         friendlyName: "Legal Links",
         helperText: "Links in the bottom bar, shown separated by dots.",
         subFields: [
-          { name: "text", type: "string", required: true },
+          { name: "text", type: "string", localized: true, required: true },
           { name: "link", type: "CMSLink", defaultValue: { type: "url", href: "#" } },
         ],
       },

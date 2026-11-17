@@ -19,7 +19,7 @@ export const registration: RegisteredComponent[] = [
         name: "checklist",
         type: "list",
         defaultValue: [],
-        subFields: [{ name: "text", type: "string", required: true }],
+        subFields: [{ name: "text", type: "string", localized: true, required: true }],
       },
       { name: "linkLabel", type: "string", localized: true, helperText: "Text of the link under the checklist" },
       { name: "link", type: "CMSLink", defaultValue: { type: "url", href: "#" } },

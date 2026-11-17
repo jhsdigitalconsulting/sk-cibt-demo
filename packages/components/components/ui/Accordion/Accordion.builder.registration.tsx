@@ -20,7 +20,7 @@ export const registration: RegisteredComponent[] = [
         subFields: [
           {
             name: "headline",
-            type: "string",
+            type: "string", localized: true,
             required: true,
             defaultValue: "Accordion Item",
             helperText: "The headline text for this accordion item",

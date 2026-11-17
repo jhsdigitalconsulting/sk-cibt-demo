@@ -27,9 +27,9 @@ export const registration: RegisteredComponent[] = [
           { label: "I am traveling for", placeholder: "Select trip purpose", options: "Tourism, Business, Study" },
         ],
         subFields: [
-          { name: "label", type: "string", required: true },
-          { name: "placeholder", type: "string", required: true },
-          { name: "options", type: "string", required: true, helperText: "Comma-separated" },
+          { name: "label", type: "string", localized: true, required: true },
+          { name: "placeholder", type: "string", localized: true, required: true },
+          { name: "options", type: "string", localized: true, required: true, helperText: "Comma-separated" },
         ],
       },
       {
@@ -37,7 +37,7 @@ export const registration: RegisteredComponent[] = [
         type: "list",
         helperText: "Optional checkboxes shown under an ADD-ONS caption",
         defaultValue: [],
-        subFields: [{ name: "label", type: "string", required: true }],
+        subFields: [{ name: "label", type: "string", localized: true, required: true }],
       },
       { name: "emailPlaceholder", type: "string", localized: true, helperText: "If set, shows a required email field (portal sign-up)" },
       { name: "buttonLabel", type: "string", localized: true, required: true, defaultValue: "Check Requirements" },

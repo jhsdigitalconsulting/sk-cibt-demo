@@ -23,8 +23,8 @@ export const registration: RegisteredComponent[] = [
           { label: "One all-in price, known up front", otherValue: "Fees vary", ourValue: "yes" },
         ],
         subFields: [
-          { name: "label", type: "string", required: true },
-          { name: "otherValue", type: "string", required: true },
+          { name: "label", type: "string", localized: true, required: true },
+          { name: "otherValue", type: "string", localized: true, required: true },
           { name: "ourValue", type: "string", required: true },
         ],
       },

@@ -21,7 +21,7 @@ export const registration: RegisteredComponent[] = [
         subFields: [
           {
             name: "label",
-            type: "text",
+            type: "text", localized: true,
             helperText: "Text shown for this crumb.",
           },
           {
