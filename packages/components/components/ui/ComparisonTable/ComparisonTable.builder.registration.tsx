@@ -8,8 +8,8 @@ export const registration: RegisteredComponent[] = [
     name: "ComparisonTable",
     ...withImage(),
     inputs: [
-      { name: "otherHeading", type: "string", required: true, defaultValue: "APPLYING DIRECT" },
-      { name: "ourHeading", type: "string", required: true, defaultValue: "CIBTVISAS" },
+      { name: "otherHeading", type: "string", localized: true, required: true, defaultValue: "APPLYING DIRECT" },
+      { name: "ourHeading", type: "string", localized: true, required: true, defaultValue: "CIBTVISAS" },
       {
         name: "rows",
         type: "list",

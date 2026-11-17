@@ -23,6 +23,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "quote",
         type: "longText",
+        localized: true,
         required: true,
         defaultValue:
           "This is an inspiring quote that will be displayed prominently.",

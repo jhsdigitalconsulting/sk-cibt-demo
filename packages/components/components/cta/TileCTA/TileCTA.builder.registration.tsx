@@ -24,12 +24,14 @@ export const registration: RegisteredComponent[] = [
       {
         name: "eyebrow",
         type: "string",
+        localized: true,
         defaultValue: "Hey Genius!",
         helperText: "Optional eyebrow text displayed above the title",
       },
       {
         name: "content",
         type: "longText",
+        localized: true,
         required: true,
         defaultValue:
           "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",

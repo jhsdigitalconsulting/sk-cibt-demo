@@ -29,6 +29,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "eyebrow",
         type: "string",
+        localized: true,
         required: true,
         defaultValue: "Featured",
         helperText: "Eyebrow text displayed above the title (renders as h6)",
@@ -36,6 +37,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "title",
         type: "string",
+        localized: true,
         required: true,
         defaultValue: "Your Title Here",
         helperText: "Main title of the card",

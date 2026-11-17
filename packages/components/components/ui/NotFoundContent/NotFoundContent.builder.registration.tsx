@@ -32,12 +32,14 @@ export const registration: RegisteredComponent[] = [
       {
         name: "title",
         type: "string",
+        localized: true,
         defaultValue: "Page Not Found",
         helperText: "The main title of the error page",
       },
       {
         name: "description",
         type: "string",
+        localized: true,
         defaultValue:
           "The page you're looking for doesn't exist or has been moved.",
         helperText: "A detailed description of the error",
@@ -45,12 +47,14 @@ export const registration: RegisteredComponent[] = [
       {
         name: "backButtonText",
         type: "string",
+        localized: true,
         defaultValue: "Go Back",
         helperText: "Text for the back button",
       },
       {
         name: "homeButtonText",
         type: "string",
+        localized: true,
         defaultValue: "Return Home",
         helperText: "Text for the home button",
       },

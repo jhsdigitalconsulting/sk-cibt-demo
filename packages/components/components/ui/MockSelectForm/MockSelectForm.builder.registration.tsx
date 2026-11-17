@@ -8,7 +8,7 @@ export const registration: RegisteredComponent[] = [
     name: "MockSelectForm",
     ...withImage(),
     inputs: [
-      { name: "title", type: "string", helperText: "Optional heading inside the form" },
+      { name: "title", type: "string", localized: true, helperText: "Optional heading inside the form" },
       {
         name: "layout",
         type: "string",
@@ -39,13 +39,14 @@ export const registration: RegisteredComponent[] = [
         defaultValue: [],
         subFields: [{ name: "label", type: "string", required: true }],
       },
-      { name: "emailPlaceholder", type: "string", helperText: "If set, shows a required email field (portal sign-up)" },
-      { name: "buttonLabel", type: "string", required: true, defaultValue: "Check Requirements" },
+      { name: "emailPlaceholder", type: "string", localized: true, helperText: "If set, shows a required email field (portal sign-up)" },
+      { name: "buttonLabel", type: "string", localized: true, required: true, defaultValue: "Check Requirements" },
       { name: "buttonOutlined", type: "boolean", defaultValue: false },
-      { name: "footnote", type: "string", helperText: "Small print under the button" },
+      { name: "footnote", type: "string", localized: true, helperText: "Small print under the button" },
       {
         name: "resultText",
         type: "longText",
+        localized: true,
         required: true,
         defaultValue: "Demo only: in production this shows your country-specific requirements.",
         helperText: "Canned message shown after the button is clicked. Nothing is submitted.",

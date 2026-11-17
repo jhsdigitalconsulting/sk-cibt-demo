@@ -24,11 +24,13 @@ export const registration: RegisteredComponent[] = [
       {
         name: "title",
         type: "string",
+        localized: true,
         helperText: "Optional title for the alert",
       },
       {
         name: "message",
         type: "string",
+        localized: true,
         required: true,
         defaultValue: "This is an alert message",
         helperText: "Main message content of the alert",

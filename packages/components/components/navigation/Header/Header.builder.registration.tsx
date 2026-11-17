@@ -34,6 +34,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "ctaLabel",
         type: "string",
+        localized: true,
         friendlyName: "CTA label",
         helperText: "Optional button at the right of the header, e.g. Sign In. Leave empty for no button.",
       },

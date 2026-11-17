@@ -8,7 +8,7 @@ export const registration: RegisteredComponent[] = [
     name: "UtilityBar",
     ...withImage(),
     inputs: [
-      { name: "label", type: "string", required: true, defaultValue: "Secure customer portal" },
+      { name: "label", type: "string", localized: true, required: true, defaultValue: "Secure customer portal" },
       { name: "link", type: "CMSLink", defaultValue: { type: "url", href: "#" } },
     ],
   },
