@@ -38,12 +38,34 @@ export const registration: RegisteredComponent[] = [
       },
       ...heroicInputs,
       {
+        name: "body",
+        type: "uiBlocks",
+        hideFromUI: true,
+        helperText: "Description copy. Click the text on the canvas to edit it inline.",
+        defaultValue: {
+          blocks: [
+            {
+              "@type": "@builder.io/sdk:Element",
+              component: {
+                name: "Text",
+                options: {
+                  text: "Add your content description here. This supports rich text formatting.",
+                },
+              },
+              responsiveStyles: {
+                large: { textAlign: "inherit", lineHeight: "inherit" },
+              },
+            },
+          ],
+        },
+      },
+      {
         name: "content",
         type: "richText",
         required: false,
-        defaultValue:
-          "Add your content description here. This supports rich text formatting.",
-        helperText: "Main description content (supports HTML formatting)",
+        advanced: true,
+        helperText:
+          "Legacy description from before inline editing. Prefer editing the text directly on the canvas; clear this once migrated.",
       },
       ...commonInputs,
     ],

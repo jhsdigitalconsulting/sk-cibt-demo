@@ -7,6 +7,7 @@ import { registration as tileImage } from "../components/cta/TileImage/TileImage
 import { registration as featureRow } from "../components/cta/FeatureRow/FeatureRow.builder.registration";
 import { registration as destinationCard } from "../components/cta/DestinationCard/DestinationCard.builder.registration";
 import { registration as articleCard } from "../components/cta/ArticleCard/ArticleCard.builder.registration";
+import { registration as articleGrid } from "../components/cta/ArticleGrid/ArticleGrid.builder.registration";
 
 // Each CTA component owns its own Builder registration alongside its
 // implementation. This barrel just concatenates them in display order.
@@ -19,4 +20,5 @@ export const ctaComponents: RegisteredComponent[] = [
   ...featureRow,
   ...destinationCard,
   ...articleCard,
+  ...articleGrid,
 ];

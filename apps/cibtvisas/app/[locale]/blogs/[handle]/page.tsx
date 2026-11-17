@@ -36,14 +36,21 @@ function formatDate(timestamp: number, locale: string): string {
   });
 }
 
-const fetchArticle = cache(async (handle: string, locale: string) =>
-  fetchOneEntry({
-    model: "article",
-    apiKey: BUILDER_API_KEY,
-    query: { "data.handle": handle },
-    enrich: true,
-    locale,
-  })
+// While previewing in the Builder editor the entry is usually a draft, which
+// the Content API omits unless `includeUnpublished` is set. Without it the
+// route sees no article and falls back to the placeholder hero image.
+const fetchArticle = cache(
+  async (handle: string, locale: string, isPreviewing: boolean) =>
+    fetchOneEntry({
+      model: "article",
+      apiKey: BUILDER_API_KEY,
+      query: { "data.handle": handle },
+      enrich: true,
+      locale,
+      ...(isPreviewing
+        ? { options: { includeUnpublished: true, cachebust: true } }
+        : {}),
+    })
 );
 
 export async function generateStaticParams(): Promise<
@@ -72,12 +79,14 @@ interface BlogRouteProps {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: BlogRouteProps): Promise<Metadata> {
   const { locale: rawLocale, handle } = await params;
+  const isPreviewing = isPreviewingFromSearchParams(await searchParams);
   const locale = normalizeLocale(rawLocale);
   if (!locale) return {};
   const [article, siteContext] = await Promise.all([
-    fetchArticle(handle, locale),
+    fetchArticle(handle, locale, isPreviewing),
     getSiteContext(locale),
   ]);
 
@@ -111,12 +120,12 @@ export default async function BlogPage({
   const locale = normalizeLocale(rawLocale);
   if (!locale || locale !== rawLocale) notFound();
 
+  const isPreviewing = isPreviewingFromSearchParams(resolvedSearchParams);
+
   const [article, siteContext] = await Promise.all([
-    fetchArticle(handle, locale),
+    fetchArticle(handle, locale, isPreviewing),
     getSiteContext(locale),
   ]);
-
-  const isPreviewing = isPreviewingFromSearchParams(resolvedSearchParams);
 
   if (!article && !isPreviewing) {
     notFound();
@@ -182,7 +191,7 @@ export default async function BlogPage({
               inheritTheme={false}
             />
           </Banner100>
-          <article className="w-full max-w-[1200px] mx-auto px-6 md:px-12 lg:px-16 py-8">
+          <article className="w-full max-w-[1200px] mx-auto px-4 py-8">
             <h6>Published: {publishedDate}</h6>
             <RenderBuilderContent
               content={article}

@@ -1,4 +1,11 @@
+"use client";
+
 import { FC, ReactNode } from "react";
+import {
+  Blocks,
+  type BuilderBlock,
+  type BuilderContextInterface,
+} from "@builder.io/sdk-react";
 import { Themeable, Alignable, Heroic, Opaque, Stylable } from "@repo/types";
 import {
   alignmentClasses,
@@ -17,7 +24,12 @@ interface TileContentProps
   eyebrow?: string;
   subheadline?: string;
   subheadlineLevel?: "h2" | "h3" | "h4" | "h5" | "h6";
+  /** Legacy rich text description. Superseded by `body`, still rendered if set. */
   content?: string;
+  /** Editor-owned region: Text blocks that can be edited inline on the canvas. */
+  body?: { blocks: BuilderBlock[] };
+  builderBlock?: BuilderBlock;
+  builderContext?: BuilderContextInterface;
   children?: ReactNode;
 }
 
@@ -28,6 +40,9 @@ const TileContent: FC<TileContentProps> = ({
   subheadlineLevel,
   isHero = false,
   content = "",
+  body,
+  builderBlock,
+  builderContext,
   alignment = "center",
   theme = "light",
   inheritTheme = false,
@@ -59,7 +74,17 @@ const TileContent: FC<TileContentProps> = ({
         {subheadline && hasMeaningfulContent(subheadline) && (
           <Headline level={subheadlineLevel}>{subheadline}</Headline>
         )}
-        {/* Description */}
+        {/* Description: Text blocks the editor edits inline on the canvas */}
+        {builderBlock && body?.blocks && (
+          <Blocks
+            parent={builderBlock.id}
+            path="component.options.body.blocks"
+            blocks={body.blocks}
+            context={builderContext}
+            className="w-full"
+          />
+        )}
+        {/* Legacy description (content saved before `body` existed) */}
         {hasMeaningfulContent(content) && (
           <div
             className={`${maskOpacity > 0 ? "text-white" : "text-theme-text"}`}
