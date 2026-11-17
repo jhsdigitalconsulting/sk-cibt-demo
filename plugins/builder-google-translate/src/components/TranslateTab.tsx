@@ -7,39 +7,40 @@ import { getApiKey, getLocales } from "../settings";
 const LOCALIZED_VALUE_TYPE = "@builder.io/core:LocalizedValue";
 const TEXT_INPUT_TYPES = ["text", "longText", "richText", "html"];
 
-/**
- * Names of the options on a block that hold translatable text, based on the
- * registered component's input definitions. If the definition can't be found,
- * falls back to the `text` option (the core Text component).
- */
-function getTranslatableInputs(
-  componentName: string,
-  options: Record<string, any>
-): string[] {
-  const registered: any[] = (Builder as any).components || [];
-  const inputs: any[] | undefined = registered.find(
-    (c) => c.name === componentName
-  )?.inputs;
-
-  if (!inputs) {
-    return componentName === "Text" ? ["text"] : [];
-  }
-  return inputs
-    .filter(
-      (input) =>
-        !input.hideFromUI &&
-        !input.enum &&
-        (input.localized || TEXT_INPUT_TYPES.includes(input.type))
-    )
-    .map((input) => input.name)
-    .filter((name) => {
-      const v = options[name];
-      return (
-        (typeof v === "string" && v.trim() !== "") ||
-        (v && typeof v === "object" && v.Default)
-      );
-    });
+interface Ctx {
+  apiKey: string;
+  languageCodes: string[];
 }
+
+interface Result {
+  value: Record<string, any>;
+  /** Names of this object's own inputs that were translated. */
+  changed: string[];
+}
+
+/** Input definitions of a registered component, if known. The editor keeps
+ *  the site's custom components in `appState.builderComponents`; core ones are
+ *  in `Builder.components`. */
+function getInputs(componentName: string): any[] | undefined {
+  const sources: any[][] = [
+    (appState as any).builderComponents || [],
+    (Builder as any).components || [],
+  ];
+  for (const list of sources) {
+    const inputs = list.find((c: any) => c.name === componentName)?.inputs;
+    if (inputs) return inputs;
+  }
+  if (componentName === "Text") {
+    return [{ name: "text", type: "html", localized: true }];
+  }
+  console.warn("[google-translate] no input definitions for", componentName);
+  return undefined;
+}
+
+const isTextInput = (input: any) =>
+  !input.hideFromUI &&
+  !input.enum &&
+  (input.localized || TEXT_INPUT_TYPES.includes(input.type));
 
 async function translate(
   apiKey: string,
@@ -63,6 +64,206 @@ async function translate(
   return result.data.translations[0].translatedText;
 }
 
+/** A plain string or LocalizedValue -> LocalizedValue with every locale filled. */
+async function translateText(ctx: Ctx, value: any): Promise<any | undefined> {
+  const result: Record<string, string> =
+    typeof value === "string"
+      ? { "@type": LOCALIZED_VALUE_TYPE, Default: value }
+      : value && typeof value === "object"
+        ? Object.assign({}, value)
+        : {};
+  if (!result.Default || !String(result.Default).trim()) return undefined;
+  await Promise.all(
+    ctx.languageCodes.map(async (code) => {
+      result[code] = await translate(ctx.apiKey, result.Default, code);
+    })
+  );
+  return result;
+}
+
+/** Walks any value looking for `{ blocks: [...] }` trees (unknown components). */
+async function translateUnknown(ctx: Ctx, value: any): Promise<any> {
+  if (Array.isArray(value)) {
+    return Promise.all(value.map((v) => translateUnknown(ctx, v)));
+  }
+  if (value && typeof value === "object" && !value["@type"]) {
+    const out: Record<string, any> = {};
+    for (const key of Object.keys(value)) {
+      out[key] =
+        key === "blocks" && Array.isArray(value[key])
+          ? await translateBlocks(ctx, value[key])
+          : await translateUnknown(ctx, value[key]);
+    }
+    return out;
+  }
+  return value;
+}
+
+/** Translates one object against its input definitions, recursing into
+ *  lists, objects and nested block trees. */
+async function translateObject(
+  ctx: Ctx,
+  inputs: any[],
+  obj: Record<string, any>
+): Promise<Result> {
+  const value: Record<string, any> = { ...obj };
+  const changed: string[] = [];
+
+  for (const input of inputs) {
+    const v = value[input.name];
+    if (v === undefined || v === null) continue;
+
+    if (isTextInput(input)) {
+      const translated = await translateText(ctx, v);
+      if (translated) {
+        value[input.name] = translated;
+        changed.push(input.name);
+      }
+    } else if (input.type === "list" && Array.isArray(v)) {
+      const subs: any[] = input.subFields || [];
+      const items = await Promise.all(
+        v.map(async (item) =>
+          item && typeof item === "object"
+            ? (await translateObject(ctx, subs, item)).value
+            : item
+        )
+      );
+      value[input.name] = items;
+      changed.push(input.name);
+    } else if (input.type === "object" && typeof v === "object") {
+      value[input.name] = (
+        await translateObject(ctx, input.subFields || [], v)
+      ).value;
+      changed.push(input.name);
+    } else if (input.type === "uiBlocks" || input.type === "blocks") {
+      const list = Array.isArray(v) ? v : v?.blocks;
+      if (Array.isArray(list)) {
+        const blocks = await translateBlocks(ctx, list);
+        value[input.name] = Array.isArray(v) ? blocks : { ...v, blocks };
+        changed.push(input.name);
+      }
+    } else if (v && typeof v === "object") {
+      value[input.name] = await translateUnknown(ctx, v);
+    }
+  }
+  return { value, changed };
+}
+
+/** Plain-JSON block trees nested inside component options. */
+async function translateBlocks(ctx: Ctx, blocks: any[]): Promise<any[]> {
+  return Promise.all(
+    blocks.map(async (block) => {
+      const out = { ...block };
+      const component = block?.component;
+      if (component) {
+        const options = component.options || {};
+        const inputs = getInputs(component.name);
+        let value: Record<string, any>;
+        let texts: string[] = [];
+        if (inputs) {
+          const res = await translateObject(ctx, inputs, options);
+          value = res.value;
+          texts = res.changed.filter((n) =>
+            isTextInput(inputs.find((i) => i.name === n))
+          );
+        } else {
+          value = await translateUnknown(ctx, options);
+        }
+        out.component = { ...component, options: value };
+        if (texts.length) out.meta = withLocalizedMeta(block.meta, texts);
+      }
+      if (Array.isArray(block?.children)) {
+        out.children = await translateBlocks(ctx, block.children);
+      }
+      return out;
+    })
+  );
+}
+
+function withLocalizedMeta(meta: any, names: string[]) {
+  const m = meta || {};
+  const transformed: Record<string, string> = {};
+  names.forEach((n) => (transformed[`transformed.${n}`] = "localized"));
+  return {
+    ...m,
+    localizedTextInputs: Array.from(
+      new Set([...(m.localizedTextInputs || []), ...names])
+    ),
+    ...transformed,
+  };
+}
+
+export function getModelDefinition(
+  modelName: string | undefined
+): any | undefined {
+  const models: any[] = (appState as any).models?.result || [];
+  return models.find((m) => m.name === modelName);
+}
+
+/** Translates the fields of a data-model entry (e.g. a navigation menu).
+ *  Works on the editor's MobX model (data is a Map) and on the plain entries
+ *  the content list hands to `content.action`. Returns the changed field names. */
+export async function translateDataEntry(
+  ctx: Ctx,
+  entry: any,
+  modelDef: any
+): Promise<string[]> {
+  const raw = entry.data;
+  const data: Record<string, any> =
+    raw?.toJSON?.() ??
+    (raw instanceof Map ? Object.fromEntries(raw) : { ...(raw || {}) });
+  const fields: any[] = (modelDef.fields || []).map((f: any) => ({ ...f }));
+  const res = await translateObject(ctx, fields, data);
+  console.debug("[google-translate] translated data entry", res.changed);
+  if (typeof raw?.set === "function") {
+    for (const name of res.changed) await raw.set(name, res.value[name]);
+  } else {
+    entry.data = { ...data, ...res.value };
+  }
+  return res.changed;
+}
+
+/** `content.action` handler: translate a data entry from the content list. */
+export async function translateContentEntry(content: any): Promise<void> {
+  const state = appState as any;
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    await state.dialogs.alert(
+      "No Google Translation API key found. Add it in the Google Translate plugin settings and reload the editor.",
+      "Google Translate"
+    );
+    return;
+  }
+  const modelDef = getModelDefinition(content.modelName);
+  if (!modelDef) {
+    await state.dialogs.alert(
+      `Model "${content.modelName}" was not found.`,
+      "Google Translate"
+    );
+    return;
+  }
+  try {
+    state.globalState.showGlobalBlockingLoading("Translating...");
+    const changed = await translateDataEntry(
+      { apiKey, languageCodes: getLocales() },
+      content,
+      modelDef
+    );
+    await state.content.update(content);
+    state.snackBar?.show(
+      changed.length
+        ? `Translated: ${changed.join(", ")}. Review and publish the entry.`
+        : "Nothing to translate.",
+      4000
+    );
+  } catch (e: any) {
+    console.error(e);
+    await state.dialogs.alert(e?.message || "Translation failed", "Google Translate");
+  } finally {
+    state.globalState.hideGlobalBlockingLoading();
+  }
+}
+
 export default function TranslateTab() {
   const {
     globalState,
@@ -81,6 +282,19 @@ export default function TranslateTab() {
     try {
       globalState.showGlobalBlockingLoadingIndicator = true;
 
+      const ctx: Ctx = {
+        apiKey,
+        languageCodes:
+          localesToTranslate === "all" ? locales : [localesToTranslate],
+      };
+
+      // Data models (navigation, site context, ...) have fields, not blocks.
+      const modelDef = getModelDefinition(editingContentModel?.modelName);
+      if (modelDef && modelDef.kind === "data") {
+        await translateDataEntry(ctx, editingContentModel, modelDef);
+        return;
+      }
+
       const blocks: any[] =
         blocksToTranslate === "all"
           ? editingContentModel.allBlocks
@@ -90,9 +304,6 @@ export default function TranslateTab() {
               ),
             ];
 
-      const languageCodes =
-        localesToTranslate === "all" ? locales : [localesToTranslate];
-
       await Promise.all(
         blocks.filter(Boolean).map(async (block: any) => {
           // Layout blocks (divs, etc.) have no component.
@@ -100,55 +311,39 @@ export default function TranslateTab() {
           if (!component) return;
 
           const optionsJSON = component.options?.toJSON?.() || {};
-          const names = getTranslatableInputs(component.name, optionsJSON);
+          const inputs = getInputs(component.name);
+          const res: Result = inputs
+            ? await translateObject(ctx, inputs, optionsJSON)
+            : { value: await translateUnknown(ctx, optionsJSON), changed: [] };
+
+          const names = inputs
+            ? res.changed
+            : Object.keys(res.value).filter(
+                (n) => JSON.stringify(res.value[n]) !== JSON.stringify(optionsJSON[n])
+              );
           if (!names.length) {
             console.debug("[google-translate] skipped", component.name);
             return;
           }
+          for (const n of names) await component.options.set(n, res.value[n]);
+          console.debug("[google-translate] translated", component.name, names);
 
-          const translated: string[] = [];
-          for (const inputName of names) {
-            const value = optionsJSON[inputName];
-            const result: Record<string, string> =
-              typeof value === "string"
-                ? { "@type": LOCALIZED_VALUE_TYPE, Default: value }
-                : Object.assign({}, value);
-            if (!result.Default) continue;
-
-            await Promise.all(
-              languageCodes.map(async (languageCode: string) => {
-                result[languageCode] = await translate(
-                  apiKey,
-                  result.Default,
-                  languageCode
-                );
-              })
-            );
-
-            await component.options.set(inputName, result);
-            translated.push(inputName);
-          }
-          if (!translated.length) return;
-          console.debug("[google-translate] translated", component.name, translated);
-
-          const meta = block.meta.toJSON();
-          const localizedTextInputs = Array.from(
-            new Set([...(meta.localizedTextInputs || []), ...translated])
-          );
-          const transformed: Record<string, string> = {};
-          translated.forEach((n) => (transformed[`transformed.${n}`] = "localized"));
-          await block.set("meta", {
-            ...meta,
-            bindingActions: {
-              ...(meta.bindingActions || {}),
-              component: {
-                options: Object.fromEntries(translated.map((n) => [n, []])),
+          const texts = inputs
+            ? names.filter((n) => isTextInput(inputs.find((i) => i.name === n)))
+            : [];
+          if (texts.length) {
+            const meta = block.meta.toJSON();
+            await block.set("meta", {
+              ...withLocalizedMeta(meta, texts),
+              bindingActions: {
+                ...(meta.bindingActions || {}),
+                component: {
+                  options: Object.fromEntries(texts.map((n) => [n, []])),
+                },
               },
-            },
-            eventActions: { "": [] },
-            localizedTextInputs,
-            ...transformed,
-          });
+              eventActions: { "": [] },
+            });
+          }
         })
       );
     } catch (e: any) {
