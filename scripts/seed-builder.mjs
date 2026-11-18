@@ -679,7 +679,7 @@ const HOME_PAGE_BLOCKS = [
                 width: "100%",
                 maxWidth: "1200px",
                 margin: "0 auto",
-                padding: "80px max(24px, calc((100% - 1200px) / 2))",
+                padding: "80px 24px",
               },
               small: { padding: "40px 16px", gap: "24px" },
             },
