@@ -31,6 +31,7 @@ export const INSERT_MENUS = {
       { name: "Button" },
       { name: "DynamicLink" },
       { name: "Headline" },
+      { name: "HelloWorld" },
       { name: "Text" },
       { name: "Image" },
       { name: "Box" },
