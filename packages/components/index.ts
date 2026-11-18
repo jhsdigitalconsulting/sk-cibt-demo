@@ -20,6 +20,7 @@ export * from './components/ui/Stat';
 export * from './components/ui/Step';
 export * from './components/ui/MockSelectForm';
 export * from './components/ui/ComparisonTable';
+export * from './components/ui/HelloWorld';
 
 export * from './components/cta/CardImageCTA';
 export * from './components/cta/FeatureRow';
