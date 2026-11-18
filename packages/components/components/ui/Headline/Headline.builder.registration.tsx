@@ -19,6 +19,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "text",
         type: "richText",
+        localized: true,
         defaultValue: "Your headline text here",
         helperText: "The headline text content",
       },

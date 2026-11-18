@@ -33,6 +33,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "eyebrow",
         type: "string",
+        localized: true,
         defaultValue: "[Eyebrow]",
         helperText: "Optional eyebrow text displayed above the headline in uppercase",
       },
@@ -62,6 +63,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "content",
         type: "richText",
+        localized: true,
         required: false,
         advanced: true,
         helperText:

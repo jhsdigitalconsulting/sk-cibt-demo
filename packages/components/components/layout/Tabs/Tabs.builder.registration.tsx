@@ -38,7 +38,7 @@ export const registration: RegisteredComponent[] = [
         subFields: [
           {
             name: "headline",
-            type: "string",
+            type: "string", localized: true,
             defaultValue: "Tab Title",
             helperText: "Tab title displayed in navigation",
           },

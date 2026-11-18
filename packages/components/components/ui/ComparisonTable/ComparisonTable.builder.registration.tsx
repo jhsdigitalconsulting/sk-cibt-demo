@@ -8,8 +8,8 @@ export const registration: RegisteredComponent[] = [
     name: "ComparisonTable",
     ...withImage(),
     inputs: [
-      { name: "otherHeading", type: "string", required: true, defaultValue: "APPLYING DIRECT" },
-      { name: "ourHeading", type: "string", required: true, defaultValue: "CIBTVISAS" },
+      { name: "otherHeading", type: "string", localized: true, required: true, defaultValue: "APPLYING DIRECT" },
+      { name: "ourHeading", type: "string", localized: true, required: true, defaultValue: "CIBTVISAS" },
       {
         name: "rows",
         type: "list",
@@ -23,8 +23,8 @@ export const registration: RegisteredComponent[] = [
           { label: "One all-in price, known up front", otherValue: "Fees vary", ourValue: "yes" },
         ],
         subFields: [
-          { name: "label", type: "string", required: true },
-          { name: "otherValue", type: "string", required: true },
+          { name: "label", type: "string", localized: true, required: true },
+          { name: "otherValue", type: "string", localized: true, required: true },
           { name: "ourValue", type: "string", required: true },
         ],
       },

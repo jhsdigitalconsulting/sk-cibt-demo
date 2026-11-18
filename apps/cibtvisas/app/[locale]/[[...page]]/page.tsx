@@ -200,12 +200,24 @@ export default async function Page({ params, searchParams }: PageRouteProps) {
   if (!locale || locale !== rawLocale) notFound();
   const urlPath = toUrlPath(segments);
 
-  const [page, siteContext] = await Promise.all([
-    fetchPage(urlPath, locale),
-    getSiteContext(locale),
-  ]);
-
   const isPreviewing = isPreviewingFromSearchParams(resolvedSearchParams);
+
+  // In the Builder editor/preview the locale picker sets
+  // `builder.options.locale`; it must reach the SDK or the editor reports
+  // "locale parameter is not correctly provided". When none is passed the
+  // editor is on its "Default" locale, so assume that.
+  const editorLocaleParam = resolvedSearchParams["builder.options.locale"];
+  const editorLocale = Array.isArray(editorLocaleParam)
+    ? editorLocaleParam[0]
+    : editorLocaleParam;
+  const contentLocale = isPreviewing ? editorLocale || "Default" : locale;
+
+  const [page, siteContext] = await Promise.all([
+    fetchPage(urlPath, contentLocale),
+    // The header/footer symbols hang off the Site context, so it must resolve
+    // in the same locale as the page (the editor's locale picker in preview).
+    getSiteContext(contentLocale),
+  ]);
 
   if (!page && !isPreviewing) {
     notFound();
@@ -237,7 +249,7 @@ export default async function Page({ params, searchParams }: PageRouteProps) {
       siteContext={site}
       headerOverride={page?.data?.header}
       footerOverride={page?.data?.footer}
-      locale={locale}
+      locale={contentLocale}
     >
         {site && (
           <PageSchema
@@ -291,7 +303,7 @@ export default async function Page({ params, searchParams }: PageRouteProps) {
         <RenderBuilderContent
           content={page}
           model="page"
-          locale={locale}
+          locale={contentLocale}
           data={{ siteContext: site, lastUpdatedDate, pageContext: { breadcrumbs: breadcrumbTrail } }}
         />
     </PageShell>

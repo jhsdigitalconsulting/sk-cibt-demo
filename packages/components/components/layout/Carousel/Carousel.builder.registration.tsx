@@ -18,6 +18,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "headline",
         type: "string",
+        localized: true,
         defaultValue: "Featured Content",
         helperText: "Main headline for the carousel section",
       },
@@ -31,6 +32,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "description",
         type: "string",
+        localized: true,
         defaultValue: "Discover our amazing collection",
         helperText: "Optional description text below the headline",
       },

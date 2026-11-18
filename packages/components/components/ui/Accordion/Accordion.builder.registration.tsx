@@ -20,7 +20,7 @@ export const registration: RegisteredComponent[] = [
         subFields: [
           {
             name: "headline",
-            type: "string",
+            type: "string", localized: true,
             required: true,
             defaultValue: "Accordion Item",
             helperText: "The headline text for this accordion item",
@@ -57,6 +57,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "headline",
         type: "string",
+        localized: true,
         defaultValue: "Frequently Asked Questions",
         helperText: "Main headline for the accordion section",
       },
@@ -70,6 +71,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "subheadline",
         type: "string",
+        localized: true,
         defaultValue: "",
         helperText: "Optional subheadline text",
       },
@@ -83,6 +85,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "body",
         type: "html",
+        localized: true,
         defaultValue: "",
         helperText: "Optional body text displayed before accordion items",
       },

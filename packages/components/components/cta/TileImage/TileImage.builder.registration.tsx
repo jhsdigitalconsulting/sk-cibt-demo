@@ -29,6 +29,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "title",
         type: "string",
+        localized: true,
         required: true,
         defaultValue: "Your Title",
         helperText: "Title displayed over the image (renders as h6)",
@@ -36,6 +37,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "content",
         type: "html",
+        localized: true,
         required: true,
         defaultValue: "Add your content description here.",
         helperText:
@@ -44,6 +46,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "buttonLabel",
         type: "string",
+        localized: true,
         defaultValue: "Learn More",
         helperText: "Text for the CTA button. Leave empty to hide button.",
       },

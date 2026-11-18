@@ -38,6 +38,7 @@ export const registration: RegisteredComponent[] = [
         name: "subtitle",
         friendlyName: "Only show subtitle/category",
         type: "string",
+        localized: true,
         helperText: "Optional. Exact match on the article subtitle, e.g. Destination Guide.",
         advanced: true,
       },

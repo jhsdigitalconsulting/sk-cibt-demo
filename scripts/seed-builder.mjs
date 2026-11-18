@@ -432,17 +432,17 @@ const NAV_MODEL_BODY = {
     field("level1", "list", {
       helperText: "Top-level navigation items.",
       subFields: [
-        field("text", "text", { required: true }),
+        field("text", "text", { required: true, localized: true }),
         field("href", "CMSLink", { helperText: NAV_HREF_HELPER }),
         field("level2", "list", {
           helperText: "Dropdown items under this top-level item.",
           subFields: [
-            field("text", "text", { required: true }),
+            field("text", "text", { required: true, localized: true }),
             field("href", "CMSLink", { helperText: NAV_HREF_HELPER }),
             field("level3", "list", {
               helperText: "Nested items under this dropdown item.",
               subFields: [
-                field("text", "text", { required: true }),
+                field("text", "text", { required: true, localized: true }),
                 field("href", "CMSLink", { helperText: NAV_HREF_HELPER }),
               ],
             }),
@@ -1025,6 +1025,38 @@ async function ensureHrefFieldsUseCMSLink(modelName, models) {
   console.log(`✓ Switched "${modelName}" href fields to CMSLink.`);
 }
 
+// Marks every `text` field of an existing model (at any list depth) as
+// localized so the Google Translate plugin and the Content API can translate
+// it. Idempotent: no-ops once every text field is already localized.
+async function ensureTextFieldsLocalized(modelName, models) {
+  const model = models.find((m) => m.name === modelName);
+  if (!model) {
+    console.log(`• Model "${modelName}" not found — skipping localization check.`);
+    return;
+  }
+  let changed = false;
+  const localize = (fields) =>
+    fields.map((f) => {
+      const next = { ...f };
+      if (next.name === "text" && next.type === "text" && !next.localized) {
+        next.localized = true;
+        changed = true;
+      }
+      if (Array.isArray(next.subFields)) next.subFields = localize(next.subFields);
+      return next;
+    });
+  const newFields = localize(Array.isArray(model.fields) ? model.fields : []);
+  if (!changed) {
+    console.log(`• Model "${modelName}" text fields already localized — skipping.`);
+    return;
+  }
+  await client.request(UPDATE_MODEL, {
+    body: { id: model.id, data: { fields: newFields } },
+  });
+  model.fields = newFields;
+  console.log(`✓ Marked "${modelName}" text fields as localized.`);
+}
+
 // Removes a field from an existing model if present. Used to drop the orphaned
 // top-level `description` field from the built-in `page` model — SEO description
 // now lives on the shared `metadata` model-field. Idempotent: no-ops when the
@@ -1540,6 +1572,7 @@ async function provisionBaselineModels() {
   // A navigation model created before the CMSLink conversion has `url` hrefs.
   if (!createdNav) {
     await ensureHrefFieldsUseCMSLink(NAV_MODEL_NAME, models);
+    await ensureTextFieldsLocalized(NAV_MODEL_NAME, models);
   }
 
   await ensurePreviewUrl(PAGE_MODEL_NAME, PAGE_PREVIEW_URL_LOGIC, models);

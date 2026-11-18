@@ -20,6 +20,7 @@ export const registration: RegisteredComponent[] = [
       {
         name: "label",
         type: "string",
+        localized: true,
         defaultValue: "Learn More",
         helperText: "Link text — leave blank to use child content instead",
       },
@@ -32,12 +33,14 @@ export const registration: RegisteredComponent[] = [
       {
         name: "title",
         type: "string",
+        localized: true,
         advanced: true,
         helperText: "HTML title attribute shown on hover",
       },
       {
         name: "ariaLabel",
         type: "string",
+        localized: true,
         advanced: true,
         helperText: "Accessible label for screen readers (overrides visible text)",
       },

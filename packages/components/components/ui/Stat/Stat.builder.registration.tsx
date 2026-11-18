@@ -9,7 +9,7 @@ export const registration: RegisteredComponent[] = [
     ...withImage(),
     inputs: [
       { name: "value", type: "string", required: true, defaultValue: "10M+", helperText: "The headline number, e.g. 10M+" },
-      { name: "label", type: "string", required: true, defaultValue: "Applications processed", helperText: "Short caption under the number" },
+      { name: "label", type: "string", localized: true, required: true, defaultValue: "Applications processed", helperText: "Short caption under the number" },
     ],
   },
 ];
