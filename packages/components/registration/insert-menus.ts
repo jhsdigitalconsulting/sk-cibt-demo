@@ -19,6 +19,7 @@ export const INSERT_MENUS = {
       { name: "Footer" },
       { name: "VerticalNavigation" },
       { name: "UtilityBar" },
+      { name: "AudienceSwitcher" },
     ],
   } as InsertMenuConfig,
 

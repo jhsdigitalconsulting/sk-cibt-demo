@@ -42,6 +42,7 @@ export * from './components/navigation/Header';
 export * from './components/navigation/CenterLogoHeader';
 export * from './components/navigation/VerticalNavigation';
 export * from './components/navigation/UtilityBar';
+export * from './components/navigation/AudienceSwitcher';
 
 export * from './components/seo';
 
