@@ -20,6 +20,7 @@ export const INSERT_MENUS = {
       { name: "VerticalNavigation" },
       { name: "UtilityBar" },
       { name: "AudienceSwitcher" },
+      { name: "LanguageSwitcher" },
     ],
   } as InsertMenuConfig,
 
