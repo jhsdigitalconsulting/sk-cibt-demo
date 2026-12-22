@@ -53,12 +53,12 @@ const TileContent: FC<TileContentProps> = ({
 
   const tileContent = (
     <section
-      className={`component-tile relative flex flex-col ${alignmentClasses[alignment]} bg-theme-bg ${maskOpacity > 0 ? 'text-white' : 'text-theme-text'} ${className}`}
+      className={`component-tile relative flex flex-col ${alignmentClasses[alignment]} bg-theme-bg ${maskOpacity > 0 ? 'text-text-inverse' : 'text-theme-text'} ${className}`}
     >
       {/* Overlay mask - only show if opacity > 0 */}
       {maskOpacity > 0 && (
         <div
-          className="absolute inset-0 bg-black rounded-xl pointer-events-none"
+          className="absolute inset-0 bg-neutral-900 rounded-xl pointer-events-none"
           style={{ opacity: maskOpacity }}
         />
       )}
@@ -87,7 +87,7 @@ const TileContent: FC<TileContentProps> = ({
         {/* Legacy description (content saved before `body` existed) */}
         {hasMeaningfulContent(content) && (
           <div
-            className={`${maskOpacity > 0 ? "text-white" : "text-theme-text"}`}
+            className={`${maskOpacity > 0 ? "text-text-inverse" : "text-theme-text"}`}
             dangerouslySetInnerHTML={{ 
               __html: typeof content === 'string' ? content : String(content || '') 
             }}

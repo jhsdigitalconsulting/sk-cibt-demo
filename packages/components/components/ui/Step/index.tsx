@@ -16,7 +16,7 @@ const Step: FC<StepProps> = ({ number, title, body, isLast = false }) => {
           className="absolute left-5 top-12 bottom-0 w-px bg-theme-text-muted opacity-40"
         />
       )}
-      <div className="shrink-0 w-10 h-10 rounded-lg bg-cibt-navy text-white flex items-center justify-center font-semibold">
+      <div className="shrink-0 w-10 h-10 rounded-lg bg-surface-inverse text-text-inverse flex items-center justify-center font-semibold">
         {number}
       </div>
       <div className="min-w-0">

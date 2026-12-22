@@ -46,7 +46,7 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
   const addOns = addOnsProp || [];
   const isCard = (layout || "card") === "card";
   const wrapper = isCard
-    ? "bg-white text-cibt-navy rounded-xl shadow-lg p-6 lg:px-10 lg:py-8 w-full"
+    ? "bg-surface-page text-text-primary rounded-xl shadow-lg p-6 lg:px-10 lg:py-8 w-full"
     : "w-full";
   // Card with no add-ons/email: on large screens the button sits in the same row as the fields.
   const buttonInRow = isCard && fields.length > 0 && addOns.length === 0 && !emailPlaceholder;
@@ -55,9 +55,16 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
     : isCard
       ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
       : "grid-cols-1 lg:grid-cols-3";
-  const buttonClass = buttonOutlined
-    ? "border-2 border-cibt-crimson text-cibt-crimson bg-transparent hover:bg-cibt-crimson hover:text-white"
-    : "bg-cibt-crimson text-white border-2 border-cibt-crimson hover:opacity-90";
+  // The card sits on its own white surface, so it uses fixed action roles. The
+  // inline layout has no surface of its own and follows the active theme.
+  const buttonClass = isCard
+    ? buttonOutlined
+      ? "border-2 border-action-primary-bg text-text-brand bg-transparent hover:bg-action-primary-bg hover:text-action-primary-text"
+      : "bg-action-primary-bg text-action-primary-text border-2 border-action-primary-bg hover:bg-action-primary-bg-hover"
+    : buttonOutlined
+      ? "border-2 border-theme-btn-outlined-border text-theme-btn-outlined-text bg-transparent hover:bg-theme-btn-outlined-hover-bg hover:text-theme-btn-outlined-hover-text"
+      : "bg-theme-btn-bg text-theme-btn-text border-2 border-theme-btn-bg hover:bg-theme-btn-hover-bg hover:text-theme-btn-hover-text";
+  const requiredMark = isCard ? "text-text-brand" : "text-theme-heading-alt";
 
   const submitButton = (
     <button type="submit" className={`px-6 py-3 rounded-lg text-sm font-semibold tracking-wider transition-colors ${buttonClass}`}>
@@ -76,12 +83,12 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
           {fields.map((f, i) => (
             <label key={`${f.label}-${i}`} className="flex flex-col gap-1 font-medium min-w-0">
               <span className="text-xs">
-                {f.label} <span className="text-cibt-crimson" aria-hidden="true">*</span>
+                {f.label} <span className={requiredMark} aria-hidden="true">*</span>
               </span>
               <select
                 required
                 defaultValue=""
-                className="appearance-none border border-gray-300 rounded-md bg-white bg-no-repeat bg-[position:right_1rem_center] bg-[length:0.75rem] py-3 pl-3 pr-10 text-sm text-cibt-navy bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2012%208%27%20fill=%27none%27%20stroke=%27%231f3544%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M1%201.5l5%205%205-5%27/%3E%3C/svg%3E')]"
+                className="appearance-none border border-border-interactive rounded-md bg-surface-page bg-no-repeat bg-[position:right_1rem_center] bg-[length:0.75rem] py-3 pl-3 pr-10 text-sm text-text-primary bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2012%208%27%20fill=%27none%27%20stroke=%27%231f3544%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M1%201.5l5%205%205-5%27/%3E%3C/svg%3E')]"
               >
                 <option value="" disabled>
                   {f.placeholder}
@@ -107,7 +114,7 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
           required
           aria-label={emailPlaceholder}
           placeholder={emailPlaceholder}
-          className="w-full border border-gray-300 rounded-md px-3 py-3 mb-3 bg-white text-cibt-navy"
+          className="w-full border border-border-interactive rounded-md px-3 py-3 mb-3 bg-surface-page text-text-primary"
         />
       )}
       {addOns.length > 0 && (
@@ -116,7 +123,7 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             {addOns.map((a, i) => (
               <label key={`${a.label}-${i}`} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" className="accent-cibt-crimson" />
+                <input type="checkbox" className="accent-action-primary-bg" />
                 {a.label}
               </label>
             ))}
@@ -125,11 +132,11 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
       )}
       <div className="mt-4 flex flex-col items-start gap-2">
         <div className={buttonInRow ? "lg:hidden" : ""}>{submitButton}</div>
-        {footnote && <p className="!my-0 text-sm text-gray-500">{footnote}</p>}
+        {footnote && <p className="!my-0 text-sm text-text-muted">{footnote}</p>}
       </div>
       <div aria-live="polite" className="mt-3">
         {showResult && resultText && (
-          <p className="!my-0 rounded-md bg-cibt-cream text-cibt-navy px-4 py-3 text-sm">{resultText}</p>
+          <p className="!my-0 rounded-md bg-surface-raised text-text-primary px-4 py-3 text-sm">{resultText}</p>
         )}
       </div>
     </form>

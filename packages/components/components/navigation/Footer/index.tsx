@@ -103,8 +103,8 @@ const Footer = ({
               <Link href="/" className="block">
                 {wordmarkPrimary || wordmarkSecondary ? (
                   <span className="font-serif text-4xl font-semibold leading-none">
-                    <span className="text-cibt-crimson">{wordmarkPrimary}</span>
-                    <span className="text-white">{wordmarkSecondary}</span>
+                    <span className="text-text-brand">{wordmarkPrimary}</span>
+                    <span className="text-text-inverse">{wordmarkSecondary}</span>
                   </span>
                 ) : (
                   <div className="relative h-[60px] w-40">
@@ -145,7 +145,7 @@ const Footer = ({
                 {clientsButtonLabel && (
                   <Link
                     href={resolveLinkHref(clientsButtonLink, "#")}
-                    className="inline-block rounded-lg bg-white px-4 py-3 text-center text-sm font-semibold text-cibt-navy hover:opacity-90"
+                    className="inline-block rounded-lg bg-surface-page px-4 py-3 text-center text-sm font-semibold text-text-primary hover:opacity-90"
                   >
                     {clientsButtonLabel}
                   </Link>

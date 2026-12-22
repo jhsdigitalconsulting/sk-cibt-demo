@@ -62,7 +62,7 @@ const Header = ({ navigation, logo, theme = "light", ctaLabel, ctaLink }: Header
   return (
     <header
       data-theme={theme}
-      className="font-primary border-b border-gray-200"
+      className="font-primary border-b border-border-subtle"
       style={{ backgroundColor: "var(--theme-bg)", color: "var(--theme-text)" }}
     >
       <div className="page-container">
@@ -100,8 +100,7 @@ const Header = ({ navigation, logo, theme = "light", ctaLabel, ctaLink }: Header
             <a
               href={resolveLinkHref(ctaLink)}
               {...(shouldOpenInNewTab(ctaLink) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="inline-block ml-auto lg:ml-6 mr-2 lg:mr-0 rounded-lg px-3 lg:px-4 py-2 text-sm font-medium text-white whitespace-nowrap"
-              style={{ backgroundColor: "var(--cibt-teal, #1f7a9a)" }}
+              className="inline-block ml-auto lg:ml-6 mr-2 lg:mr-0 rounded-lg px-3 lg:px-4 py-2 text-sm font-medium text-action-secondary-text bg-action-secondary-bg hover:bg-action-secondary-bg-hover whitespace-nowrap"
             >
               {ctaLabel}
             </a>

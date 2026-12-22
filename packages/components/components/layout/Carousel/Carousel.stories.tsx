@@ -52,9 +52,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const SampleCard = ({ title, content }: { title: string; content: string }) => (
-  <div className="bg-white rounded-lg shadow-md p-6 h-48 flex flex-col justify-center items-center text-center border">
-    <h3 className="text-lg font-semibold mb-2 text-gray-800">{title}</h3>
-    <p className="text-gray-600 text-sm">{content}</p>
+  <div className="bg-surface-page rounded-lg shadow-md p-6 h-48 flex flex-col justify-center items-center text-center border">
+    <h3 className="text-lg font-semibold mb-2 text-text-primary">{title}</h3>
+    <p className="text-text-muted text-sm">{content}</p>
   </div>
 );
 

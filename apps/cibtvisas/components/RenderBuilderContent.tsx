@@ -6,7 +6,6 @@ import { Content } from "@builder.io/sdk-react";
 import { customComponents } from "../registry";
 import { registerEditor } from "../registry/register";
 import { BUILDER_API_KEY } from "../lib/builder";
-import { injectThemeStyles } from "../lib/theme-injection";
 
 interface RenderBuilderContentProps {
   content: any;
@@ -26,7 +25,6 @@ export default function RenderBuilderContent({
   const router = useRouter();
   useEffect(() => {
     registerEditor();
-    injectThemeStyles();
   }, []);
 
   // The editor's locale picker doesn't reload the iframe; it announces the

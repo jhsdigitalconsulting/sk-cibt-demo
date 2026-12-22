@@ -35,7 +35,7 @@ const TileCTA: FC<TileCTAProps> = ({
     <div className="relative">
       {maskOpacity > 0 && (
         <div
-          className={`absolute inset-0 bg-black z-0`}
+          className={`absolute inset-0 bg-neutral-900 z-0`}
           style={{ opacity: maskOpacity }}
         />
       )}

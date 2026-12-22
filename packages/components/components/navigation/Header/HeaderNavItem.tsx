@@ -48,7 +48,7 @@ const HeaderNavItem = ({ item, onNavigate }: HeaderNavItemProps) => {
       )}
 
       {hasDropdown && (
-        <div className="hidden group-hover:block absolute top-full left-0 mt-1 bg-white border border-gray-200 shadow-lg rounded-md min-w-[220px] z-[9999]">
+        <div className="hidden group-hover:block absolute top-full left-0 mt-1 bg-surface-page border border-border-subtle shadow-lg rounded-md min-w-[220px] z-[9999]">
           {item.level2!.map((level2Item: Level2Item) => {
             const hasLevel3 = !!(level2Item.level3 && level2Item.level3.length > 0);
 
@@ -57,7 +57,7 @@ const HeaderNavItem = ({ item, onNavigate }: HeaderNavItemProps) => {
                 {hasLevel3 ? (
                   <>
                     <button
-                      className="w-full flex items-center justify-between px-4 py-2 text-sm transition-colors hover:bg-gray-50 hover:text-[color:var(--theme-link)]"
+                      className="w-full flex items-center justify-between px-4 py-2 text-sm transition-colors hover:bg-surface-raised hover:text-[color:var(--theme-link)]"
                       style={linkStyle}
                     >
                       {level2Item.href ? (
@@ -71,12 +71,12 @@ const HeaderNavItem = ({ item, onNavigate }: HeaderNavItemProps) => {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                     </button>
-                    <div className="hidden group-hover/sub:block absolute top-0 left-full ml-1 bg-white border border-gray-200 shadow-lg rounded-md min-w-[220px] z-[9999]">
+                    <div className="hidden group-hover/sub:block absolute top-0 left-full ml-1 bg-surface-page border border-border-subtle shadow-lg rounded-md min-w-[220px] z-[9999]">
                       {level2Item.level3!.map((level3Item) => (
                         <Link
                           key={level3Item.text}
                           href={resolveLinkHref(level3Item.href)}
-                          className="block px-4 py-2 text-sm transition-colors hover:bg-gray-50 hover:text-[color:var(--theme-link)]"
+                          className="block px-4 py-2 text-sm transition-colors hover:bg-surface-raised hover:text-[color:var(--theme-link)]"
                           style={linkStyle}
                           onClick={onNavigate}
                         >
@@ -88,7 +88,7 @@ const HeaderNavItem = ({ item, onNavigate }: HeaderNavItemProps) => {
                 ) : (
                   <Link
                     href={resolveLinkHref(level2Item.href)}
-                    className="block px-4 py-2 text-sm transition-colors hover:bg-gray-50 hover:text-[color:var(--theme-link)]"
+                    className="block px-4 py-2 text-sm transition-colors hover:bg-surface-raised hover:text-[color:var(--theme-link)]"
                     style={linkStyle}
                     onClick={onNavigate}
                   >

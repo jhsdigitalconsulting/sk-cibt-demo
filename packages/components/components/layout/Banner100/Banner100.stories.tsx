@@ -68,10 +68,10 @@ const sampleContent = (
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
     </p>
     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-      <button className="px-8 py-3 bg-accent-green text-white rounded-lg font-medium hover:bg-accent-green/90 transition-colors">
+      <button className="px-8 py-3 bg-status-success text-text-inverse rounded-lg font-medium hover:bg-status-success/90 transition-colors">
         Button Label
       </button>
-      <button className="px-8 py-3 bg-transparent border-2 border-current rounded-lg font-medium hover:bg-white/10 transition-colors">
+      <button className="px-8 py-3 bg-transparent border-2 border-current rounded-lg font-medium hover:bg-neutral-white/10 transition-colors">
         Button Label
       </button>
     </div>
@@ -146,7 +146,7 @@ export const LeftAligned: Story = {
         <p className="text-lg mb-8 opacity-90 leading-relaxed">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
         </p>
-        <button className="px-8 py-3 bg-accent-green text-white rounded-lg font-medium hover:bg-accent-green/90 transition-colors">
+        <button className="px-8 py-3 bg-status-success text-text-inverse rounded-lg font-medium hover:bg-status-success/90 transition-colors">
           Button Label
         </button>
       </div>
@@ -174,7 +174,7 @@ export const RightAligned: Story = {
         <p className="text-lg mb-8 opacity-90 leading-relaxed">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
         </p>
-        <button className="px-8 py-3 bg-accent-purple text-white rounded-lg font-medium hover:bg-accent-purple/90 transition-colors">
+        <button className="px-8 py-3 bg-action-primary-bg text-action-primary-text rounded-lg font-medium hover:bg-action-primary-bg-hover transition-colors">
           Button Label
         </button>
       </div>

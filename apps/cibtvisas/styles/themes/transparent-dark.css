@@ -1,44 +1,23 @@
-/* Transparent Dark Theme - CSS Custom Properties Pattern */
+/* Transparent dark theme — sits over imagery with a 60% near-black wash (strong enough for AA even over a light photo) and
+   inverse text. Buttons invert to white like the dark theme. */
 [data-theme="transparent-dark"] {
-  /* Theme-aware color mappings */
-  --theme-bg: rgba(255, 255, 255, 0.3);
-  --theme-bg-alt: var(--primary-dark);
-  --theme-text: var(--primary-dark);
-  --theme-text-alt: var(--primary-light);
-  --theme-heading: var(--primary-dark);
-  --theme-heading-alt: var(--accent-magenta); /* for h5, h6 */
-  --theme-text-muted: var(--primary-dark);
-  --theme-link: var(--accent-cyan);
-  --theme-link-hover: var(--accent-teal);
-  --theme-btn-text: var(--primary-light);
-  
+  --theme-bg: color-mix(in srgb, var(--color-surface-inverse-deep) 60%, transparent);
+  --theme-bg-alt: var(--color-surface-inverse-deep);
+  --theme-text: var(--color-text-inverse);
+  --theme-text-alt: var(--color-text-inverse);
+  --theme-heading: var(--color-text-inverse);
+  --theme-heading-alt: var(--color-text-inverse); /* h5, h6 */
+  --theme-text-muted: var(--color-text-inverse);
+  --theme-link: var(--color-text-inverse);
+  --theme-link-hover: var(--color-text-inverse);
+  --theme-underline: var(--color-text-inverse);
+  --theme-focus: var(--color-text-inverse);
+  --theme-btn-bg: var(--color-surface-page);
+  --theme-btn-text: var(--color-text-primary);
+  --theme-btn-hover-bg: var(--color-surface-sunken);
+  --theme-btn-hover-text: var(--color-text-primary);
+  --theme-btn-outlined-text: var(--color-text-inverse);
+  --theme-btn-outlined-border: var(--color-text-inverse);
+  --theme-btn-outlined-hover-bg: var(--color-text-inverse);
+  --theme-btn-outlined-hover-text: var(--color-text-primary);
 }
-
-/* Legacy class support - will be phased out */
-/* .theme.theme-transparent-dark {
-  @apply text-primary-light;
-  background-color: rgba(255, 255, 255, 0.3);
-}
-
-.theme.theme-transparent-dark h1,h2,h3,h4,h6 {
-  @apply text-primary-dark;
-}
-
-.theme.theme-transparent-dark p {
-  @apply text-primary-dark;
-}
-
-.theme.theme-transparent-dark blockquote {
-  @apply text-primary-dark;
-}
-
-.theme.theme-transparent-dark a:not(.theme-btn) {
-  @apply text-accent-cyan hover:text-accent-teal;
-} */
-
-/* Underline colors to match theme accent */
-[data-theme="transparent-dark"] u.underline-accent {
-  border-bottom-color: var(--accent-magenta) !important;
-}
-
-

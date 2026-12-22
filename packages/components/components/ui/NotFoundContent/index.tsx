@@ -32,14 +32,14 @@ const NotFoundContent = function({
 
   return (
     <div className={`max-w-xl w-full text-center ${className}`}>
-      <h1 className="text-5xl font-bold text-primary-accent dark:text-primary-light mb-3">
+      <h1 className="text-5xl font-bold text-text-brand dark:text-text-inverse mb-3">
         {errorCode}
       </h1>
-      <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-4">
+      <h2 className="text-xl font-semibold text-text-secondary dark:text-text-inverse-muted mb-4">
         {title}
         {mounted && requestedPath ? ` - ${requestedPath}` : ""}
       </h2>
-      <p className="text-gray-600 dark:text-gray-400 mb-6">{description}</p>
+      <p className="text-text-muted dark:text-text-inverse-muted mb-6">{description}</p>
 
       <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
         <Button label={backButtonText} onClick={() => router.back()} />

@@ -15,6 +15,7 @@
     "build-all": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
+    "check:colors": "node scripts/check-color-contrast.mjs",
     "storybook": "turbo run storybook",
     "build-storybook": "turbo run build-storybook",
     "dev:cibtvisas": "turbo run dev --filter=cibtvisas",

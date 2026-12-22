@@ -12,7 +12,7 @@ const UtilityBar: FC<UtilityBarProps> = ({ label, link }) => {
   const href = resolveLinkHref(link);
   const newTab = shouldOpenInNewTab(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <div className="w-full bg-cibt-navy text-white text-xs">
+    <div className="w-full bg-surface-inverse text-text-inverse text-xs">
       <div className="page-container py-2 flex justify-end">
         <a href={href} {...newTab} className="inline-flex items-center gap-2 hover:underline">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">

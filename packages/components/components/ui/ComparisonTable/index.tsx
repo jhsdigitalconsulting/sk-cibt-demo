@@ -19,7 +19,7 @@ const Mark: FC<{ value: string; ours: boolean }> = ({ value, ours }) => {
       <span
         aria-label="Yes"
         role="img"
-        className={`inline-flex w-6 h-6 rounded-full items-center justify-center text-white text-sm ${ours ? "bg-cibt-green" : "bg-gray-400"}`}
+        className={`inline-flex w-6 h-6 rounded-full items-center justify-center text-text-inverse text-sm ${ours ? "bg-status-success" : "bg-neutral-600"}`}
       >
         ✓
       </span>
@@ -27,41 +27,41 @@ const Mark: FC<{ value: string; ours: boolean }> = ({ value, ours }) => {
   }
   if (v === "no") {
     return (
-      <span aria-label="No" role="img" className="text-cibt-crimson text-lg font-bold">
+      <span aria-label="No" role="img" className="text-text-brand text-lg font-bold">
         ✕
       </span>
     );
   }
-  return <span className="text-cibt-amber font-medium">{value}</span>;
+  return <span className="text-feedback-warning-text font-medium">{value}</span>;
 };
 
 const ComparisonTable: FC<ComparisonTableProps> = ({ otherHeading, ourHeading, rows = [] }) => {
   return (
     <div className="overflow-x-auto w-full">
-      <table className="w-full border-collapse text-left bg-white text-cibt-navy rounded-xl overflow-hidden">
+      <table className="w-full border-collapse text-left bg-surface-page text-text-primary rounded-xl overflow-hidden">
         <thead>
           <tr>
             <th scope="col" className="p-4 w-1/2">
               <span className="sr-only">Feature</span>
             </th>
-            <th scope="col" className="p-4 text-xs tracking-wider text-center text-gray-500">
+            <th scope="col" className="p-4 text-xs tracking-wider text-center text-text-muted">
               {otherHeading}
             </th>
-            <th scope="col" className="p-4 text-xs tracking-wider text-center border-t-4 border-cibt-green bg-cibt-cream font-bold">
+            <th scope="col" className="p-4 text-xs tracking-wider text-center border-t-4 border-status-success bg-surface-raised font-bold">
               {ourHeading}
             </th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={`${r.label}-${i}`} className="border-t border-gray-200">
+            <tr key={`${r.label}-${i}`} className="border-t border-border-subtle">
               <th scope="row" className="p-4 font-medium">
                 {r.label}
               </th>
               <td className="p-4 text-center">
                 <Mark value={r.otherValue} ours={false} />
               </td>
-              <td className="p-4 text-center bg-cibt-cream">
+              <td className="p-4 text-center bg-surface-raised">
                 <Mark value={r.ourValue} ours />
               </td>
             </tr>

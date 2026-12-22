@@ -70,18 +70,7 @@ module.exports = {
   theme: {
     extend: {
       ...sharedTheme,
-      colors: {
-        ...sharedTheme.colors,
-        cibt: {
-          navy: "var(--cibt-navy)",
-          cream: "var(--cibt-cream)",
-          crimson: "var(--cibt-crimson)",
-          teal: "var(--cibt-teal)",
-          green: "var(--cibt-green)",
-          amber: "var(--cibt-amber)",
-        },
-      },
     },
   },
-  plugins: [],
+  plugins: [require("../../packages/components/tailwind-color-vars")],
 };

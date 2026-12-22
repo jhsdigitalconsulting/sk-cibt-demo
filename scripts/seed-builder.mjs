@@ -575,7 +575,7 @@ const cibtBand = (children, { background, padding = "72px max(24px, calc((100% -
       width: "100%",
       padding,
       ...(background ? { backgroundColor: background } : {}),
-      ...(dark ? { color: "#ffffff" } : {}),
+      ...(dark ? { color: "var(--color-text-inverse)" } : {}),
     },
     small: { padding: "40px 16px", gap: "24px" },
   },
@@ -725,7 +725,7 @@ const HOME_PAGE_BLOCKS = [
         "mobile"
       ),
     ],
-    { background: "#f6f1e6", padding: "40px max(24px, calc((100% - 1200px) / 2))" }
+    { background: "var(--color-surface-raised)", padding: "40px max(24px, calc((100% - 1200px) / 2))" }
   ),
 
   // 3. Services: Headline plus four alternating FeatureRows.
@@ -761,7 +761,7 @@ const HOME_PAGE_BLOCKS = [
       cibtColumns(cibtDestinations.slice(3).map(([c, p]) => [destinationCard(c, p)])),
       cibtEl("Button", { label: "View all Countries", href: urlLink("#"), outlined: true }),
     ],
-    { background: "#0f3a47", dark: true }
+    { background: "var(--color-surface-inverse)", dark: true }
   ),
 
   // 5. Estimator: Headline plus an inline MockSelectForm with add-ons.
@@ -804,7 +804,7 @@ const HOME_PAGE_BLOCKS = [
         ),
       ]),
     ],
-    { background: "#ffffff" }
+    { background: "var(--color-surface-page)" }
   ),
 
   // 7. Why choose: navy band with copy on the left and the comparison table on the right.
@@ -833,7 +833,7 @@ const HOME_PAGE_BLOCKS = [
         ],
       ]),
     ],
-    { background: "#0f3a47", dark: true }
+    { background: "var(--color-surface-inverse)", dark: true }
   ),
 
   // 8. Client portal: FeatureRow (no badge) with an email mock form as its child.

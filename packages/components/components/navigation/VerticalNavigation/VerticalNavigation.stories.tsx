@@ -187,7 +187,7 @@ export const WithCustomClassName: Story = {
   args: {
     navigation: mockNavigation,
     theme: 'light',
-    className: 'shadow-xl border-2 border-accent-purple',
+    className: 'shadow-xl border-2 border-border-brand',
   },
 };
 
