@@ -1,28 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Nothing_You_Could_Do, Source_Serif_4 } from "next/font/google";
+import { Source_Sans_3, Source_Code_Pro } from "next/font/google";
 import "../../styles/globals.css";
 import { SiteContextProvider } from "@repo/components";
 import { DEFAULT_LOCALE, matchLocale } from "@repo/components/utils";
 import { getSiteContext } from "../../lib/builder";
 
-const fontSans = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
-const fontAccent = Nothing_You_Could_Do({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-accent",
-  display: "swap",
-});
-
-const fontSerif = Source_Serif_4({
+// Typography: Cambria (headings) is a system font stack defined in
+// globals.css (--font-secondary); it is not available as a web font.
+// Source Sans 3 is the current Google Fonts name for Source Sans Pro.
+const fontSans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
-  variable: "--font-source-serif",
+  variable: "--font-source-sans",
+  display: "swap",
+});
+
+const fontMono = Source_Code_Pro({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-source-code",
   display: "swap",
 });
 
@@ -60,7 +56,7 @@ export default async function RootLayout({
   const siteContext = await getSiteContext(locale);
 
   return (
-    <html lang={locale} className={fontSerif.variable}>
+    <html lang={locale} className={`${fontSans.variable} ${fontMono.variable}`}>
       <head>
         <link
           rel="stylesheet"
@@ -70,9 +66,7 @@ export default async function RootLayout({
           referrerPolicy="no-referrer"
         />
       </head>
-      <body
-        className={`${fontSans.variable} ${fontAccent.variable} antialiased`}
-      >
+      <body className="antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-accent focus:text-white"

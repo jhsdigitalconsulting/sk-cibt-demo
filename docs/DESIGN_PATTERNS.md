@@ -154,6 +154,26 @@ Resolution precedence (`hooks/useTheme.ts`):
 
 ---
 
+### 2.4 Typography
+
+Source of truth: the **Typography** frame in the CIBTvisas Design System (Figma). 21 styles (the frame's intro text says 19); sizes below are **desktop** (tablet/mobile sizes are not yet implemented — see CG-79 follow-ups).
+
+- **Families** (`packages/components/tailwind-theme.json` → `fontFamily`, values defined as CSS variables in `globals.css`):
+  - `font-serif` (`--font-secondary`): **Cambria** — Hero, H1–H2, H5. Cambria is a system font, not a web font; the stack falls back to Georgia where it is unavailable.
+  - `font-sans` (`--font-primary`): **Source Sans Pro** (loaded as `Source Sans 3` via `next/font/google`) — H3–H4, body, labels. This is the page default.
+  - `font-mono` (`--font-mono`): **Source Code Pro** — meta text, codes, fees and dates.
+- **Type scale** (`fontSize` in `tailwind-theme.json`; each token carries size, line height, weight and letter spacing, so one class sets all of them): `text-hero`, `text-h1`, `text-h1-1`, `text-h1-2`, `text-h2`, `text-h3`, `text-h4`, `text-h5`, `text-title-card`, `text-body-lg`, `text-body`, `text-body-placeholder`, `text-body-sm`, `text-label-lg`, `text-label-md`, `text-caption`, `text-overline`, `text-eyebrow`, `text-mono-meta`, `text-mono-label`, `text-mono-number`.
+- **Family is separate from size.** Pair the family class with the size class: `font-serif text-h2`, `font-mono text-mono-number`. Uppercase styles (`h5`, `overline`) also need `uppercase`.
+- **Bare `h1`–`h5` and `p` elements** are styled in `globals.css` from these tokens. Prefer the semantic element; use the classes when the visual style differs from the heading level.
+- Builder.io's editor font tokens (`registration/design-tokens.ts`) are generated from the same JSON — add a style in one place.
+- The full scale is rendered in the **DesignKitOverview** component (Storybook: *UI / DesignKitOverview*).
+
+**Typography rules**
+- Never hard-code `text-sm`, `text-xl`, `font-bold`, or pixel sizes in components — use a type-scale token.
+- Don't mix `leading-*` or `font-*` weight utilities with a type token; the token already sets line height and weight.
+
+---
+
 ## 3. URL redirects (`url-redirect` model)
 
 Redirects are **content, not code**. Editors manage them in the Builder.io `url-redirect` data model; the app reads them **at build time**.

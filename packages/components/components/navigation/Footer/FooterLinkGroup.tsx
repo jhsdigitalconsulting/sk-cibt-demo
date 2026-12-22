@@ -21,7 +21,7 @@ const FooterLinkGroup: FC<FooterLinkGroupProps> = ({ group }) => {
   const links = group.links || [];
   return (
     <div>
-      <h2 className="mb-4 font-serif text-xs font-semibold uppercase tracking-[0.15em] text-theme-text opacity-70">
+      <h2 className="mb-4 font-serif text-h5 uppercase text-theme-text opacity-70">
         {group.heading}
       </h2>
       <ul style={{ listStyle: "none" }} className="m-0 flex flex-col gap-2 p-0 text-sm">

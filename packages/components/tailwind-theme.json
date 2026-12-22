@@ -42,10 +42,159 @@
     "primary": ["var(--font-primary)"],
     "secondary": ["var(--font-secondary)"],
     "sans": ["var(--font-primary)"],
-    "accent": ["var(--font-accent)"]
+    "serif": ["var(--font-secondary)"],
+    "mono": ["var(--font-mono)"]
   },
   "fontSize": {
-    "hero": ["40px", "52px"]
+    "hero": [
+      "64px",
+      {
+        "lineHeight": "70px",
+        "fontWeight": "700"
+      }
+    ],
+    "h1": [
+      "48px",
+      {
+        "lineHeight": "55px",
+        "fontWeight": "700"
+      }
+    ],
+    "h1-1": [
+      "42px",
+      {
+        "lineHeight": "48px",
+        "fontWeight": "400"
+      }
+    ],
+    "h1-2": [
+      "42px",
+      {
+        "lineHeight": "48px",
+        "fontWeight": "700"
+      }
+    ],
+    "h2": [
+      "32px",
+      {
+        "lineHeight": "38px",
+        "fontWeight": "400"
+      }
+    ],
+    "h3": [
+      "28px",
+      {
+        "lineHeight": "35px",
+        "fontWeight": "700"
+      }
+    ],
+    "h4": [
+      "24px",
+      {
+        "lineHeight": "31px",
+        "fontWeight": "700"
+      }
+    ],
+    "h5": [
+      "14px",
+      {
+        "lineHeight": "18px",
+        "fontWeight": "700",
+        "letterSpacing": "0.06em"
+      }
+    ],
+    "title-card": [
+      "20px",
+      {
+        "lineHeight": "25px",
+        "fontWeight": "700"
+      }
+    ],
+    "body-lg": [
+      "18px",
+      {
+        "lineHeight": "27px",
+        "fontWeight": "400"
+      }
+    ],
+    "body": [
+      "16px",
+      {
+        "lineHeight": "21px",
+        "fontWeight": "400"
+      }
+    ],
+    "body-placeholder": [
+      "16px",
+      {
+        "lineHeight": "21px",
+        "fontWeight": "400"
+      }
+    ],
+    "body-sm": [
+      "14px",
+      {
+        "lineHeight": "20px",
+        "fontWeight": "400"
+      }
+    ],
+    "label-lg": [
+      "16px",
+      {
+        "lineHeight": "19px",
+        "fontWeight": "600"
+      }
+    ],
+    "label-md": [
+      "14px",
+      {
+        "lineHeight": "17px",
+        "fontWeight": "600"
+      }
+    ],
+    "caption": [
+      "12px",
+      {
+        "lineHeight": "16px",
+        "fontWeight": "400"
+      }
+    ],
+    "overline": [
+      "12px",
+      {
+        "lineHeight": "16px",
+        "fontWeight": "700",
+        "letterSpacing": "0.06em"
+      }
+    ],
+    "eyebrow": [
+      "14px",
+      {
+        "lineHeight": "18px",
+        "fontWeight": "600"
+      }
+    ],
+    "mono-meta": [
+      "12px",
+      {
+        "lineHeight": "17px",
+        "fontWeight": "400"
+      }
+    ],
+    "mono-label": [
+      "13px",
+      {
+        "lineHeight": "17px",
+        "fontWeight": "500"
+      }
+    ],
+    "mono-number": [
+      "16px",
+      {
+        "lineHeight": "21px",
+        "fontWeight": "500"
+      }
+    ]
   },
   "spacing": {
     "section": "36px",

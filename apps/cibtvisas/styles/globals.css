@@ -13,10 +13,18 @@
 
 @layer base {
   :root {
-    /* Font Family */
+    /* Font Families (CIBTvisas Design System — Typography)
+       --font-source-sans / --font-source-code are set on <html> by next/font
+       in app/[locale]/layout.tsx. Cambria is a system font (no web font). */
     --font-primary:
-      "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, sans-serif;
+      var(--font-source-sans), "Source Sans Pro", -apple-system,
+      BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      sans-serif;
+    --font-secondary:
+      Cambria, "Cambria Math", Georgia, "Times New Roman", serif;
+    --font-mono:
+      var(--font-source-code), "Source Code Pro", ui-monospace, SFMono-Regular,
+      Menlo, Consolas, monospace;
 
     /* CIBTvisas palette (judged from design screenshots) */
     --cibt-navy: #0f3a47;
@@ -25,8 +33,6 @@
     --cibt-teal: #1f7a9a;
     --cibt-green: #2f8f5b;
     --cibt-amber: #c98a12;
-    --font-serif:
-      var(--font-source-serif), Georgia, "Times New Roman", serif;
 
     /* Brand Color Variables — legacy names, remapped to the CIBTvisas palette
        so the shared themes and components pick it up without code changes.
@@ -71,6 +77,7 @@
     background-color: var(--theme-bg);
     font-family: var(--font-primary);
     font-size: 1rem;
+    line-height: 21px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -81,51 +88,43 @@
   h4,
   h5,
   h6 {
-    @apply mt-4 font-semibold leading-tight m-0;
+    @apply mt-4 m-0;
   }
 
+  /* Heading styles — see docs/DESIGN_PATTERNS.md "Typography" */
   h1 {
-    @apply text-5xl font-sans mb-6 leading-tight;
+    @apply text-h1 font-serif mb-6;
   }
 
   h2 {
-    @apply text-4xl font-sans mb-6 leading-tight;
+    @apply text-h2 font-serif mb-6;
   }
 
   h3 {
-    @apply text-xl;
+    @apply text-h3 font-sans;
   }
 
   h4 {
-    @apply text-lg font-medium mb-3;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-serif);
+    @apply text-h4 font-sans mb-3;
   }
 
   h5 {
-    font-size: 1.5rem;
+    @apply text-h5 font-serif uppercase;
     color: var(--theme-heading-alt);
-    font-family: var(--font-accent);
-    display: inline-block;
-    transform: rotate(-3deg);
-    transform-origin: center;
   }
 
   h6 {
+    @apply font-sans font-semibold;
     color: var(--theme-heading-alt);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-size: 0.875rem;
-    font-family: var(--font-primary);
+    line-height: 1.25;
     margin-bottom: 1rem;
   }
 
   p {
-    @apply my-4 leading-[25.2px] font-sans;
+    @apply my-4 text-body font-sans;
   }
 
   ul {

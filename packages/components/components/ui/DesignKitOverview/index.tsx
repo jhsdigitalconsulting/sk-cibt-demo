@@ -70,6 +70,58 @@ const extractColorsFromConfig = (): ThemeColor[] => {
   return colorList;
 };
 
+interface TypeStyle {
+  label: string;
+  spec: string;
+  className: string;
+  sample: string;
+}
+
+// Class names are written out in full so Tailwind can detect them.
+const TYPE_STYLES: { group: string; styles: TypeStyle[] }[] = [
+  {
+    group: "Headings",
+    styles: [
+      { label: "Hero", spec: "Cambria Bold · 64/70", className: "font-serif text-hero", sample: "Your visa, handled start to finish." },
+      { label: "Heading/H1", spec: "Cambria Bold · 48/55", className: "font-serif text-h1", sample: "Your visa, handled start to finish." },
+      { label: "Heading/H1.1", spec: "Cambria Regular · 42", className: "font-serif text-h1-1", sample: "Your visa, handled start to finish." },
+      { label: "Heading/H1.2", spec: "Cambria Bold · 42", className: "font-serif text-h1-2", sample: "Your visa, handled start to finish." },
+      { label: "Heading/H2", spec: "Cambria Regular · 32/38", className: "font-serif text-h2", sample: "Global visa & immigration services" },
+      { label: "Heading/H3", spec: "Source Sans Pro Bold · 28/35", className: "font-sans text-h3", sample: "Track your application in real time" },
+      { label: "Heading/H4", spec: "Source Sans Pro Bold · 24/31", className: "font-sans text-h4", sample: "Document checklist" },
+      { label: "Heading/H5", spec: "Cambria Bold · 14/18 · caps +6%", className: "font-serif text-h5 uppercase", sample: "Top destinations" },
+      { label: "Title/Card", spec: "Source Sans Pro Bold · 20/25", className: "font-sans text-title-card", sample: "Track your order" },
+    ],
+  },
+  {
+    group: "Body",
+    styles: [
+      { label: "Body/Large", spec: "Source Sans Pro Regular · 18/27", className: "font-sans text-body-lg", sample: "We're the world's largest provider of short-term visas." },
+      { label: "Body/Medium", spec: "Source Sans Pro Regular · 16/21", className: "font-sans text-body", sample: "CIBTvisas manages the paperwork, appointments, and courier logistics." },
+      { label: "Body/Placeholder", spec: "Source Sans Pro Regular · 16/21", className: "font-sans text-body-placeholder text-theme-text-muted", sample: "Select or type a country" },
+      { label: "Body/Small", spec: "Source Sans Pro Regular · 14/20", className: "font-sans text-body-sm", sample: "Processing times vary by destination and service level." },
+    ],
+  },
+  {
+    group: "Labels & Meta",
+    styles: [
+      { label: "Label/Large", spec: "Source Sans Pro SemiBold · 16/19", className: "font-sans text-label-lg", sample: "Start My Application" },
+      { label: "Label/Medium", spec: "Source Sans Pro SemiBold · 14/17", className: "font-sans text-label-md", sample: "Passport Number" },
+      { label: "Caption", spec: "Source Sans Pro Regular · 12/16", className: "font-sans text-caption", sample: "Photo must be taken within the last 6 months." },
+      { label: "Overline", spec: "Source Sans Pro Bold · 12/16 · caps", className: "font-sans text-overline uppercase", sample: "Why travelers choose CIBT" },
+      { label: "Eyebrow", spec: "Source Sans Pro SemiBold · 14/18", className: "font-sans text-eyebrow", sample: "Transparent pricing" },
+    ],
+  },
+  {
+    group: "Mono",
+    styles: [
+      { label: "Mono/Meta", spec: "Source Code Pro Regular · 12/17", className: "font-mono text-mono-meta", sample: "REF-88213-US · Updated 2m ago" },
+      { label: "Mono/Label", spec: "Source Code Pro Medium · 13/17", className: "font-mono text-mono-label", sample: "Most popular" },
+      { label: "Mono/Number", spec: "Source Code Pro Medium · 16/21", className: "font-mono text-mono-number", sample: "$339 · 7-10 business days" },
+    ],
+  },
+];
+
 // Get colors by category
 const getColorsByCategory = (
   category: ThemeColor["category"],
@@ -311,6 +363,36 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
             </div>
           </div>
         </Banner100>
+        {/* Type Scale */}
+        <section className="mb-12">
+          <h2 className="mb-6 text-theme-heading">Typography</h2>
+          {TYPE_STYLES.map(({ group, styles }) => (
+            <div key={group} className="mb-8">
+              <h3 className="mb-4 text-theme-heading">{group}</h3>
+              <div className="divide-y divide-gray-200">
+                {styles.map((style) => (
+                  <div
+                    key={style.label}
+                    className="grid grid-cols-1 gap-2 py-4 md:grid-cols-[240px_1fr] md:gap-8"
+                  >
+                    <div>
+                      <div className="text-label-md text-theme-text">
+                        {style.label}
+                      </div>
+                      <div className="text-caption text-theme-text-muted">
+                        {style.spec}
+                      </div>
+                    </div>
+                    <div className={`${style.className} text-theme-text`}>
+                      {style.sample}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
         {/* Color Palette */}
         <section className="mb-12">
           <h2 className="mb-6 text-theme-heading">Theme Colors</h2>
