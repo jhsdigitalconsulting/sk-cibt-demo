@@ -89,7 +89,7 @@ export const Accordion: React.FC<AccordionProps> = ({
 
   return (
     <div className={`accordion ${themeClasses} w-full`}>
-      <div className="container">
+      <div className="page-container">
         <HeadlineTag className={`text-${alignment || "left"}`}>{headline}</HeadlineTag>
         {subheadline && (
           <SubheadlineTag className={`text-${alignment || "left"}`}>{subheadline}</SubheadlineTag>

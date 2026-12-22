@@ -122,6 +122,28 @@ const TYPE_STYLES: { group: string; styles: TypeStyle[] }[] = [
   },
 ];
 
+// Spacing scale, radius scale and grid tiers from the Spacing & Grid frame.
+const SPACING_STEPS = Object.entries(tailwindTheme.spacing)
+  .filter(([key]) => key.startsWith("space-"))
+  .map(([key, value]) => ({ name: key.replace("space-", "space/"), value }));
+
+// Class names are written out in full so Tailwind can detect them.
+const RADIUS_STEPS = [
+  { name: "radius/0", px: "0px", className: "rounded-none", use: "Full-bleed bands, table cells, anything meeting a page edge." },
+  { name: "radius/2", px: "2px", className: "rounded-sm", use: "Tags, badges, status chips, checkbox corners." },
+  { name: "radius/4", px: "4px", className: "rounded", use: "Default. Inputs, selects, textareas, cards." },
+  { name: "radius/6", px: "6px", className: "rounded-md", use: "Larger cards and panels, images nested inside a card." },
+  { name: "radius/8", px: "8px", className: "rounded-lg", use: "Buttons, pricing cards, modals, dialogs, drawers, popovers." },
+  { name: "radius/12", px: "12px", className: "rounded-xl", use: "Marketing feature cards and large media. Editorial only." },
+  { name: "radius/full", px: "pill", className: "rounded-full", use: "Pills and circles. Avatars, icon-only buttons, filter pills." },
+];
+
+const GRID_TIERS = [
+  { name: "Mobile", range: "below 768px", columns: "4 fluid", gutter: "16px", margin: "20px", content: "fluid", rhythm: "48px" },
+  { name: "Tablet", range: "768 – 1279px", columns: "8", gutter: "24px", margin: "32px", content: "704px at 768", rhythm: "64px" },
+  { name: "Desktop", range: "1280px and up", columns: "12", gutter: "32px", margin: "64px", content: "1312px max", rhythm: "96px" },
+];
+
 // Get colors by category
 const getColorsByCategory = (
   category: ThemeColor["category"],
@@ -221,7 +243,7 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
 
   const content = (
     <div className={`component-section text-theme-text ${className}`}>
-      <div className="container mx-auto px-4">
+      <div className="page-container">
         {/* Header with Theme Selector */}
         <div
           className={`mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4`}
@@ -363,6 +385,87 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
             </div>
           </div>
         </Banner100>
+        {/* Spacing, Radius & Grid */}
+        <section className="mb-12">
+          <h2 className="mb-6 text-theme-heading">Spacing Scale (4px base)</h2>
+          <div className="mb-10 space-y-2">
+            {SPACING_STEPS.map((step) => (
+              <div key={step.name} className="flex items-center gap-4">
+                <div className="w-24 font-mono text-mono-label text-theme-text">
+                  {step.name}
+                </div>
+                <div className="w-16 font-mono text-mono-meta text-theme-text-muted">
+                  {step.value}
+                </div>
+                <div
+                  className="h-4 bg-primary-accent"
+                  style={{ width: step.value }}
+                />
+              </div>
+            ))}
+          </div>
+
+          <h2 className="mb-6 text-theme-heading">Corner Radius</h2>
+          <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:grid-cols-4">
+            {RADIUS_STEPS.map((step) => (
+              <div key={step.name}>
+                <div
+                  className={`h-20 border-2 border-primary-accent bg-secondary-light ${step.className}`}
+                />
+                <div className="mt-2 text-label-md text-theme-text">
+                  {step.name}
+                </div>
+                <div className="font-mono text-mono-meta text-theme-text-muted">
+                  {step.px}
+                </div>
+                <p className="m-0 mt-1 text-body-sm text-theme-text">
+                  {step.use}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="mb-6 text-theme-heading">Breakpoints &amp; Grid</h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {GRID_TIERS.map((tier) => (
+              <div
+                key={tier.name}
+                className="rounded-md border border-gray-200 bg-secondary-light p-6"
+              >
+                <h3 className="mb-1 text-h4 text-theme-heading">{tier.name}</h3>
+                <div className="mb-4 font-mono text-mono-meta text-theme-text-muted">
+                  {tier.range}
+                </div>
+                <dl className="m-0 grid grid-cols-2 gap-y-1 text-body-sm text-theme-text">
+                  <dt>Columns</dt>
+                  <dd className="m-0 font-semibold">{tier.columns}</dd>
+                  <dt>Gutter</dt>
+                  <dd className="m-0 font-semibold">{tier.gutter}</dd>
+                  <dt>Page margin</dt>
+                  <dd className="m-0 font-semibold">{tier.margin}</dd>
+                  <dt>Content width</dt>
+                  <dd className="m-0 font-semibold">{tier.content}</dd>
+                  <dt>Section rhythm</dt>
+                  <dd className="m-0 font-semibold">{tier.rhythm}</dd>
+                </dl>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-body-sm text-theme-text-muted">
+            Live grid at the current viewport (4 / 8 / 12 columns):
+          </p>
+          <div className="page-container !px-0">
+            <div className="grid-layout bg-secondary-light py-2">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-12 bg-primary-accent opacity-20 ${i >= 8 ? "hidden lg:block" : i >= 4 ? "hidden md:block lg:block" : ""}`}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Type Scale */}
         <section className="mb-12">
           <h2 className="mb-6 text-theme-heading">Typography</h2>

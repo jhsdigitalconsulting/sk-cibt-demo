@@ -65,7 +65,7 @@ const Header = ({ navigation, logo, theme = "light", ctaLabel, ctaLink }: Header
       className="font-primary border-b border-gray-200"
       style={{ backgroundColor: "var(--theme-bg)", color: "var(--theme-text)" }}
     >
-      <div className="max-w-[1200px] mx-auto px-4">
+      <div className="page-container">
         <div className="flex items-center justify-between h-20">
           {/* Logo (left) */}
           <Link href="/" className="block shrink-0">

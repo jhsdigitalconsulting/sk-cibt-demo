@@ -29,7 +29,7 @@ export const Tabs = ({ tabs = [], theme = "light", builderBlock, builderContext,
   if (!tabs || tabs.length === 0) {
     return (
       <section className={`tabs w-full ${getThemeClasses(theme)}`}>
-        <div className="container mx-auto py-8 lead">
+        <div className="page-container py-8 lead">
           {headline && (
             <TitleTag>
               {headline}
@@ -45,7 +45,7 @@ export const Tabs = ({ tabs = [], theme = "light", builderBlock, builderContext,
 
   return (
     <section className={`tabs w-full ${getThemeClasses(theme)} ${className}`}>
-      <div className="container mx-auto py-8">
+      <div className="page-container py-8">
         {headline && (
           <TitleTag>
             {headline}

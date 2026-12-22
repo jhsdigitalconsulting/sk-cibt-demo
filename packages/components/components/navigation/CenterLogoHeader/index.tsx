@@ -235,7 +235,7 @@ const CenterLogoHeader = ({
 
   return (
     <header data-theme="light" className="font-primary border-b-[5px] border-gray-200" style={{ backgroundColor: 'var(--theme-bg)', color: 'var(--theme-text)' }}>
-      <div className="max-w-[1200px] mx-auto px-4">
+      <div className="page-container">
         {/* Mobile Header */}
         <div className="lg:hidden flex items-center justify-between h-20">
           {/* Hamburger Menu Button */}

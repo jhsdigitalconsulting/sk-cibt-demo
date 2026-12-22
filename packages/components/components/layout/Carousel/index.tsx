@@ -134,7 +134,7 @@ export const Carousel: React.FC<CarouselProps> = ({
 
   return (
     <ThemeProvider theme={theme} inheritTheme={inheritTheme} className="component-section w-full py-8">
-      <section className={`container mx-auto px-4 ${className}`}>
+      <section className={`page-container ${className}`}>
         <div className={`${alignmentClasses[alignment]} mb-8`}>
           {headline && <Headline className="mb-4 font-bold text-theme-heading">{headline}</Headline>}
           {description && <p className="mb-6 text-theme-text">{description}</p>}

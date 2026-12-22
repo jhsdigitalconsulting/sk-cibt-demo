@@ -26,6 +26,15 @@
       var(--font-source-code), "Source Code Pro", ui-monospace, SFMono-Regular,
       Menlo, Consolas, monospace;
 
+    /* Layout grid (CIBTvisas Design System — Spacing & Grid).
+       Mobile < 768px: 4 cols · Tablet 768–1279px: 8 cols · Desktop >= 1280px: 12 cols.
+       Overridden per breakpoint below. */
+    --grid-columns: 4;
+    --grid-gutter: 16px;
+    --grid-margin: 20px;
+    --grid-max-width: 1440px; /* content width 1312px + 2 x 64px margins */
+    --section-rhythm: 48px;
+
     /* CIBTvisas palette (judged from design screenshots) */
     --cibt-navy: #0f3a47;
     --cibt-cream: #f6f1e6;
@@ -187,7 +196,43 @@
   }
 }
 
+
+/* Layout grid tiers — keep in sync with `screens` in tailwind-theme.json */
+@media (min-width: 768px) {
+  :root {
+    --grid-columns: 8;
+    --grid-gutter: 24px;
+    --grid-margin: 32px;
+    --section-rhythm: 64px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --grid-columns: 12;
+    --grid-gutter: 32px;
+    --grid-margin: 64px;
+    --section-rhythm: 96px;
+  }
+}
+
 @layer components {
+  /* Page container: centered, capped at the design content width (1312px at
+     the 1440px artboard) with the responsive page margin as side padding. */
+  .page-container {
+    @apply mx-auto w-full;
+    max-width: var(--grid-max-width);
+    padding-inline: var(--grid-margin);
+  }
+
+  /* Column grid: 4 / 8 / 12 columns with the responsive gutter. Place children
+     with col-span-* (e.g. `col-span-4 md:col-span-4 lg:col-span-4`). */
+  .grid-layout {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+
   /* Base Theme Styles */
   .theme {
     @apply transition-colors duration-200;
@@ -269,7 +314,7 @@
 }
 
 /* Responsive Styles */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .container {
     @apply px-5;
   }

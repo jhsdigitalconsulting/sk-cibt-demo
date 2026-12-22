@@ -57,7 +57,7 @@ const AudienceSwitcher: FC<AudienceSwitcherProps> = ({
 
   return (
     <div className="w-full bg-cibt-navy text-white text-xs">
-      <div className="max-w-[1200px] mx-auto px-4 py-2 flex items-center justify-end gap-3">
+      <div className="page-container py-2 flex items-center justify-end gap-3">
         <span id="audience-switcher-label">{label}</span>
         <div role="group" aria-labelledby="audience-switcher-label" className="inline-flex rounded overflow-hidden border border-white/40">
           {options.map((o) => (
