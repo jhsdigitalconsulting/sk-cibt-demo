@@ -7,68 +7,11 @@ import Button from "../Button";
 import Banner100 from "../../layout/Banner100";
 import { ThemeProvider } from "../../common/ThemeProvider";
 import tailwindTheme from "../../../tailwind-theme.json";
+import ColorSystem from "./ColorSystem";
 
 interface DesignKitOverviewProps extends Themeable {
   className?: string;
 }
-
-interface ThemeColor {
-  name: string;
-  title: string;
-  category: "primary" | "accent";
-  value?: string;
-}
-
-// Function to extract hex/RGB value from CSS var definition
-const extractColorValue = (colorDefinition: string): string => {
-  // Extract the fallback value from var(--variable, fallback)
-  const match = colorDefinition.match(/var\([^,]+,\s*([^)]+)\)/);
-  if (match) {
-    return match[1].trim();
-  }
-  // If no var() format, return the value as-is
-  return colorDefinition;
-};
-
-// Function to dynamically extract colors from tailwind config
-const extractColorsFromConfig = (): ThemeColor[] => {
-  const colors = tailwindTheme?.colors || {};
-  const colorList: ThemeColor[] = [];
-
-  Object.keys(colors).forEach((colorKey) => {
-    // Skip theme-aware colors as they are not static color swatches
-    if (colorKey.startsWith("theme-")) {
-      return;
-    }
-
-    // Determine category based on color name patterns
-    let category: ThemeColor["category"] = "accent";
-
-    if (colorKey.includes("primary") || colorKey.includes("secondary")) {
-      category = "primary";
-    }
-   
-
-    // Generate friendly title from color key
-    const title = colorKey
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-
-    // Extract the actual color value
-    const colorDefinition = colors[colorKey as keyof typeof colors];
-    const colorValue = extractColorValue(colorDefinition as string);
-
-    colorList.push({
-      name: colorKey,
-      title,
-      category,
-      value: colorValue,
-    });
-  });
-
-  return colorList;
-};
 
 interface TypeStyle {
   label: string;
@@ -144,87 +87,6 @@ const GRID_TIERS = [
   { name: "Desktop", range: "1280px and up", columns: "12", gutter: "32px", margin: "64px", content: "1312px max", rhythm: "96px" },
 ];
 
-// Get colors by category
-const getColorsByCategory = (
-  category: ThemeColor["category"],
-  colors: ThemeColor[]
-) => colors.filter((color) => color.category === category);
-
-// Determine text color based on background color
-const getTextColorForBackground = (colorName: string): string => {
-  // Light backgrounds get dark text. Includes the lighter Chameleon
-  // Collective accents (parchment, straw, electric blue, orange, straw dark).
-  const lightColors = [
-    "primary-light",
-    "primary-parchment",
-    "secondary-light",
-    "secondary-accent",
-    "accent-green",
-    "accent-cyan",
-    "accent-magenta",
-    "accent-light-purple",
-  ];
-
-  if (lightColors.includes(colorName)) {
-    return "text-primary-dark";
-  }
-
-  // All other colors (dark and accent colors) get light text
-  return "text-primary-light";
-};
-
-// Individual Color Swatch Component
-interface ColorSwatchProps {
-  color: ThemeColor;
-  opacity: number;
-}
-
-const ColorSwatch: FC<ColorSwatchProps> = ({ color, opacity }) => {
-  return (
-    <div key={color.name} className="text-center">
-      <div
-        className={`w-full h-12 bg-${color.name} shadow-lg rounded-lg mb-2 flex items-center justify-center`}
-        style={{ opacity: opacity / 100 }}
-      >
-        <span
-          className={`text-xs font-medium ${getTextColorForBackground(color.name)}`}
-        >
-          {color.title}
-        </span>
-      </div>
-      {color.value && (
-        <div className="text-xs text-theme-text-muted mt-1">{color.value}</div>
-      )}
-    </div>
-  );
-};
-
-// Color Section Component
-interface ColorSectionProps {
-  title: string;
-  colors: ThemeColor[];
-  opacity: number;
-  gridCols?: string;
-}
-
-const ColorSection: FC<ColorSectionProps> = ({
-  title,
-  colors,
-  opacity,
-  gridCols = "grid-cols-2 md:grid-cols-4 lg:grid-cols-6",
-}) => {
-  return (
-    <div className="mb-8">
-      <h3 className="mb-4 text-theme-heading">{title}</h3>
-      <div className={`grid ${gridCols} gap-4`}>
-        {colors.map((color) => (
-          <ColorSwatch key={color.name} color={color} opacity={opacity} />
-        ))}
-      </div>
-    </div>
-  );
-};
-
 const DesignKitOverview: FC<DesignKitOverviewProps> = ({
   theme = "light",
   inheritTheme = false,
@@ -237,9 +99,6 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
   // Check if current theme is a transparent theme
   const isTransparentTheme =
     currentTheme === "transparent-light" || currentTheme === "transparent-dark";
-
-  // Extract colors dynamically from tailwind config
-  const themeColors = extractColorsFromConfig();
 
   const content = (
     <div className={`component-section text-theme-text ${className}`}>
@@ -267,7 +126,7 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
                 id="theme-selector"
                 value={currentTheme}
                 onChange={(e) => setCurrentTheme(e.target.value as Theme)}
-                className="px-3 py-2 border rounded-lg bg-theme-bg text-theme-text border-gray-300"
+                className="px-3 py-2 border rounded-lg bg-theme-bg text-theme-text border-border-interactive"
               >
                 {standardThemes.map((themeOption) => (
                   <option key={themeOption} value={themeOption}>
@@ -283,7 +142,7 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
                   type="checkbox"
                   checked={showBackgroundImage}
                   onChange={(e) => setShowBackgroundImage(e.target.checked)}
-                  className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                  className="w-4 h-4 text-action-secondary-bg bg-surface-sunken border-border-interactive rounded focus:ring-border-focus"
                 />
                 Show Background Image
               </label>
@@ -305,7 +164,7 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
                   step="10"
                   value={opacity}
                   onChange={(e) => setOpacity(Number(e.target.value))}
-                  className="w-full h-2 bg-theme-bg rounded-lg appearance-none cursor-pointer border border-gray-300"
+                  className="w-full h-2 bg-theme-bg rounded-lg appearance-none cursor-pointer border border-border-interactive"
                 />
               </div>
             )}
@@ -398,7 +257,7 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
                   {step.value}
                 </div>
                 <div
-                  className="h-4 bg-primary-accent"
+                  className="h-4 bg-action-primary-bg"
                   style={{ width: step.value }}
                 />
               </div>
@@ -410,7 +269,7 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
             {RADIUS_STEPS.map((step) => (
               <div key={step.name}>
                 <div
-                  className={`h-20 border-2 border-primary-accent bg-secondary-light ${step.className}`}
+                  className={`h-20 border-2 border-border-brand bg-surface-raised ${step.className}`}
                 />
                 <div className="mt-2 text-label-md text-theme-text">
                   {step.name}
@@ -430,7 +289,7 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
             {GRID_TIERS.map((tier) => (
               <div
                 key={tier.name}
-                className="rounded-md border border-gray-200 bg-secondary-light p-6"
+                className="rounded-md border border-border-subtle bg-surface-raised p-6"
               >
                 <h3 className="mb-1 text-h4 text-theme-heading">{tier.name}</h3>
                 <div className="mb-4 font-mono text-mono-meta text-theme-text-muted">
@@ -455,11 +314,11 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
             Live grid at the current viewport (4 / 8 / 12 columns):
           </p>
           <div className="page-container !px-0">
-            <div className="grid-layout bg-secondary-light py-2">
+            <div className="grid-layout bg-surface-raised py-2">
               {Array.from({ length: 12 }).map((_, i) => (
                 <div
                   key={i}
-                  className={`h-12 bg-primary-accent opacity-20 ${i >= 8 ? "hidden lg:block" : i >= 4 ? "hidden md:block lg:block" : ""}`}
+                  className={`h-12 bg-action-primary-bg opacity-20 ${i >= 8 ? "hidden lg:block" : i >= 4 ? "hidden md:block lg:block" : ""}`}
                 />
               ))}
             </div>
@@ -472,7 +331,7 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
           {TYPE_STYLES.map(({ group, styles }) => (
             <div key={group} className="mb-8">
               <h3 className="mb-4 text-theme-heading">{group}</h3>
-              <div className="divide-y divide-gray-200">
+              <div className="divide-y divide-border-subtle">
                 {styles.map((style) => (
                   <div
                     key={style.label}
@@ -496,22 +355,8 @@ const DesignKitOverview: FC<DesignKitOverviewProps> = ({
           ))}
         </section>
 
-        {/* Color Palette */}
-        <section className="mb-12">
-          <h2 className="mb-6 text-theme-heading">Theme Colors</h2>
-
-          <ColorSection
-            title="Primary Colors"
-            colors={getColorsByCategory("primary", themeColors)}
-            opacity={100}
-          />
-
-          <ColorSection
-            title="Accent Colors"
-            colors={getColorsByCategory("accent", themeColors)}
-            opacity={100}
-          />
-        </section>
+        {/* Color System */}
+        <ColorSystem />
 
         {/* Buttons Section */}
         <section className="mb-12">

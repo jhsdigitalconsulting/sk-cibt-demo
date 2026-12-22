@@ -49,13 +49,13 @@ export const Alert: React.FC<AlertProps> = ({
   const getVariantClasses = () => {
     switch (variant) {
       case "success":
-        return "border-green-200 bg-green-50 text-green-800";
+        return "border-feedback-success-text bg-feedback-success-bg text-feedback-success-text";
       case "warning":
-        return "border-yellow-200 bg-yellow-50 text-yellow-800";
+        return "border-feedback-warning-text bg-feedback-warning-bg text-feedback-warning-text";
       case "error":
-        return "border-red-200 bg-red-50 text-red-800";
+        return "border-feedback-error-text bg-feedback-error-bg text-feedback-error-text";
       default:
-        return "border-blue-200 bg-blue-50 text-blue-800";
+        return "border-feedback-info-text bg-feedback-info-bg text-feedback-info-text";
     }
   };
 
@@ -110,7 +110,7 @@ export const Alert: React.FC<AlertProps> = ({
           onClick={handleDismiss}
           className="
             flex-shrink-0 ml-auto pl-3 text-theme-text hover:text-theme-heading
-            focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500
+            focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-focus
             rounded transition-colors duration-200
           "
           aria-label="Dismiss alert"

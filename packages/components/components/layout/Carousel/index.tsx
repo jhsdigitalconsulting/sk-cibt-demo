@@ -61,23 +61,23 @@ export const Carousel: React.FC<CarouselProps> = ({
 
   const CustomPrevArrow = ({ onClick }: { onClick?: () => void }) => (
     <button
-      className="custom-prev-arrow absolute left-4 top-1/2 transform -translate-y-1/2 z-10 p-2 rounded-full bg-transparent hover:bg-gray-100 transition-colors duration-200"
+      className="custom-prev-arrow absolute left-4 top-1/2 transform -translate-y-1/2 z-10 p-2 rounded-full bg-transparent hover:bg-surface-sunken transition-colors duration-200"
       onClick={onClick}
       aria-label="Previous slide"
       type="button"
     >
-      <ChevronLeftIcon className="w-6 h-6 text-gray-700 fill-current" />
+      <ChevronLeftIcon className="w-6 h-6 text-text-secondary fill-current" />
     </button>
   );
 
   const CustomNextArrow = ({ onClick }: { onClick?: () => void }) => (
     <button
-      className="custom-next-arrow absolute right-4 top-1/2 transform -translate-y-1/2 z-10 p-2 rounded-full bg-transparent hover:bg-gray-100 transition-colors duration-200"
+      className="custom-next-arrow absolute right-4 top-1/2 transform -translate-y-1/2 z-10 p-2 rounded-full bg-transparent hover:bg-surface-sunken transition-colors duration-200"
       onClick={onClick}
       aria-label="Next slide"
       type="button"
     >
-      <ChevronRightIcon className="w-6 h-6 text-gray-700 fill-current" />
+      <ChevronRightIcon className="w-6 h-6 text-text-secondary fill-current" />
     </button>
   );
 
@@ -150,8 +150,8 @@ export const Carousel: React.FC<CarouselProps> = ({
               ))
             ) : (
               <div className="carousel-slide px-2">
-                <div className="p-8 border-2 border-dashed border-gray-300 rounded-lg text-center">
-                  <p className="text-gray-500">Add components here</p>
+                <div className="p-8 border-2 border-dashed border-border-default rounded-lg text-center">
+                  <p className="text-text-muted">Add components here</p>
                 </div>
               </div>
             )}

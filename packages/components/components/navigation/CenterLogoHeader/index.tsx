@@ -147,7 +147,7 @@ const CenterLogoHeader = ({
 
         {hasDropdown && isOpen && (
           <div
-            className={`absolute top-full mt-2 bg-white border border-gray-200 shadow-lg rounded-md min-w-[280px] z-[9999] ${
+            className={`absolute top-full mt-2 bg-surface-page border border-border-subtle shadow-lg rounded-md min-w-[280px] z-[9999] ${
               side === "right" ? "right-0" : "left-0"
             }`}
           >
@@ -162,7 +162,7 @@ const CenterLogoHeader = ({
                     <>
                       <button
                         onClick={() => handleSubDropdownToggle(level2Item.text)}
-                        className="w-full flex items-center justify-between px-4 py-2 text-sm hover:bg-gray-50 transition-colors"
+                        className="w-full flex items-center justify-between px-4 py-2 text-sm hover:bg-surface-raised transition-colors"
                         style={{ color: 'var(--theme-text)' }}
                         onMouseEnter={(e) => e.currentTarget.style.color = 'var(--theme-link)'}
                         onMouseLeave={(e) => e.currentTarget.style.color = 'var(--theme-text)'}
@@ -184,7 +184,7 @@ const CenterLogoHeader = ({
                       </button>
                       {isSubOpen && (
                         <div
-                          className={`absolute top-0 bg-white border border-gray-200 shadow-lg rounded-md min-w-[280px] z-[9999] ${
+                          className={`absolute top-0 bg-surface-page border border-border-subtle shadow-lg rounded-md min-w-[280px] z-[9999] ${
                             side === "right"
                               ? "right-full mr-2"
                               : "left-full ml-2"
@@ -194,7 +194,7 @@ const CenterLogoHeader = ({
                             <Link
                               key={level3Item.text}
                               href={resolveLinkHref(level3Item.href)}
-                              className="block px-4 py-2 text-sm hover:bg-gray-50 transition-colors"
+                              className="block px-4 py-2 text-sm hover:bg-surface-raised transition-colors"
                               style={{ color: 'var(--theme-text)' }}
                               onMouseEnter={(e) => e.currentTarget.style.color = 'var(--theme-link)'}
                               onMouseLeave={(e) => e.currentTarget.style.color = 'var(--theme-text)'}
@@ -212,7 +212,7 @@ const CenterLogoHeader = ({
                   ) : (
                     <Link
                       href={resolveLinkHref(level2Item.href)}
-                      className="block px-4 py-2 text-sm hover:bg-gray-50 transition-colors"
+                      className="block px-4 py-2 text-sm hover:bg-surface-raised transition-colors"
                       style={{ color: 'var(--theme-text)' }}
                       onMouseEnter={(e) => e.currentTarget.style.color = 'var(--theme-link)'}
                       onMouseLeave={(e) => e.currentTarget.style.color = 'var(--theme-text)'}
@@ -234,7 +234,7 @@ const CenterLogoHeader = ({
   };
 
   return (
-    <header data-theme="light" className="font-primary border-b-[5px] border-gray-200" style={{ backgroundColor: 'var(--theme-bg)', color: 'var(--theme-text)' }}>
+    <header data-theme="light" className="font-primary border-b-[5px] border-border-subtle" style={{ backgroundColor: 'var(--theme-bg)', color: 'var(--theme-text)' }}>
       <div className="page-container">
         {/* Mobile Header */}
         <div className="lg:hidden flex items-center justify-between h-20">

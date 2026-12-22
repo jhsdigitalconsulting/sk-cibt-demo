@@ -1,23 +1,26 @@
-/* Light Theme - CSS Custom Properties Pattern */
+/* Light theme — default page: white surface, near-black text, crimson actions.
+   Each --theme-* variable maps to a semantic role from the Color System
+   (--color-text-*, --color-surface-*, --color-border-*, --color-action-*).
+   See docs/DESIGN_PATTERNS.md "Color system". */
 [data-theme="light"],
 [data-theme] [data-theme="light"] {
-  /* Theme-aware color mappings */
-  --theme-bg: var(--primary-light);
-  --theme-bg-alt: var(--primary-dark);
-  --theme-text: var(--primary-dark);
-  --theme-text-alt: var(--accent-purple);
-  --theme-heading: var(--primary-dark);
-  --theme-heading-alt: var(--accent-purple); /* for h5, h6 */
-  --theme-text-muted: var(--secondary-dark);
-  --theme-link: var(--accent-purple);
-  --theme-link-hover: var(--accent-purple);
-  --theme-btn-text: var(--primary-light);
-  
+  --theme-bg: var(--color-surface-page);
+  --theme-bg-alt: var(--color-surface-inverse);
+  --theme-text: var(--color-text-primary);
+  --theme-text-alt: var(--color-text-inverse); /* text on bg-alt */
+  --theme-heading: var(--color-text-primary);
+  --theme-heading-alt: var(--color-text-brand); /* h5, h6 */
+  --theme-text-muted: var(--color-text-muted);
+  --theme-link: var(--color-text-link);
+  --theme-link-hover: var(--color-text-link-hover);
+  --theme-underline: var(--color-border-brand);
+  --theme-focus: var(--color-border-focus);
+  --theme-btn-bg: var(--color-action-primary-bg);
+  --theme-btn-text: var(--color-action-primary-text);
+  --theme-btn-hover-bg: var(--color-action-primary-bg-hover);
+  --theme-btn-hover-text: var(--color-action-primary-text);
+  --theme-btn-outlined-text: var(--color-action-primary-bg);
+  --theme-btn-outlined-border: var(--color-action-primary-bg);
+  --theme-btn-outlined-hover-bg: var(--color-action-primary-bg);
+  --theme-btn-outlined-hover-text: var(--color-action-primary-text);
 }
-
-/* Underline colors to match theme accent */
-[data-theme="light"] u.underline-accent {
-  border-bottom-color: var(--accent-cyan) !important;
-}
-
-

@@ -14,7 +14,7 @@ const Checklist: FC<ChecklistProps> = ({ items }) => {
     <ul className="list-none p-0 m-0 flex flex-col gap-2">
       {items.map((item, i) => (
         <li key={`${item.text}-${i}`} className="flex items-start gap-2">
-          <span aria-hidden="true" className="text-cibt-green font-bold leading-6">✓</span>
+          <span aria-hidden="true" className="text-feedback-success-text font-bold leading-6">✓</span>
           <span>{item.text}</span>
         </li>
       ))}

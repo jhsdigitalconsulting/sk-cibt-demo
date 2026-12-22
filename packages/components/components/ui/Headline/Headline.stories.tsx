@@ -68,7 +68,7 @@ export const WithCustomStyling: Story = {
   args: {
     children: 'Styled Headline',
     level: 'h2',
-    className: 'text-blue-600 font-bold text-4xl',
+    className: 'text-text-link font-bold text-4xl',
   },
 };
 

@@ -40,23 +40,44 @@ const TYPE_STYLE_LABELS: Record<string, string> = {
   "mono-number": "Mono/Number",
 };
 
-export const DEFAULT_DESIGN_TOKENS: DesignTokens = {
-  colors: [
-    // Primary Colors — Chameleon Collective palette
-    { name: "Black", value: "var(--primary-dark, #121212)" },
-    { name: "White", value: "var(--primary-light, #ffffff)" },
-    { name: "Parchment", value: "var(--primary-parchment, #eae4c8)" },
-    { name: "Off-White", value: "var(--secondary-light, #f3f3f3)" },
-    { name: "Mid-Gray", value: "var(--secondary-dark, #5b5b5b)" },
-    { name: "Burnt Sienna", value: "var(--primary-accent, #ea633f)" },
+// Color System tokens for the Builder.io picker. Values are the CSS custom
+// properties emitted by tailwind-color-vars.js, with the hex as a literal
+// fallback so swatches stay meaningful before the stylesheet loads.
+const colorGroups: Record<string, Record<string, string>> = {
+  brand: tailwindTheme.colors.brand,
+  neutral: tailwindTheme.colors.neutral,
+  status: tailwindTheme.colors.status,
+};
+const colorPrimitives: Record<string, string> = {};
+const primitiveTokens: DesignToken[] = [];
+for (const [group, shades] of Object.entries(colorGroups)) {
+  for (const [shade, hex] of Object.entries(shades)) {
+    colorPrimitives[`${group}-${shade}`] = hex;
+    primitiveTokens.push({
+      name: `${group}/${shade}`,
+      value: `var(--color-${group}-${shade}, ${hex})`,
+    });
+  }
+}
 
-    // Accent Colors
-    { name: "Straw", value: "var(--accent-green, #e8eb74)" },
-    { name: "Electric Blue", value: "var(--accent-cyan, #88e8f0)" },
-    { name: "Teal", value: "var(--accent-teal, #0097a7)" },
-    { name: "Orange", value: "var(--accent-magenta, #f78d1e)" },
-    { name: "Straw Dark", value: "var(--accent-light-purple, #ced167)" },
-  ],
+// Semantic roles, named like the design system: "text-inverse-muted" -> "text/inverse-muted".
+const roleTokens: DesignToken[] = Object.entries(tailwindTheme.colorRoles).map(
+  ([role, primitive]) => ({
+    name: role.replace("-", "/"),
+    value: `var(--color-${role}, ${colorPrimitives[primitive]})`,
+  })
+);
+
+const COLOR_TOKENS: DesignToken[] = [...roleTokens, ...primitiveTokens];
+
+// Brand primitives as literal hex, for places that cannot use CSS variables
+// (e.g. the <meta name="theme-color"> viewport value).
+export const brandColors: Record<string, string> = tailwindTheme.colors.brand;
+
+export const DEFAULT_DESIGN_TOKENS: DesignTokens = {
+  // Generated from the Color System in tailwind-theme.json (semantic roles,
+  // then primitives) so the editor and the code never drift apart.
+  colors: COLOR_TOKENS,
   fontFamily: [
     { name: "Primary (Source Sans Pro)", value: "var(--font-primary)" },
     { name: "Secondary (Cambria)", value: "var(--font-secondary)" },

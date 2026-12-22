@@ -66,5 +66,5 @@ module.exports = {
       ...sharedTheme,
     },
   },
-  plugins: [],
+  plugins: [require("../../packages/components/tailwind-color-vars")],
 };

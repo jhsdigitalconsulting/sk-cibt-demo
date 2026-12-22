@@ -56,17 +56,17 @@ const AudienceSwitcher: FC<AudienceSwitcherProps> = ({
   ];
 
   return (
-    <div className="w-full bg-cibt-navy text-white text-xs">
+    <div className="w-full bg-surface-inverse text-text-inverse text-xs">
       <div className="page-container py-2 flex items-center justify-end gap-3">
         <span id="audience-switcher-label">{label}</span>
-        <div role="group" aria-labelledby="audience-switcher-label" className="inline-flex rounded overflow-hidden border border-white/40">
+        <div role="group" aria-labelledby="audience-switcher-label" className="inline-flex rounded overflow-hidden border border-neutral-white/40">
           {options.map((o) => (
             <button
               key={o.value || "all"}
               type="button"
               aria-pressed={audience === o.value}
               onClick={() => choose(o.value)}
-              className={`px-3 py-1 ${audience === o.value ? "bg-white text-cibt-navy font-semibold" : "hover:bg-white/20"}`}
+              className={`px-3 py-1 ${audience === o.value ? "bg-surface-page text-text-primary font-semibold" : "hover:bg-neutral-white/20"}`}
             >
               {o.text}
             </button>

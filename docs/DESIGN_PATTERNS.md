@@ -63,41 +63,27 @@ The theme system is **CSS custom properties cascaded by a `data-theme` attribute
 
 ### 2.1 The three layers
 
-1. **Brand color variables** — defined once on `:root` in `apps/cibtvisas/styles/globals.css`:
-   ```css
-   :root {
-     --primary-dark: #1d0f34;
-     --primary-light: #ffffff;
-     --secondary-light: #f5f5f5;
-     --secondary-dark: #647589;
-     --accent-purple: #6610f2;
-     --accent-green: #20c997;
-     --accent-magenta: #b31d9d;
-     --accent-cyan: #5ce1e6;
-     --accent-teal: #0dcaf0;
-     --accent-light-purple: #8c52ff;
-     --primary-cyan: #5ce1e6;
-     --primary-accent: #6610f2; /* same as --accent-purple */
-   }
-   ```
-   **These are the real brand values — use them, do not invent hex codes.**
+1. **Color tokens** — defined once in `packages/components/tailwind-theme.json` and emitted as CSS custom properties on `:root` by the `tailwind-color-vars.js` Tailwind plugin (registered in every app's Tailwind config). Primitives are `--color-brand-*`, `--color-neutral-*`, `--color-status-*`; semantic roles are `--color-text-*`, `--color-surface-*`, `--color-border-*`, `--color-action-*`, `--color-feedback-*` (see §2.6). **There is no hex in `globals.css`** — the old `--primary-dark`, `--accent-purple`, … variables remain only as deprecated aliases onto the new roles so saved Builder.io content keeps resolving.
 
-2. **Theme-aware semantic variables** — each theme file maps brand colors to `--theme-*` slots. Example, `apps/cibtvisas/styles/themes/light.css`:
+2. **Theme-aware slots** — each theme file maps a semantic role onto a `--theme-*` slot. Example, `apps/cibtvisas/styles/themes/light.css`:
    ```css
    [data-theme="light"],
    [data-theme] [data-theme="light"] {
-     --theme-bg: var(--primary-light);
-     --theme-text: var(--primary-dark);
-     --theme-heading: var(--primary-dark);
-     --theme-heading-alt: var(--accent-purple);
-     --theme-text-muted: var(--secondary-dark);
-     --theme-link: var(--accent-purple);
-     --theme-btn-text: var(--primary-light);
+     --theme-bg: var(--color-surface-page);
+     --theme-text: var(--color-text-primary);
+     --theme-heading: var(--color-text-primary);
+     --theme-heading-alt: var(--color-text-brand);
+     --theme-text-muted: var(--color-text-muted);
+     --theme-link: var(--color-text-link);
+     --theme-btn-bg: var(--color-action-primary-bg);
+     --theme-btn-text: var(--color-action-primary-text);
    }
    ```
    The double selector (`[data-theme] [data-theme="light"]`) lets themes **nest** — a `light` block inside a `dark` block re-resolves correctly.
 
 3. **Tailwind utility classes** map to those variables. Use `bg-theme-bg`, `text-theme-text`, `text-theme-heading`, etc. — never hardcode colors in components.
+
+---
 
 ### 2.2 The six themes
 `light`, `dark`, `accent`, `gradient`, `transparent-light`, `transparent-dark`.
@@ -149,7 +135,7 @@ Resolution precedence (`hooks/useTheme.ts`):
 - **DO** style components with `--theme-*` Tailwind classes (`text-theme-text`, `bg-theme-bg`, `text-theme-heading`).
 - **DO** add `theme` (+ optionally `inheritTheme`) to any new section-level component via `themeableInputs` (see §6).
 - **DO** add a `[data-theme="..."]` block to **every** theme file when introducing a new `--theme-*` slot — leaving one out breaks that theme silently.
-- **DON'T** hardcode hex colors in components or invent new ones. Add a brand variable to `globals.css` first if a genuinely new color is needed.
+- **DON'T** hardcode hex/rgb values, or Tailwind default palette classes (`bg-white`, `text-gray-600`, `bg-black/70`, `border-red-200`…), in components. Use a `--theme-*` class or a Color System token (§2.6). A genuinely new color is added to the Figma Color System first, then to `tailwind-theme.json`.
 - **DON'T** read the theme on the server; theme hooks are `"use client"`.
 
 ---
@@ -197,6 +183,25 @@ Source of truth: the **Typography** frame in the CIBTvisas Design System (Figma)
 **Typography rules**
 - Never hard-code `text-sm`, `text-xl`, `font-bold`, or pixel sizes in components — use a type-scale token.
 - Don't mix `leading-*` or `font-*` weight utilities with a type token; the token already sets line height and weight.
+
+### 2.6 Color system
+
+Source of truth: the **Color System** frame in the CIBTvisas Design System (Figma, node 15:2). Three layers: **primitives** (raw values) → **semantic roles** (a job for each value) → **theme slots** (`--theme-*`, §2.1).
+
+- **Where it lives:** `packages/components/tailwind-theme.json` — `colors.brand` / `colors.neutral` / `colors.status` (hex) and `colorRoles` (role → primitive). Everything else is derived: the `:root` CSS variables (`tailwind-color-vars.js`), the Tailwind classes, the Builder.io editor tokens (`registration/design-tokens.ts`), and the Color System section of DesignKitOverview. Change a value in one place.
+- **Primitives** — Brand: `crimson #a51e22`, `crimson-deep #660c19`, `coral #ff605a`, `blue #05779a`, `blue-medium #005c7c`, `blue-light #39a8da`, `blue-dark #1f3543`, `blue-pale #a7d7fd`. Neutral: `white`, `50`–`900` (`#f7f7f7` → `#121212`). Status: `success`, `warning`, `error`, `info`, each with a `-subtle` background tint.
+- **Classes** — primitives: `bg-brand-crimson`, `text-neutral-600`, `border-status-error` (hex values, so opacity works: `bg-neutral-900/70`). Roles: `text-text-primary`, `bg-surface-page`, `border-border-subtle`, `bg-action-primary-bg`, `text-feedback-error-text` (CSS-variable values, no opacity modifier). Role classes are the default for components; reach for a primitive only for opacity/overlays.
+- **Roles** — `text/*` (primary, secondary, muted, disabled, inverse, inverse-muted, brand, link, link-hover), `surface/*` (page, raised, sunken, inverse, inverse-deep, brand, accent-subtle), `border/*` (subtle, default, interactive, strong, focus, brand), `action/*` (primary / secondary / disabled bg, hover, text), `feedback/*` (success / warning / error / info, text + bg). The role → primitive mapping is `colorRoles`.
+- **Theme mapping** — each theme file maps its `--theme-*` slots onto roles: `light` = surface/page + text/primary + crimson actions; `dark` = surface/inverse + text/inverse, white buttons; `accent` = surface/brand (crimson) + text/inverse; `gradient` = crimson → crimson-deep with the accent roles; `transparent-light` / `transparent-dark` = a 30% white / 40% near-black wash over imagery.
+- **Usage constraints from the design** — `brand/coral` and `brand/blue-light` are decorative only (illustration, underline accents), **never text or a button fill**; `text/disabled` and `action/disabled-*` are exempt from AA because they are disabled; `text/link` must always be underlined (color alone fails WCAG 1.4.1 — `globals.css` underlines links inside paragraphs); `feedback/error-text` must always pair with an icon or label.
+- **Legacy aliases** — `--primary-dark`, `--primary-light`, `--secondary-*`, `--accent-*`, `--primary-accent` are deprecated aliases (and `bg-primary-*` / `bg-accent-*` classes still exist). Don't use them in new code. The old `--cibt-*` palette and the `theme-injection` stylesheet were removed.
+- **Contrast** — run `pnpm check:colors` (`scripts/check-color-contrast.mjs`). It resolves every theme's slots to hex and asserts 4.5:1 for text and 3:1 for non-text UI (focus ring, outlined-button border), plus the Figma "verified pairings". Re-run it whenever you touch `tailwind-theme.json` colors or a theme file. The transparent themes are measured against an assumed white / near-black backdrop — verify real imagery manually.
+- The full system (primitives, roles, verified pairings) is rendered in **DesignKitOverview** and the standalone Storybook story *Design System / Color System*.
+
+**Color rules**
+- Components use `--theme-*` classes first, then role classes. No hex, `rgb()`, or default-palette classes (`gray-*`, `red-*`, `white`, `black`).
+- Don't put coral or blue-light behind/under text; don't use `text-disabled` for live content.
+- Anything that needs a literal hex (Storybook backgrounds, `<meta name="theme-color">`) imports it from `tailwind-theme.json` (e.g. `brandColors` from `@repo/components`).
 
 ---
 
@@ -478,6 +483,7 @@ const eslintConfig = [
 | `pnpm lint` | Lint |
 | `pnpm storybook` | Storybook at http://localhost:6006 |
 | `pnpm build:storybook` | Build Storybook |
+| `pnpm check:colors` | WCAG AA contrast check for every theme + the design-system pairings |
 | `pnpm --filter cibtvisas init:builder` | Seed Builder models (incl. `url-redirect`) |
 
 **Definition of done for any change:** `pnpm build` ✅, `pnpm lint` ✅, and `pnpm build:storybook` ✅ if components/stories changed.
@@ -520,7 +526,7 @@ Configure the revalidate webhook (with the `x-revalidate-secret` header) on the 
 - No `Math.random()` in render (hydration).
 - Simple prop interfaces — no `Omit`/`Pick`/`NonNullable`.
 - Self-contained component folders; inputs + `withImage()` from `registry/shared.ts`.
-- Theme via `--theme-*` Tailwind classes; never hardcode hex; update **all** theme files when adding a slot.
+- Theme via `--theme-*` Tailwind classes; never hardcode hex or default-palette classes (use Color System tokens, §2.6); update **all** theme files when adding a slot; run `pnpm check:colors`.
 - Every link field is a `CMSLink` input; resolve with `resolveLinkHref`, never read `.href` directly.
 - Redirects live in Builder's `url-redirect` model; build-time, fail-open.
 - `proxy.ts` (not `middleware.ts`); keep the matcher tight for MIU.

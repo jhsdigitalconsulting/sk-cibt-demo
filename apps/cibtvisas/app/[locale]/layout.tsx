@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Source_Sans_3, Source_Code_Pro } from "next/font/google";
 import "../../styles/globals.css";
-import { SiteContextProvider } from "@repo/components";
+import { SiteContextProvider, brandColors } from "@repo/components";
 import { DEFAULT_LOCALE, matchLocale } from "@repo/components/utils";
 import { getSiteContext } from "../../lib/builder";
 
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0F3A47",
+  themeColor: brandColors["blue-dark"], // surface/inverse
 };
 
 export default async function RootLayout({
@@ -69,7 +69,7 @@ export default async function RootLayout({
       <body className="antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-accent focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:px-4 focus:py-2 focus:bg-action-primary-bg focus:text-action-primary-text"
         >
           Skip to main content
         </a>

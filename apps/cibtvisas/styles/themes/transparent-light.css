@@ -1,56 +1,24 @@
-/* Transparent Light Theme - CSS Custom Properties Pattern */
+/* Transparent light theme — sits over imagery with a 30% white wash and dark
+   text. The page behind it is unknown, so muted text uses the full-strength
+   text color. */
 [data-theme="transparent-light"] {
-  /* Theme-aware color mappings */
-  --theme-bg: rgba(255, 255, 255, 0.3);
-  --theme-bg-alt: var(--primary-accent);
-  --theme-text: var(--primary-dark);
-  --theme-text-alt: var(--accent-purple);
-  --theme-heading: var(--primary-dark);
-  --theme-heading-alt: var(--primary-accent); /* for h5, h6 */
-  --theme-text-muted: var(--primary-dark);
-  --theme-link: var(--primary-accent);
-  --theme-link-hover: var(--accent-purple);
-  --theme-btn-text: var(--theme-text);
-  
+  --theme-bg: color-mix(in srgb, var(--color-neutral-white) 30%, transparent);
+  --theme-bg-alt: var(--color-surface-brand);
+  --theme-text: var(--color-text-primary);
+  --theme-text-alt: var(--color-text-inverse);
+  --theme-heading: var(--color-text-primary);
+  --theme-heading-alt: var(--color-text-brand); /* h5, h6 */
+  --theme-text-muted: var(--color-text-primary);
+  --theme-link: var(--color-text-link);
+  --theme-link-hover: var(--color-text-link-hover);
+  --theme-underline: var(--color-border-brand);
+  --theme-focus: var(--color-border-focus);
+  --theme-btn-bg: var(--color-action-primary-bg);
+  --theme-btn-text: var(--color-action-primary-text);
+  --theme-btn-hover-bg: var(--color-action-primary-bg-hover);
+  --theme-btn-hover-text: var(--color-action-primary-text);
+  --theme-btn-outlined-text: var(--color-action-primary-bg);
+  --theme-btn-outlined-border: var(--color-action-primary-bg);
+  --theme-btn-outlined-hover-bg: var(--color-action-primary-bg);
+  --theme-btn-outlined-hover-text: var(--color-action-primary-text);
 }
-
-/* Button colors to match theme accent (--theme-heading-alt: primary-accent) */
-/* [data-theme="transparent-light"] .btn-primary {
-  @apply bg-primary-accent text-primary-light;
-}
-
-[data-theme="transparent-light"] .btn-primary:hover {
-  @apply bg-accent-purple text-primary-light;
-}
-
-[data-theme="transparent-light"] .btn-outlined {
-  @apply text-primary-accent border-primary-accent;
-}
-
-[data-theme="transparent-light"] .btn-outlined:hover {
-  @apply bg-primary-accent text-primary-light;
-} */
-
-/* Underline colors to match theme accent */
-[data-theme="transparent-light"] u.underline-accent {
-  border-bottom-color: var(--primary-accent) !important;
-}
-
-/* Legacy class support - will be phased out */
-/* .theme.theme-transparent-light {
-  @apply bg-transparent text-primary-dark;
-  background-color: rgba(255, 255, 255, 0.3);
-}
-
-.theme.theme-transparent-light h6 {
-  @apply text-primary-accent;
-}
-
-.theme.theme-transparent-light p {
-  @apply text-primary-dark;
-}
-
-.theme.theme-transparent-light a:not(.theme-btn) {
-  @apply text-primary-accent hover:text-accent-purple;
-} */
-

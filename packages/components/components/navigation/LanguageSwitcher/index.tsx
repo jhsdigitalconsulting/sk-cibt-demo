@@ -47,14 +47,14 @@ const LanguageSwitcher: FC<LanguageSwitcherProps> = ({ label = "Language" }) => 
   };
 
   return (
-    <div className="w-full bg-cibt-navy text-white text-xs">
+    <div className="w-full bg-surface-inverse text-text-inverse text-xs">
       <div className="page-container py-2 flex items-center justify-end gap-2">
         <label htmlFor="language-switcher">{label}</label>
         <select
           id="language-switcher"
           value={current}
           onChange={(e) => choose(e.target.value)}
-          className="appearance-none bg-white text-cibt-navy rounded pl-3 pr-8 py-1 bg-no-repeat cursor-pointer"
+          className="appearance-none bg-surface-page text-text-primary rounded pl-3 pr-8 py-1 bg-no-repeat cursor-pointer"
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231a3a4a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",

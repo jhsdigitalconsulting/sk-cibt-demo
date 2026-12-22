@@ -1,5 +1,10 @@
 import type { Preview } from '@storybook/nextjs-vite'
 import '../../cibtvisas/styles/globals.css'
+import tailwindTheme from '../../../packages/components/tailwind-theme.json'
+
+// Canvas backgrounds are literal values (Storybook cannot resolve CSS vars):
+// surface/page, surface/raised, surface/inverse from the Color System.
+const { neutral, brand } = tailwindTheme.colors
 
 const preview: Preview = {
   parameters: {
@@ -13,17 +18,17 @@ const preview: Preview = {
       options: {
         light: {
           name: 'light',
-          value: '#ffffff',
+          value: neutral.white,
         },
 
-        parchment: {
-          name: 'parchment',
-          value: '#eae4c8',
+        raised: {
+          name: 'raised',
+          value: neutral[50],
         },
 
         dark: {
           name: 'dark',
-          value: '#121212',
+          value: brand['blue-dark'],
         }
       }
     },

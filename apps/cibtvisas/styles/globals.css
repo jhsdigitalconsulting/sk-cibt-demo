@@ -35,50 +35,58 @@
     --grid-max-width: 1440px; /* content width 1312px + 2 x 64px margins */
     --section-rhythm: 48px;
 
-    /* CIBTvisas palette (judged from design screenshots) */
-    --cibt-navy: #0f3a47;
-    --cibt-cream: #f6f1e6;
-    --cibt-crimson: #b3262d;
-    --cibt-teal: #1f7a9a;
-    --cibt-green: #2f8f5b;
-    --cibt-amber: #c98a12;
+    /* Color system (CIBTvisas Design System — Color System).
+       The primitives (--color-brand-*, --color-neutral-*, --color-status-*) and
+       semantic roles (--color-text-*, --color-surface-*, --color-border-*,
+       --color-action-*, --color-feedback-*) are emitted from
+       packages/components/tailwind-theme.json by tailwind-color-vars.js — do
+       not repeat a hex here. See docs/DESIGN_PATTERNS.md "Color system". */
 
-    /* Brand Color Variables — legacy names, remapped to the CIBTvisas palette
-       so the shared themes and components pick it up without code changes.
-       black -> navy, parchment -> cream, burnt sienna -> crimson. */
-    --primary-dark: var(--cibt-navy); /* navy */
-    --primary-light: #ffffff; /* CC White */
-    --primary-parchment: var(--cibt-cream); /* cream */
-    --secondary-light: #f4f1ea; /* off-white */
-    --secondary-dark: #4b5d64; /* muted slate */
-    --accent-purple: var(--cibt-crimson); /* crimson — primary accent */
-    --accent-green: var(--cibt-green); /* green */
-    --accent-magenta: var(--cibt-amber); /* amber */
-    --accent-cyan: #8fd0e0; /* light teal for dark bands */
-    --accent-teal: var(--cibt-teal); /* teal-blue */
-    --accent-light-purple: #d9a441; /* light amber */
-    --primary-cyan: #8fd0e0;
-    --primary-accent: var(--cibt-crimson);
+    /* Legacy brand variables — DEPRECATED aliases kept so saved Builder.io
+       content and old classes keep resolving. Remapped onto the new palette;
+       new work should use the semantic --color-* roles or --theme-* vars. */
+    --primary-dark: var(--color-neutral-900);
+    --primary-light: var(--color-neutral-white);
+    --primary-parchment: var(--color-neutral-50);
+    --secondary-light: var(--color-neutral-50);
+    --secondary-dark: var(--color-neutral-600);
+    --accent-purple: var(--color-brand-crimson);
+    --accent-green: var(--color-status-success);
+    --accent-magenta: var(--color-status-warning);
+    --accent-cyan: var(--color-brand-blue-light);
+    --accent-teal: var(--color-brand-blue);
+    --accent-light-purple: var(--color-brand-coral);
+    --primary-cyan: var(--color-brand-blue-light);
+    --primary-accent: var(--color-brand-crimson);
 
     /* Legacy Theme Colors */
-    --theme-light-heading: var(--accent-purple);
-    --theme-dark-heading: var(--primary-light);
-    --theme-accent-heading: var(--primary-light);
+    --theme-light-heading: var(--color-text-brand);
+    --theme-dark-heading: var(--color-text-inverse);
+    --theme-accent-heading: var(--color-text-inverse);
 
-    /* Default Theme-aware Properties — Parchment canvas (CC default page bg) */
-    --theme-bg: var(--primary-light);
-    --theme-text: var(--primary-dark);
-    --theme-heading: var(--primary-dark);
-    --theme-heading-alt: var(--accent-purple);
-    --theme-text-muted: var(--secondary-dark);
-    --theme-link: var(--accent-purple);
-    --theme-link-hover: var(--accent-purple);
+    /* Default Theme-aware Properties — the light theme. Each theme file in
+       styles/themes/ overrides these with its own color roles. */
+    --theme-bg: var(--color-surface-page);
+    --theme-bg-alt: var(--color-surface-inverse);
+    --theme-text: var(--color-text-primary);
+    --theme-text-alt: var(--color-text-inverse);
+    --theme-heading: var(--color-text-primary);
+    --theme-heading-alt: var(--color-text-brand);
+    --theme-text-muted: var(--color-text-muted);
+    --theme-link: var(--color-text-link);
+    --theme-link-hover: var(--color-text-link-hover);
+    --theme-btn-bg: var(--color-action-primary-bg);
+    --theme-btn-text: var(--color-action-primary-text);
+    --theme-btn-hover-bg: var(--color-action-primary-bg-hover);
+    --theme-btn-hover-text: var(--color-action-primary-text);
+    --theme-btn-outlined-text: var(--color-action-primary-bg);
+    --theme-btn-outlined-border: var(--color-action-primary-bg);
+    --theme-btn-outlined-hover-bg: var(--color-action-primary-bg);
+    --theme-btn-outlined-hover-text: var(--color-action-primary-text);
 
-    /* Default Focus Colors - Consistent with heading-alt */
-    --theme-focus: var(--theme-heading-alt);
-
-    /* Default Underline Colors - Consistent with heading-alt */
-    --theme-underline: var(--theme-heading-alt);
+    /* Focus ring (border/focus) and brand underline (border/brand) */
+    --theme-focus: var(--color-border-focus);
+    --theme-underline: var(--color-border-brand);
   }
 
   /* Base Typography */
@@ -164,6 +172,14 @@
     text-decoration: none;
   }
 
+  /* Inline links in running copy are always underlined — color alone fails
+     WCAG 1.4.1 (text/link in the Color System). Navigation and buttons opt out
+     by not living inside a paragraph. */
+  p a:not(.btn):not(.theme-btn) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   /* Default Image Styles */
   img {
     @apply max-w-full h-auto object-cover;
@@ -247,27 +263,28 @@
     transform: translateY(-2px);
   }
 
-  /* Default Button Colors - Can be overridden by themes */
+  /* Button colors come from the action/* roles via the --theme-btn-* vars, so
+     every theme restyles buttons by overriding those vars. */
   .btn-primary {
-    background-color: var(--theme-heading-alt);
+    background-color: var(--theme-btn-bg);
     color: var(--theme-btn-text);
     border-color: transparent;
   }
 
   .btn-primary:hover {
-    @apply bg-secondary-dark text-primary-dark;
+    background-color: var(--theme-btn-hover-bg);
+    color: var(--theme-btn-hover-text);
   }
 
-  /* Outlined Button Colors - Can be overridden by themes */
   .btn-outlined {
     background-color: transparent;
-    color: var(--theme-heading-alt);
-    border-color: var(--theme-heading-alt);
+    color: var(--theme-btn-outlined-text);
+    border-color: var(--theme-btn-outlined-border);
   }
 
   .btn-outlined:hover {
-    background-color: var(--theme-heading-alt);
-    color: var(--primary-light);
+    background-color: var(--theme-btn-outlined-hover-bg);
+    color: var(--theme-btn-outlined-hover-text);
   }
 
   /* Component Layout Classes - Mobile First */
@@ -403,7 +420,7 @@
 }
 
 .carousel-wrapper .slick-dots li button {
-  background: #d1d5db;
+  background: var(--color-border-default);
   border: none;
   border-radius: 50%;
   cursor: pointer;
@@ -416,164 +433,40 @@
 }
 
 .carousel-wrapper .slick-dots li button:hover {
-  background: #9ca3af;
+  background: var(--color-border-interactive);
 }
 
 .carousel-wrapper .slick-dots li.slick-active button {
-  background: #6b7280;
+  background: var(--color-border-strong);
 }
 
 .carousel-wrapper .slick-dots li button:before {
   display: none;
 }
 
-/* Theme-specific carousel navigation styles */
-.theme-light .carousel-wrapper .slick-prev,
-.theme-light .carousel-wrapper .slick-next {
-  background: rgb(18, 18, 18);
-  color: rgb(255, 255, 255);
-  border-color: rgb(18, 18, 18);
+/* Carousel navigation follows the active theme's button roles. Dots are the
+   theme text color at 30% / 60% / 100% so they read on any theme background. */
+.carousel-wrapper .slick-prev,
+.carousel-wrapper .slick-next {
+  background: var(--theme-btn-bg);
+  color: var(--theme-btn-text);
+  border-color: var(--theme-btn-bg);
 }
 
-.theme-light .carousel-wrapper .slick-prev:hover,
-.theme-light .carousel-wrapper .slick-next:hover {
-  background: rgb(243, 243, 243);
-  color: rgb(18, 18, 18);
+.carousel-wrapper .slick-prev:hover,
+.carousel-wrapper .slick-next:hover {
+  background: var(--theme-btn-hover-bg);
+  color: var(--theme-btn-hover-text);
 }
 
-.theme-light .carousel-wrapper .slick-dots li button {
-  background: rgba(18, 18, 18, 0.3);
+.carousel-wrapper .slick-dots li button {
+  background: color-mix(in srgb, var(--theme-text) 30%, transparent);
 }
 
-.theme-light .carousel-wrapper .slick-dots li button:hover {
-  background: rgba(18, 18, 18, 0.6);
+.carousel-wrapper .slick-dots li button:hover {
+  background: color-mix(in srgb, var(--theme-text) 60%, transparent);
 }
 
-.theme-light .carousel-wrapper .slick-dots li.slick-active button {
-  background: rgb(18, 18, 18);
-}
-
-.theme-dark .carousel-wrapper .slick-prev,
-.theme-dark .carousel-wrapper .slick-next {
-  background: rgb(243, 243, 243);
-  color: rgb(18, 18, 18);
-  border-color: rgb(243, 243, 243);
-}
-
-.theme-dark .carousel-wrapper .slick-prev:hover,
-.theme-dark .carousel-wrapper .slick-next:hover {
-  background: rgb(255, 255, 255);
-  color: rgb(18, 18, 18);
-}
-
-.theme-dark .carousel-wrapper .slick-dots li button {
-  background: rgba(243, 243, 243, 0.3);
-}
-
-.theme-dark .carousel-wrapper .slick-dots li button:hover {
-  background: rgba(243, 243, 243, 0.6);
-}
-
-.theme-dark .carousel-wrapper .slick-dots li.slick-active button {
-  background: rgb(243, 243, 243);
-}
-
-.theme-accent .carousel-wrapper .slick-prev,
-.theme-accent .carousel-wrapper .slick-next {
-  background: rgb(136, 232, 240);
-  color: rgb(255, 255, 255);
-  border-color: rgb(136, 232, 240);
-}
-
-.theme-accent .carousel-wrapper .slick-prev:hover,
-.theme-accent .carousel-wrapper .slick-next:hover {
-  background: #5b5b5b;
-  color: rgb(18, 18, 18);
-}
-
-.theme-accent .carousel-wrapper .slick-dots li button {
-  background: rgba(136, 232, 240, 0.3);
-}
-
-.theme-accent .carousel-wrapper .slick-dots li button:hover {
-  background: rgba(136, 232, 240, 0.6);
-}
-
-.theme-accent .carousel-wrapper .slick-dots li.slick-active button {
-  background: rgb(136, 232, 240);
-}
-
-.theme-gradient .carousel-wrapper .slick-prev,
-.theme-gradient .carousel-wrapper .slick-next {
-  background: rgb(247, 141, 30);
-  color: rgb(255, 255, 255);
-  border-color: rgb(247, 141, 30);
-}
-
-.theme-gradient .carousel-wrapper .slick-prev:hover,
-.theme-gradient .carousel-wrapper .slick-next:hover {
-  background: rgb(232, 235, 116);
-  color: rgb(18, 18, 18);
-}
-
-.theme-gradient .carousel-wrapper .slick-dots li button {
-  background: rgba(247, 141, 30, 0.3);
-}
-
-.theme-gradient .carousel-wrapper .slick-dots li button:hover {
-  background: rgba(247, 141, 30, 0.6);
-}
-
-.theme-gradient .carousel-wrapper .slick-dots li.slick-active button {
-  background: rgb(247, 141, 30);
-}
-
-.theme-transparent-light .carousel-wrapper .slick-prev,
-.theme-transparent-light .carousel-wrapper .slick-next {
-  background: rgb(18, 18, 18);
-  color: rgb(255, 255, 255);
-  border-color: rgb(18, 18, 18);
-}
-
-.theme-transparent-light .carousel-wrapper .slick-prev:hover,
-.theme-transparent-light .carousel-wrapper .slick-next:hover {
-  background: rgb(232, 235, 116);
-  color: rgb(18, 18, 18);
-}
-
-.theme-transparent-light .carousel-wrapper .slick-dots li button {
-  background: rgba(18, 18, 18, 0.3);
-}
-
-.theme-transparent-light .carousel-wrapper .slick-dots li button:hover {
-  background: rgba(18, 18, 18, 0.6);
-}
-
-.theme-transparent-light .carousel-wrapper .slick-dots li.slick-active button {
-  background: rgb(18, 18, 18);
-}
-
-.theme-transparent-dark .carousel-wrapper .slick-prev,
-.theme-transparent-dark .carousel-wrapper .slick-next {
-  background: rgb(255, 255, 255);
-  color: rgb(18, 18, 18);
-  border-color: rgb(255, 255, 255);
-}
-
-.theme-transparent-dark .carousel-wrapper .slick-prev:hover,
-.theme-transparent-dark .carousel-wrapper .slick-next:hover {
-  background: rgb(232, 235, 116);
-  color: rgb(18, 18, 18);
-}
-
-.theme-transparent-dark .carousel-wrapper .slick-dots li button {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.theme-transparent-dark .carousel-wrapper .slick-dots li button:hover {
-  background: rgba(255, 255, 255, 0.6);
-}
-
-.theme-transparent-dark .carousel-wrapper .slick-dots li.slick-active button {
-  background: rgb(255, 255, 255);
+.carousel-wrapper .slick-dots li.slick-active button {
+  background: var(--theme-text);
 }

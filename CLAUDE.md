@@ -29,6 +29,11 @@ pnpm build-all
 pnpm lint
 ```
 
+**Check color contrast (WCAG AA, every theme):**
+```bash
+pnpm check:colors
+```
+
 **Start Storybook:**
 ```bash
 pnpm storybook
@@ -97,7 +102,7 @@ This is a Turborepo monorepo with a Next.js 16 **App Router** application built 
 - `packages/components/builder-design-tokens.ts` - Design system tokens for Builder.io editor
 
 **Styling:**
-- `packages/components/tailwind-theme.json` - Shared design-token source of truth (consumed by every app's Tailwind config and the DesignKitOverview component)
+- `packages/components/tailwind-theme.json` - Shared design-token source of truth, including the Color System primitives and semantic `colorRoles` (consumed by every app's Tailwind config, the `tailwind-color-vars.js` plugin that emits the `--color-*` CSS variables, the Builder.io design tokens and the DesignKitOverview component)
 - `apps/cibtvisas/tailwind.config.js` - Tailwind configuration spreading the shared theme
 - `apps/cibtvisas/styles/themes/` - CSS theme files for light/dark/accent themes
 
@@ -202,6 +207,7 @@ This project uses the Gen 2 React SDK (`@builder.io/sdk-react`), which is built 
 - Theme-aware components using CSS custom properties
 - Standardized inputs: `themeableInputs`, `heroicInputs`, `commonInputs`
 - Design tokens registered with Builder.io editor
+- Colors come from the Color System (brand/neutral/status primitives → text/surface/border/action/feedback roles → `--theme-*` slots); never hardcode hex or default-palette classes — see `docs/DESIGN_PATTERNS.md` §2.6
 - Consistent image defaults from placehold.co with .png extension
 
 ### Theme System
