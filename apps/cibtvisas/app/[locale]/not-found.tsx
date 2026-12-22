@@ -25,7 +25,7 @@ export default async function NotFound() {
 
   return (
     <PageShell siteContext={siteContext} locale={DEFAULT_LOCALE}>
-      <div className="container mx-auto flex lg:min-h-[550px] items-center justify-center">
+      <div className="page-container flex lg:min-h-[550px] items-center justify-center">
         {page404 ? (
           <div className="w-full">
             <RenderBuilderContent

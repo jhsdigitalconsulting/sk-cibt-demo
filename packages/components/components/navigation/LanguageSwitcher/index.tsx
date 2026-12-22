@@ -48,7 +48,7 @@ const LanguageSwitcher: FC<LanguageSwitcherProps> = ({ label = "Language" }) => 
 
   return (
     <div className="w-full bg-cibt-navy text-white text-xs">
-      <div className="max-w-[1200px] mx-auto px-4 py-2 flex items-center justify-end gap-2">
+      <div className="page-container py-2 flex items-center justify-end gap-2">
         <label htmlFor="language-switcher">{label}</label>
         <select
           id="language-switcher"

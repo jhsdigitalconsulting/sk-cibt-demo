@@ -154,7 +154,33 @@ Resolution precedence (`hooks/useTheme.ts`):
 
 ---
 
-### 2.4 Typography
+### 2.4 Spacing, radius & grid
+
+Source of truth: the **Spacing & Grid** frame in the CIBTvisas Design System (Figma).
+
+- **Breakpoints** (`screens` in `tailwind-theme.json`): mobile `< 768px` (`sm:`), tablet `768–1279px` (`md:`), desktop `>= 1280px` (`lg:`). Note `sm:` and `md:` are **ranges**, not min-widths: `md:` does **not** apply on desktop, so pair it with `lg:` when a style must hold from tablet up (`md:block lg:block`).
+- **Spacing scale** (4px base): `space-0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128` (e.g. `p-space-16`, `gap-space-24`). These equal Tailwind's built-in steps (`p-4` = 16px), so either spelling is fine; prefer the `space-*` names when mirroring Figma. Don't introduce off-scale values (`space-2` is the only one off the 4px grid — use sparingly).
+- **Corner radius** — Tailwind's defaults already match the design: `rounded-none` 0, `rounded-sm` 2, `rounded` 4 (default: inputs, cards), `rounded-md` 6, `rounded-lg` 8 (buttons, modals), `rounded-xl` 12 (editorial media only), `rounded-full` pill. One radius per element; nested radius = outer radius − padding.
+- **Grid** — responsive CSS variables set on `:root` in `globals.css`:
+
+  | Tier | Columns | Gutter | Page margin | Section rhythm |
+  |---|---|---|---|---|
+  | Mobile | 4 | 16px | 20px | 48px |
+  | Tablet | 8 | 24px | 32px | 64px |
+  | Desktop | 12 | 32px | 64px | 96px |
+
+  - `.page-container` — centered, max 1440px (1312px content on the 1440 artboard), page margin as side padding. Use it instead of `container mx-auto px-4` / `max-w-[1200px]`.
+  - `.grid-layout` — `4 / 8 / 12` column grid with the responsive gutter. Place children with `col-span-*` (e.g. `col-span-4 md:col-span-4 lg:col-span-4` for a 3-up on desktop).
+  - `gap-grid-gutter`, `px-grid-margin`, and `py-section-rhythm` / `mt-section-rhythm` expose the variables as utilities.
+- The scale, radius and grid tiers are rendered in **DesignKitOverview**. Builder.io editor spacing and radius tokens live in `registration/design-tokens.ts`.
+
+**Spacing rules**
+- Don't hard-code pixel paddings or margins in components — use the scale.
+- Page-level horizontal padding comes from `.page-container`, never a per-component `px-4`.
+
+---
+
+### 2.5 Typography
 
 Source of truth: the **Typography** frame in the CIBTvisas Design System (Figma). 21 styles (the frame's intro text says 19); sizes below are **desktop** (tablet/mobile sizes are not yet implemented — see CG-79 follow-ups).
 

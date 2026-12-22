@@ -97,7 +97,7 @@ const Footer = ({
     const hasClients = Boolean(clientsHeading || clientsButtonLabel);
     return (
       <footer data-theme={theme} className="py-12 font-sans bg-theme-bg text-theme-text">
-        <div className="mx-auto w-full max-w-[1200px] px-4">
+        <div className="page-container">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(5,1fr)] lg:gap-8">
             <div className="flex flex-col gap-4">
               <Link href="/" className="block">
@@ -165,7 +165,7 @@ const Footer = ({
       data-theme={theme}
       className="py-12 font-sans bg-theme-bg"
     >
-      <div className="container mx-auto px-4">
+      <div className="page-container">
         <div className="flex flex-col items-center space-y-8">
           {/* Logo */}
           <Link href="/" className="block">
