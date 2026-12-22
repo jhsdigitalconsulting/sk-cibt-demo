@@ -7,7 +7,7 @@ import Button from "../Button";
 import Banner100 from "../../layout/Banner100";
 import { ThemeProvider } from "../../common/ThemeProvider";
 import tailwindTheme from "../../../tailwind-theme.json";
-import ColorSystem from "./ColorSystem";
+import ColorSystem from "../ColorSystem";
 
 interface DesignKitOverviewProps extends Themeable {
   className?: string;

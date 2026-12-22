@@ -58,7 +58,7 @@ const FeatureRow: FC<FeatureRowProps> = ({
   const imageUrl = getImageUrl(image);
   const href = resolveLinkHref(link);
   const newTab = shouldOpenInNewTab(link) ? { target: "_blank", rel: "noopener noreferrer" } : {};
-  const badgeBg = badgeColor === "navy" ? "bg-surface-inverse" : "bg-surface-brand";
+  const badgeBg = badgeColor === "navy" ? "bg-theme-bg-alt text-theme-text-alt" : "bg-theme-btn-bg text-theme-btn-text";
   const hasChildren = !!(builderBlock && content?.blocks && content.blocks.length > 0);
 
   return (
@@ -68,14 +68,14 @@ const FeatureRow: FC<FeatureRowProps> = ({
           {badgeNumber && (
             <span
               aria-hidden="true"
-              className={`shrink-0 w-10 h-10 rounded-full ${badgeBg} text-text-inverse flex items-center justify-center font-semibold`}
+              className={`shrink-0 w-10 h-10 rounded-full ${badgeBg} flex items-center justify-center font-semibold`}
             >
               {badgeNumber}
             </span>
           )}
           <div className="min-w-0 flex flex-col gap-3">
             {eyebrow && (
-              <span className="text-xs font-semibold tracking-wider uppercase text-text-brand">
+              <span className="text-xs font-semibold tracking-wider uppercase text-theme-heading-alt">
                 {eyebrow}
               </span>
             )}
@@ -83,7 +83,7 @@ const FeatureRow: FC<FeatureRowProps> = ({
             <p className="!my-0 text-theme-text-muted">{body}</p>
             <Checklist items={checklist} />
             {linkLabel && (
-              <a href={href} {...newTab} className="font-medium text-text-brand hover:underline">
+              <a href={href} {...newTab} className="font-medium text-theme-link hover:underline">
                 {linkLabel} →
               </a>
             )}

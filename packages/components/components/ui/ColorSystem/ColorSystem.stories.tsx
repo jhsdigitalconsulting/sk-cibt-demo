@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { ColorSystem } from './ColorSystem';
+import { ColorSystem } from './index';
 
 const meta = {
   title: 'Design System/Color System',

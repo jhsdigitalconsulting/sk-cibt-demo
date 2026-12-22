@@ -1,7 +1,7 @@
-/* Transparent dark theme — sits over imagery with a 40% near-black wash and
+/* Transparent dark theme — sits over imagery with a 60% near-black wash (strong enough for AA even over a light photo) and
    inverse text. Buttons invert to white like the dark theme. */
 [data-theme="transparent-dark"] {
-  --theme-bg: color-mix(in srgb, var(--color-surface-inverse-deep) 40%, transparent);
+  --theme-bg: color-mix(in srgb, var(--color-surface-inverse-deep) 60%, transparent);
   --theme-bg-alt: var(--color-surface-inverse-deep);
   --theme-text: var(--color-text-inverse);
   --theme-text-alt: var(--color-text-inverse);
@@ -9,7 +9,7 @@
   --theme-heading-alt: var(--color-text-inverse); /* h5, h6 */
   --theme-text-muted: var(--color-text-inverse);
   --theme-link: var(--color-text-inverse);
-  --theme-link-hover: var(--color-text-inverse-muted);
+  --theme-link-hover: var(--color-text-inverse);
   --theme-underline: var(--color-text-inverse);
   --theme-focus: var(--color-text-inverse);
   --theme-btn-bg: var(--color-surface-page);

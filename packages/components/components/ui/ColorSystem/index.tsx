@@ -1,22 +1,17 @@
 import { FC } from "react";
-import tailwindTheme from "../../../tailwind-theme.json";
+import { contrast, level } from "./contrast";
+import { SwatchGrid } from "./SwatchGrid";
+import { colorGroups, roleAlias, roleHex } from "./tokens";
 
-// Color System section of the Design Kit Overview. Everything shown here is
-// read from tailwind-theme.json (primitives in `colors`, aliases in
-// `colorRoles`), so the page can never drift from the tokens.
+// Color System section of the design kit. Everything shown is read from
+// tailwind-theme.json (primitives in `colors`, aliases in `colorRoles`), so the
+// page can never drift from the tokens.
 
-interface Swatch {
-  name: string;
-  cssVar: string;
-  hex: string;
-  alias?: string;
-}
-
-const PRIMITIVE_GROUPS: { title: string; group: "brand" | "neutral" | "status" }[] = [
+const PRIMITIVE_GROUPS = [
   { title: "Primitives — Brand", group: "brand" },
   { title: "Primitives — Neutral", group: "neutral" },
   { title: "Primitives — Status", group: "status" },
-];
+] as const;
 
 const ROLE_GROUPS = [
   { title: "Semantic — Text", prefix: "text" },
@@ -26,8 +21,8 @@ const ROLE_GROUPS = [
   { title: "Semantic — Feedback", prefix: "feedback" },
 ];
 
-// Pairings from the "Accessibility — verified pairings" frame. `pnpm check:colors`
-// asserts the same list in CI-friendly form.
+// Pairings from the "Accessibility — verified pairings" frame.
+// `pnpm check:colors` asserts the same list.
 const PAIRINGS = [
   { fg: "text-primary", bg: "surface-page", sample: "Your visa, handled" },
   { fg: "text-muted", bg: "surface-page", sample: "Updated 2 minutes ago" },
@@ -43,72 +38,6 @@ const PAIRINGS = [
   { fg: "feedback-info-text", bg: "feedback-info-bg", sample: "Processing takes 7–10 days" },
 ];
 
-const primitiveHex: Record<string, string> = {};
-for (const group of ["brand", "neutral", "status"] as const) {
-  for (const [shade, hex] of Object.entries(tailwindTheme.colors[group])) {
-    primitiveHex[`${group}-${shade}`] = hex;
-  }
-}
-const roleAlias: Record<string, string> = tailwindTheme.colorRoles;
-const roleHex = (role: string) => primitiveHex[roleAlias[role]];
-
-const channel = (v: number) => {
-  const s = v / 255;
-  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-};
-const luminance = (hex: string) => {
-  const n = parseInt(hex.slice(1), 16);
-  return (
-    0.2126 * channel((n >> 16) & 255) +
-    0.7152 * channel((n >> 8) & 255) +
-    0.0722 * channel(n & 255)
-  );
-};
-const contrast = (a: string, b: string) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
-const level = (ratio: number) =>
-  ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : "below AA";
-
-// Label text on a swatch: white or near-black, whichever reads better.
-const labelClass = (hex: string) =>
-  contrast(hex, primitiveHex["neutral-white"]) >=
-  contrast(hex, primitiveHex["neutral-900"])
-    ? "text-text-inverse"
-    : "text-text-primary";
-
-const SwatchCard: FC<{ swatch: Swatch }> = ({ swatch }) => {
-  const vsWhite = contrast(swatch.hex, primitiveHex["neutral-white"]);
-  return (
-    <div>
-      <div
-        className="mb-2 flex h-16 items-end rounded-md border border-border-subtle p-2"
-        style={{ backgroundColor: `var(${swatch.cssVar})` }}
-      >
-        <span className={`text-caption font-semibold ${labelClass(swatch.hex)}`}>
-          {vsWhite.toFixed(2)}:1 · {level(vsWhite)}
-        </span>
-      </div>
-      <div className="text-label-md text-theme-text">{swatch.name}</div>
-      <div className="font-mono text-mono-meta text-theme-text-muted">
-        {swatch.alias ? `→ ${swatch.alias.replace("-", "/")}` : swatch.hex}
-      </div>
-    </div>
-  );
-};
-
-const SwatchGrid: FC<{ title: string; swatches: Swatch[] }> = ({ title, swatches }) => (
-  <div className="mb-8">
-    <h3 className="mb-4 text-theme-heading">{title}</h3>
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
-      {swatches.map((swatch) => (
-        <SwatchCard key={swatch.name} swatch={swatch} />
-      ))}
-    </div>
-  </div>
-);
-
 export const ColorSystem: FC = () => (
   <section className="mb-12">
     <h2 className="mb-2 text-theme-heading">Color System</h2>
@@ -121,7 +50,7 @@ export const ColorSystem: FC = () => (
       <SwatchGrid
         key={group}
         title={title}
-        swatches={Object.entries(tailwindTheme.colors[group]).map(([shade, hex]) => ({
+        swatches={Object.entries(colorGroups[group]).map(([shade, hex]) => ({
           name: `${group}/${shade}`,
           cssVar: `--color-${group}-${shade}`,
           hex,
@@ -144,7 +73,9 @@ export const ColorSystem: FC = () => (
       />
     ))}
 
-    <h3 className="mb-4 text-theme-heading">Accessibility — verified pairings (WCAG 2.2 AA)</h3>
+    <h3 className="mb-4 text-theme-heading">
+      Accessibility — verified pairings (WCAG 2.2 AA)
+    </h3>
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {PAIRINGS.map(({ fg, bg, sample }) => {
         const ratio = contrast(roleHex(fg), roleHex(bg));

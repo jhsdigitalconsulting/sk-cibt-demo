@@ -53,24 +53,23 @@ const ratio = (a, b) => {
 };
 
 // --- theme parsing ----------------------------------------------------------
-const rootVars = {};
-const rootCss = readFileSync(
-  join(root, "apps/cibtvisas/styles/globals.css"),
-  "utf8"
-);
-for (const [, k, v] of rootCss.matchAll(/(--theme-[\w-]+):\s*([^;]+);/g)) {
-  if (!(k in rootVars)) rootVars[k] = v.trim();
-}
-
 function parseTheme(file) {
   const css = readFileSync(join(themesDir, file), "utf8");
-  const vars = { ...rootVars };
-  const block = css.match(/\{([^}]*)\}/)?.[1] ?? "";
-  for (const [, k, v] of block.matchAll(/(--theme-[\w-]+):\s*([^;]+);/g)) {
+  const vars = {};
+  for (const [, k, v] of css.matchAll(/(--theme-[\w-]+):\s*([^;]+);/g)) {
     vars[k] = v.trim();
   }
   return vars;
 }
+
+// Slots every theme file must define (the light defaults in globals.css are
+// NOT used as a fallback here, so a missing slot is reported, not inherited).
+const REQUIRED_SLOTS = [
+  "bg", "bg-alt", "text", "text-alt", "heading", "heading-alt", "text-muted",
+  "link", "link-hover", "underline", "focus", "btn-bg", "btn-text",
+  "btn-hover-bg", "btn-hover-text", "btn-outlined-text", "btn-outlined-border",
+  "btn-outlined-hover-bg", "btn-outlined-hover-text",
+].map((n) => `--theme-${n}`);
 
 // Resolve a --theme-* variable to hex. color-mix() washes (transparent themes)
 // resolve to their base color; the backdrop is assumed per theme below.
@@ -85,12 +84,28 @@ function resolve(vars, name, depth = 0) {
     : colorVarToHex(ref);
 }
 
-// Themes whose --theme-bg is a translucent wash: contrast is measured against
-// the page behind it, which we assume is white (light) or near-black (dark).
-const BACKDROP = {
-  "transparent-light": roleHex("surface-page"),
-  "transparent-dark": roleHex("surface-inverse-deep"),
+// Themes whose --theme-bg is a translucent wash sit over imagery we cannot
+// see. We composite the wash over WHITE (the hardest case for light text); dark
+// text on the light wash is checked the same way. Always eyeball real photos.
+const BACKDROP = "#ffffff";
+const hexToRgb = (hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
+const mix = (base, backdrop, alpha) =>
+  "#" +
+  hexToRgb(base)
+    .map((c, i) => Math.round(c * alpha + hexToRgb(backdrop)[i] * (1 - alpha)))
+    .map((c) => c.toString(16).padStart(2, "0"))
+    .join("");
+
+// `color-mix(in srgb, var(--x) 40%, transparent)` -> flatten over the backdrop
+function resolveBackground(vars, name) {
+  const wash = vars[name]?.match(/color-mix\(in srgb,\s*var\((--[\w-]+)\)\s*(\d+)%/);
+  if (!wash) return resolve(vars, name);
+  const base = colorVarToHex(wash[1]);
+  return base ? mix(base, BACKDROP, Number(wash[2]) / 100) : null;
+}
 // Themes painted with a gradient: check against both stops.
 const GRADIENT_STOPS = {
   gradient: [primitives["brand-crimson"], primitives["brand-crimson-deep"]],
@@ -120,7 +135,9 @@ for (const file of readdirSync(themesDir).filter((f) => f.endsWith(".css"))) {
   const theme = file.replace(".css", "");
   const vars = parseTheme(file);
   const hex = (n) => resolve(vars, n);
-  const bgs = GRADIENT_STOPS[theme] ?? [BACKDROP[theme] ?? hex("--theme-bg")];
+  const missing = REQUIRED_SLOTS.filter((slot) => !(slot in vars));
+  for (const slot of missing) failures.push(`${theme}: missing ${slot}`);
+  const bgs = GRADIENT_STOPS[theme] ?? [resolveBackground(vars, "--theme-bg")];
   console.log(`\n# ${theme}`);
 
   for (const bg of bgs) {

@@ -55,9 +55,16 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
     : isCard
       ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
       : "grid-cols-1 lg:grid-cols-3";
-  const buttonClass = buttonOutlined
-    ? "border-2 border-action-primary-bg text-text-brand bg-transparent hover:bg-action-primary-bg hover:text-action-primary-text"
-    : "bg-action-primary-bg text-action-primary-text border-2 border-action-primary-bg hover:bg-action-primary-bg-hover";
+  // The card sits on its own white surface, so it uses fixed action roles. The
+  // inline layout has no surface of its own and follows the active theme.
+  const buttonClass = isCard
+    ? buttonOutlined
+      ? "border-2 border-action-primary-bg text-text-brand bg-transparent hover:bg-action-primary-bg hover:text-action-primary-text"
+      : "bg-action-primary-bg text-action-primary-text border-2 border-action-primary-bg hover:bg-action-primary-bg-hover"
+    : buttonOutlined
+      ? "border-2 border-theme-btn-outlined-border text-theme-btn-outlined-text bg-transparent hover:bg-theme-btn-outlined-hover-bg hover:text-theme-btn-outlined-hover-text"
+      : "bg-theme-btn-bg text-theme-btn-text border-2 border-theme-btn-bg hover:bg-theme-btn-hover-bg hover:text-theme-btn-hover-text";
+  const requiredMark = isCard ? "text-text-brand" : "text-theme-heading-alt";
 
   const submitButton = (
     <button type="submit" className={`px-6 py-3 rounded-lg text-sm font-semibold tracking-wider transition-colors ${buttonClass}`}>
@@ -76,7 +83,7 @@ const MockSelectForm: FC<MockSelectFormProps> = ({
           {fields.map((f, i) => (
             <label key={`${f.label}-${i}`} className="flex flex-col gap-1 font-medium min-w-0">
               <span className="text-xs">
-                {f.label} <span className="text-text-brand" aria-hidden="true">*</span>
+                {f.label} <span className={requiredMark} aria-hidden="true">*</span>
               </span>
               <select
                 required
