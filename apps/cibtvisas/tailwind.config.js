@@ -81,10 +81,6 @@ module.exports = {
           amber: "var(--cibt-amber)",
         },
       },
-      fontFamily: {
-        ...sharedTheme.fontFamily,
-        serif: ["var(--font-serif)"],
-      },
     },
   },
   plugins: [],

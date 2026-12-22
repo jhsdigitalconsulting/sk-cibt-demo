@@ -50,7 +50,7 @@ export const AccordionItemRenderer: React.FC<AccordionItemRendererProps> = ({
     >
       {alwaysExpanded ? (
         <div className={`w-full flex justify-between items-center ${itemClasses}`}>
-          <GroupHeadlineTag id={buttonId} className="text-lg font-secondary text-left">
+          <GroupHeadlineTag id={buttonId} className="text-title-card font-sans text-left">
             {group.headline}
           </GroupHeadlineTag>
         </div>
@@ -63,7 +63,7 @@ export const AccordionItemRenderer: React.FC<AccordionItemRendererProps> = ({
           aria-controls={panelId}
           type="button"
         >
-          <span className="text-lg font-secondary text-left">{group.headline}</span>
+          <span className="text-title-card font-sans text-left">{group.headline}</span>
           <span
             className={`icon transform transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
             aria-hidden="true"

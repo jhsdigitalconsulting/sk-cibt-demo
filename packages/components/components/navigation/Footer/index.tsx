@@ -138,7 +138,7 @@ const Footer = ({
             {hasClients && (
               <div>
                 {clientsHeading && (
-                  <h2 className="mb-4 font-serif text-xs font-semibold uppercase tracking-[0.15em] opacity-70">
+                  <h2 className="mb-4 font-serif text-h5 uppercase opacity-70">
                     {clientsHeading}
                   </h2>
                 )}

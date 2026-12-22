@@ -1,4 +1,5 @@
 import { register } from "@builder.io/sdk-react";
+import tailwindTheme from "../tailwind-theme.json";
 
 export interface DesignToken {
   name: string;
@@ -13,6 +14,31 @@ export interface DesignTokens {
   borderRadius?: DesignToken[];
   boxShadow?: DesignToken[];
 }
+
+// Display names for the type styles defined in tailwind-theme.json.
+const TYPE_STYLE_LABELS: Record<string, string> = {
+  hero: "Hero",
+  h1: "Heading/H1",
+  "h1-1": "Heading/H1.1",
+  "h1-2": "Heading/H1.2",
+  h2: "Heading/H2",
+  h3: "Heading/H3",
+  h4: "Heading/H4",
+  h5: "Heading/H5",
+  "title-card": "Title/Card",
+  "body-lg": "Body/Large",
+  body: "Body/Medium",
+  "body-placeholder": "Body/Placeholder",
+  "body-sm": "Body/Small",
+  "label-lg": "Label/Large",
+  "label-md": "Label/Medium",
+  caption: "Caption",
+  overline: "Overline",
+  eyebrow: "Eyebrow",
+  "mono-meta": "Mono/Meta",
+  "mono-label": "Mono/Label",
+  "mono-number": "Mono/Number",
+};
 
 export const DEFAULT_DESIGN_TOKENS: DesignTokens = {
   colors: [
@@ -32,28 +58,17 @@ export const DEFAULT_DESIGN_TOKENS: DesignTokens = {
     { name: "Straw Dark", value: "var(--accent-light-purple, #ced167)" },
   ],
   fontFamily: [
-    {
-      name: "Primary",
-      value: "var(--font-primary)",
-    },
-    {
-      name: "Secondary",
-      value: "var(--font-secondary)",
-    },
-    {
-      name: "Accent",
-      value: "var(--font-accent)",
-    },
+    { name: "Primary (Source Sans Pro)", value: "var(--font-primary)" },
+    { name: "Secondary (Cambria)", value: "var(--font-secondary)" },
+    { name: "Mono (Source Code Pro)", value: "var(--font-mono)" },
   ],
 
-  fontSize: [
-    // Brand Specific Sizes
-    { name: "Hero", value: "40px" },
-    { name: "Heading", value: "24px" },
-    { name: "Subheading", value: "18px" },
-    { name: "Body", value: "14px" },
-    { name: "Small", value: "12px" },
-  ],
+  // Generated from the shared type scale in tailwind-theme.json so the
+  // editor and the code never drift apart.
+  fontSize: Object.entries(tailwindTheme.fontSize).map(([key, config]) => ({
+    name: TYPE_STYLE_LABELS[key] ?? key,
+    value: String(config[0]),
+  })),
 
   spacing: [
     // Base Spacing Scale
