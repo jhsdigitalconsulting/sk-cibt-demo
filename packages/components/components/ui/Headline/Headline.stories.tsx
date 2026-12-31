@@ -22,7 +22,7 @@ const meta: Meta<typeof Headline> = {
       control: 'text',
       description: 'Additional CSS classes to apply',
     },
-    children: {
+    text: {
       control: 'text',
       description: 'The headline text content (supports HTML)',
     },
@@ -34,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    children: 'Default Headline',
+    text: 'Default Headline',
     level: 'h3',
     isHero: false,
   },
@@ -42,7 +42,7 @@ export const Default: Story = {
 
 export const Hero: Story = {
   args: {
-    children: 'Hero Headline',
+    text: 'Hero Headline',
     level: 'h3',
     isHero: true,
   },
@@ -51,12 +51,12 @@ export const Hero: Story = {
 export const AllLevels: Story = {
   render: (args) => (
     <div className="space-y-4">
-      <Headline level="h1" {...args}>H1 Headline</Headline>
-      <Headline level="h2" {...args}>H2 Headline</Headline>
-      <Headline level="h3" {...args}>H3 Headline</Headline>
-      <Headline level="h4" {...args}>H4 Headline</Headline>
-      <Headline level="h5" {...args}>H5 Headline</Headline>
-      <Headline level="h6" {...args}>H6 Headline</Headline>
+      <Headline {...args} level="h1" text="H1 Headline" />
+      <Headline {...args} level="h2" text="H2 Headline" />
+      <Headline {...args} level="h3" text="H3 Headline" />
+      <Headline {...args} level="h4" text="H4 Headline" />
+      <Headline {...args} level="h5" text="H5 Headline" />
+      <Headline {...args} level="h6" text="H6 Headline" />
     </div>
   ),
   args: {
@@ -66,7 +66,7 @@ export const AllLevels: Story = {
 
 export const WithCustomStyling: Story = {
   args: {
-    children: 'Styled Headline',
+    text: 'Styled Headline',
     level: 'h2',
     className: 'text-text-link font-bold text-4xl',
   },
@@ -74,7 +74,7 @@ export const WithCustomStyling: Story = {
 
 export const WithHtmlContent: Story = {
   args: {
-    children: 'Headline with <em>emphasis</em> and <strong>strong</strong> text',
+    text: 'Headline with <em>emphasis</em> and <strong>strong</strong> text',
     level: 'h2',
   },
 };

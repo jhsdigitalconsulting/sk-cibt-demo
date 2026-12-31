@@ -70,9 +70,9 @@ const TileContent: FC<TileContentProps> = ({
           </p>
         )}
         {/* Title */}
-        {headline && <Headline level="h2" isHero={isHero}>{headline}</Headline>}
+        {headline && <Headline level="h2" isHero={isHero} text={headline} />}
         {subheadline && hasMeaningfulContent(subheadline) && (
-          <Headline level={subheadlineLevel}>{subheadline}</Headline>
+          <Headline level={subheadlineLevel} text={subheadline} />
         )}
         {/* Description: Text blocks the editor edits inline on the canvas */}
         {builderBlock && body?.blocks && (
