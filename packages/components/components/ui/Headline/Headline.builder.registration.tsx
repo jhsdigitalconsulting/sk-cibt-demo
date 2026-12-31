@@ -1,5 +1,5 @@
 import type { RegisteredComponent } from "@builder.io/sdk-react";
-import { heroicInputs, withImage } from "../../../registry/shared";
+import { withImage } from "../../../registry/shared";
 import Headline from "./index";
 
 export const registration: RegisteredComponent[] = [
@@ -8,7 +8,13 @@ export const registration: RegisteredComponent[] = [
     name: "Headline",
     ...withImage(),
     inputs: [
-      ...heroicInputs,
+      {
+        name: "isHero",
+        type: "boolean",
+        defaultValue: false,
+        helperText:
+          "On: this heading is the page's h1. Off: Level sets the heading tag",
+      },
       {
         name: "level",
         type: "string",
@@ -22,12 +28,6 @@ export const registration: RegisteredComponent[] = [
         localized: true,
         defaultValue: "Your headline text here",
         helperText: "The headline text content",
-      },
-      {
-        name: "children",
-        type: "richText",
-        hideFromUI: true,
-        helperText: "Legacy text field, use Text instead",
       },
       {
         name: "className",
